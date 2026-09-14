@@ -1,4 +1,4 @@
-**[[Home]]** · [[日本語|Home-ja]]
+**[[Home]]** · [日本語](Home-ja)
 
 **Players**
 - [[For players]]
@@ -17,12 +17,12 @@
 - [[Flags and saves]]
 
 **日本語**
-- [[ホーム|Home-ja]]
-- [[プレイヤー向け|For-players-ja]]
-- [[FAQ|FAQ-ja]]
-- [[はじめての Mod|Getting-started-ja]]
-- [[ほかの Mod と一緒に動かす|Playing-well-with-others-ja]]
-- [[中核 API|Core-API-ja]] · [[Text|Text-ja]] · [[Dialogue|Dialogue-ja]] · [[Tool window|Tool-window-ja]] · [[Assets|Assets-ja]] · [[Flags and saves|Flags-and-saves-ja]]
+- [ホーム](Home-ja)
+- [プレイヤー向け](For-players-ja)
+- [FAQ](FAQ-ja)
+- [はじめての Mod](Getting-started-ja)
+- [ほかの Mod と一緒に動かす](Playing-well-with-others-ja)
+- [中核 API](Core-API-ja) · [Text](Text-ja) · [Dialogue](Dialogue-ja) · [Tool window](Tool-window-ja) · [Assets](Assets-ja) · [Flags and saves](Flags-and-saves-ja)
 
 **Links**
 - [Repository](https://github.com/TomXV/dragnwash-modframework)

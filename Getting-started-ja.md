@@ -5,7 +5,7 @@
 ## 1. 必要なもの
 
 - .NET SDK と、C# をビルドできるエディター（Visual Studio、Rider、VS Code）
-- [BepInEx 5.4.23.5](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5) とフレームワークを入れた Drag'n Wash（[[プレイヤー向け|For-players-ja]] 参照）
+- [BepInEx 5.4.23.5](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5) とフレームワークを入れた Drag'n Wash（[プレイヤー向け](For-players-ja) 参照）
 - `net472` を対象にした BepInEx 5 プラグインのプロジェクト
 
 ## 2. 参照
@@ -77,7 +77,7 @@ public class MyMod : BaseUnityPlugin
 - `[BepInDependency(ModFramework.Guid, HardDependency)]` で、BepInEx がフレームワークを先に読み込みます。フレームワークがなければ、分かりやすいメッセージを出してこの Mod を読み込みません。使うライブラリごとに（例：`GameText.Guid`）1 行ずつ足します
 - `ModFramework.Register` で、説明・作者・Web サイト・アイコンが Mods 画面に出ます。登録しなくても一覧には出ますが、情報が少なくなります
 - `Config.Bind` の `bool`、数値、`string`、列挙型（と `AcceptableValueList` / `AcceptableValueRange`）は、設定ページに操作部品が付きます。`Browsable = false` を持つオブジェクトをタグに付けると隠せます
-- `GameOptions.AddToggle` と `AddChoice` の行は、ゲームの Save と Back の動きに従います。[[中核 API|Core-API-ja]] 参照
+- `GameOptions.AddToggle` と `AddChoice` の行は、ゲームの Save と Back の動きに従います。[中核 API](Core-API-ja) 参照
 
 ## 4. 入れて試す
 
@@ -88,6 +88,6 @@ public class MyMod : BaseUnityPlugin
 
 ## 次に読む
 
-- テキストを変える、台詞に反応する、デバッグ用のタブを足す：[[Text|Text-ja]]、[[Dialogue|Dialogue-ja]]、[[Tool window|Tool-window-ja]]
-- テクスチャやフォントを読み込む：先に [[Assets|Assets-ja]] を読んでください。Direct3D 12 では読み込むタイミングが重要です
-- 公開する前に：[[ほかの Mod と一緒に動かす|Playing-well-with-others-ja]]
+- テキストを変える、台詞に反応する、デバッグ用のタブを足す：[Text](Text-ja)、[Dialogue](Dialogue-ja)、[Tool window](Tool-window-ja)
+- テクスチャやフォントを読み込む：先に [Assets](Assets-ja) を読んでください。Direct3D 12 では読み込むタイミングが重要です
+- 公開する前に：[ほかの Mod と一緒に動かす](Playing-well-with-others-ja)

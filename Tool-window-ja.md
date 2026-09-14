@@ -47,7 +47,7 @@ Direct3D 12 では、ウィンドウのフォントがまだ描いていない�
 ToolWindow.PrepareCharacters("スクラブ速度");
 ```
 
-[[Assets|Assets-ja]] のフォントを使う Mod は、準備した文字をそのまま渡せます。
+[Assets](Assets-ja) のフォントを使う Mod は、準備した文字をそのまま渡せます。
 
 ```csharp
 GameFonts.CharactersPrepared += () => ToolWindow.PrepareCharacters(GameFonts.PreparedCharacters);
@@ -83,4 +83,4 @@ GUI.EndScrollView();
 ## やめてほしいこと
 
 - 独自の `OnGUI` ウィンドウを開いたり、カーソルの解放やゲームの入力の遮断を自分で行ったりすること。複数の Mod がそれをすると互いにぶつかります
-- プレイヤー向けの機能をツールウィンドウにだけ置くこと。ここは開発・デバッグ用です。プレイヤー向けには Mods 画面と Options 画面があります（[[中核 API|Core-API-ja]]）
+- プレイヤー向けの機能をツールウィンドウにだけ置くこと。ここは開発・デバッグ用です。プレイヤー向けには Mods 画面と Options 画面があります（[中核 API](Core-API-ja)）

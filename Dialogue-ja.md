@@ -36,7 +36,7 @@ GameDialogue.OptionShowing += option =>
 
 ## 特定の台詞を変える
 
-テキストの変更には [[Text|Text-ja]] を使い、書き換え処理の中で `TryGetLine` を使ってどの台詞かを確かめます。
+テキストの変更には [Text](Text-ja) を使い、書き換え処理の中で `TryGetLine` を使ってどの台詞かを確かめます。
 
 ```csharp
 GameText.AddRewriter(MyMod.Guid, context =>

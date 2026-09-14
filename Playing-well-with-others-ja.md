@@ -4,10 +4,10 @@
 
 ## ルール
 
-1. **フレームワークがフックしている場所にパッチを当てない。** テキスト（`TMP_Text`）、会話の表示部品、Options 画面の設定一覧、`GUI.Button`、ゲームのカーソルロックには共有のフックが 1 つずつあります。代わりに [[Text|Text-ja]]、[[Dialogue|Dialogue-ja]]、[[中核 API|Core-API-ja]]（`GameOptions`）、[[Tool window|Tool-window-ja]] を使ってください
-2. **パッチを当てる前に確かめる。** 自分でパッチを当てるゲームのメソッドは、先に `GameHooks.Require` を呼び、失敗したらその機能を止めます（[[中核 API|Core-API-ja]]）
+1. **フレームワークがフックしている場所にパッチを当てない。** テキスト（`TMP_Text`）、会話の表示部品、Options 画面の設定一覧、`GUI.Button`、ゲームのカーソルロックには共有のフックが 1 つずつあります。代わりに [Text](Text-ja)、[Dialogue](Dialogue-ja)、[中核 API](Core-API-ja)（`GameOptions`）、[Tool window](Tool-window-ja) を使ってください
+2. **パッチを当てる前に確かめる。** 自分でパッチを当てるゲームのメソッドは、先に `GameHooks.Require` を呼び、失敗したらその機能を止めます（[中核 API](Core-API-ja)）
 3. **ゲームに例外を投げない。** Harmony のパッチは `try`/`catch` で囲んでログに出します。フレームワークのコールバックはすでに分離されていて、例外は GUID つきでログに出て、ほかの Mod は動き続けます
-4. **Direct3D 12 では、テクスチャ、フォント、バンドルを起動時に読み込む**（[[Assets|Assets-ja]]）
+4. **Direct3D 12 では、テクスチャ、フォント、バンドルを起動時に読み込む**（[Assets](Assets-ja)）
 5. **ほかの Mod のサービスを置き換えない。** `Services.Register` は 2 つ目の提供元を登録しません。`Services.TryGet` で取得し、ない場合にも対応してください
 6. **ほかの Mod の土台になるなら、公開 API にゲームの型を出さない**
 7. **ゲームのファイルを配布しない。** アセット、スクリプトの文章、ゲームの DLL をリポジトリやリリースに入れないでください

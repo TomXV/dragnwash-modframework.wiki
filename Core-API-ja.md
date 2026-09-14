@@ -27,7 +27,7 @@
 | `Authors` | `string[]` |
 | `Website` | プロジェクトやダウンロードのページ |
 | `IsLibrary` | ほかの Mod が土台にする前提 Mod なら true。Mods 画面で **Library** の印が付き、必要としている Mod が一覧され、オフにする前に確認が出る |
-| `Icon` | `Texture2D`。正方形が理想。`Awake` で作ること（[[Assets|Assets-ja]] 参照）。`IconPath` より優先 |
+| `Icon` | `Texture2D`。正方形が理想。`Awake` で作ること（[Assets](Assets-ja) 参照）。`IconPath` より優先 |
 | `IconPath` | 登録時に読み込む PNG か JPG のファイル。`Awake` で登録すること |
 
 ### ModsScreenPage
@@ -127,11 +127,11 @@ GameHooks.Require(MyMod.Guid, "Faster scrubbing", method != null, "ScrubControll
 |---|---|
 | `string UnityVersion` | 例：`6000.3.14f1` |
 | `GraphicsDeviceType GraphicsApi` | 使っているグラフィックス API |
-| `bool IsDirect3D12` | Direct3D 12 なら true。テクスチャやフォントを起動時に読み込む必要がある（[[Assets|Assets-ja]] 参照） |
+| `bool IsDirect3D12` | Direct3D 12 なら true。テクスチャやフォントを起動時に読み込む必要がある（[Assets](Assets-ja) 参照） |
 | `OperatingSystemFamily OperatingSystem` | Windows、Linux（Steam Deck）、MacOSX |
 
 ## 中核にあるそのほかの機能
 
 - Mods 画面の **オン・オフ** は、プラグインの読み込み前に `BepInEx/patchers/DragNWash.ModFramework.Preloader.dll` が反映します
-- **競合の検出：** 起動後、複数の Mod がパッチを当てているゲームのメソッドをログに書き出し、Mods 画面でその Mod に印を付けます。[[ほかの Mod と一緒に動かす|Playing-well-with-others-ja]] 参照
+- **競合の検出：** 起動後、複数の Mod がパッチを当てているゲームのメソッドをログに書き出し、Mods 画面でその Mod に印を付けます。[ほかの Mod と一緒に動かす](Playing-well-with-others-ja) 参照
 - **タイトル画面：** ビルド番号の上に、バージョンと読み込んだ BepInEx プラグインの数を表示します

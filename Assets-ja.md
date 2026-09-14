@@ -57,7 +57,7 @@ private void Awake()
 | `void SetLanguage(string language)` | その言語のフォントを先頭にする（中国語のテキストが日本語のフォントではなく中国語のフォントで出るように）。ほかが追加した代替フォントはその後ろに残る |
 | `string Language` | 最後に設定した言語 |
 | `event Action CharactersPrepared` | 新しい文字やフォントを準備したあとに呼ばれる |
-| `string PreparedCharacters` | これまでに準備したすべての文字。同じテキストを別のフォント（IMGUI）で描くとき用（[[Tool window|Tool-window-ja]] 参照） |
+| `string PreparedCharacters` | これまでに準備したすべての文字。同じテキストを別のフォント（IMGUI）で描くとき用（[Tool window](Tool-window-ja) 参照） |
 | `int CountUnprepared(IEnumerable<string> texts)` | 準備していない、ASCII 以外の文字の種類の数 |
 | `void AddFontFolder(string folder)` | システムのフォントより先に探す、`.ttf`・`.otf`・`.ttc` のフォルダ。ライブラリ自身の `fonts` フォルダはいつも探す |
 | `bool RuntimeUploadsAreSafe` | Direct3D 12 では false |

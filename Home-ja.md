@@ -6,11 +6,11 @@
 
 | やりたいこと | 読むページ |
 |---|---|
-| Mod を入れる、Mods 画面を使う、困ったとき | [[プレイヤー向け|For-players-ja]] |
-| フレームワークの上で最初の Mod を作る | [[はじめての Mod|Getting-started-ja]] |
-| API の使い方を調べる | [[中核 API|Core-API-ja]]、[[Text|Text-ja]]、[[Dialogue|Dialogue-ja]]、[[Tool window|Tool-window-ja]]、[[Assets|Assets-ja]]、[[Flags and saves|Flags-and-saves-ja]] |
-| ほかの Mod と一緒に動くか確かめる | [[ほかの Mod と一緒に動かす|Playing-well-with-others-ja]] |
-| よくある質問 | [[FAQ|FAQ-ja]] |
+| Mod を入れる、Mods 画面を使う、困ったとき | [プレイヤー向け](For-players-ja) |
+| フレームワークの上で最初の Mod を作る | [はじめての Mod](Getting-started-ja) |
+| API の使い方を調べる | [中核 API](Core-API-ja)、[Text](Text-ja)、[Dialogue](Dialogue-ja)、[Tool window](Tool-window-ja)、[Assets](Assets-ja)、[Flags and saves](Flags-and-saves-ja) |
+| ほかの Mod と一緒に動くか確かめる | [ほかの Mod と一緒に動かす](Playing-well-with-others-ja) |
+| よくある質問 | [FAQ](FAQ-ja) |
 
 ## 中身
 
