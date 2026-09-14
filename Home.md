@@ -23,7 +23,7 @@ English | [日本語](Home-ja)
 | **Assets** | `…modframework.assets` | Fonts for any language, textures and asset bundles, safe on Direct3D 12 |
 | **Flags and saves** | `…modframework.saves` | Save slots, flags and a history of every save |
 
-Every plugin is at version **1.0.0**. From 1.0.0 on, a change that breaks a public API comes only with a new major version.
+The core is at **1.1.0** (adds update notices) and the libraries at **1.0.0**. From 1.0.0 on, a change that breaks a public API comes only with a new major version.
 
 ## Links
 

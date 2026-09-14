@@ -56,6 +56,7 @@ public class MyMod : BaseUnityPlugin
             Description = "One or two sentences on what it does.",
             Authors = new[] { "Me" },
             Website = "https://github.com/me/mymod",
+            UpdateRepository = "me/mymod",
             IconPath = Path.Combine(Path.GetDirectoryName(Info.Location), "icon.png"),
         });
 

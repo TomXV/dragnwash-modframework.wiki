@@ -16,6 +16,10 @@ The zip puts the plugins in `BepInEx/plugins/DragNWash.ModFramework*/` and the p
 
 The title screen shows **Drag'n Wash ModFramework &lt;version&gt;** and how many mods loaded, just above the game's build number in the bottom right corner.
 
+## Update notices
+
+From core 1.1.0, when a mod you have installed has a newer release, the title screen says **N updates available in Mods**, and the Mods screen tags that mod **Update** with a button that opens its release page. Only mods that name their GitHub repository are checked, each at most once a day. The framework asks GitHub's public API for the latest release and sends nothing about you, your game or your other mods; GitHub sees your IP address, as with any web page. Nothing is downloaded. To switch it off: **Mods → Drag'n Wash ModFramework → Settings → Check for updates**.
+
 ## The Mods screen
 
 Open **Mods** from the game's **Options** screen. It works with mouse and gamepad, and on the Steam Deck (a thin white frame shows what is selected).

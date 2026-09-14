@@ -16,6 +16,10 @@ zip を展開すると、プラグインが `BepInEx/plugins/DragNWash.ModFramew
 
 タイトル画面の右下、ゲームのビルド番号のすぐ上に **Drag'n Wash ModFramework &lt;バージョン&gt;** と、読み込んだ Mod の数が出ます。
 
+## 更新のお知らせ
+
+中核 1.1.0 から、入れている Mod に新しいリリースがあると、タイトル画面に **N updates available in Mods** と出て、Mods 画面ではその Mod に **Update**（日本語では「更新あり」）の印と、リリースページを開くボタンが出ます。確認するのは GitHub リポジトリを指定している Mod だけで、それぞれ 1 日に 1 回までです。GitHub の公開 API に最新リリースを問い合わせるだけで、あなたやゲーム、ほかの Mod についての情報は送りません。ほかの Web ページと同じく、GitHub には IP アドレスが伝わります。ダウンロードはしません。止めるには **Mods → Drag'n Wash ModFramework → Settings（設定）→ Check for updates（更新を確認する）** をオフにしてください。
+
 ## Mods 画面
 
 ゲームの **Options** 画面から **Mods** を開きます。マウスでもゲームパッドでも操作でき、Steam Deck でも使えます（選択中の項目に細い白い枠が付きます）。

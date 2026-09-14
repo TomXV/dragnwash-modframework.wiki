@@ -26,6 +26,7 @@ The core plugin, `DragNWash.ModFramework.dll`, namespace `DragNWash.ModFramework
 | `Description` | One or two sentences |
 | `Authors` | `string[]` |
 | `Website` | Project or download page |
+| `UpdateRepository` | Your GitHub repository as `"owner/name"` (core 1.1.0 and later). Once a day the core reads its latest release and, when it is newer than the installed version, the Mods screen tags the mod **Update** with a button to the release page. Tag releases with the plugin's version (`v1.2.0` or `1.2.0`); drafts and pre-releases are never offered. Players can switch checking off |
 | `IsLibrary` | True for a prerequisite other mods build on. The Mods screen tags it **Library**, lists the mods that need it, and asks before it is switched off |
 | `Icon` | A `Texture2D`, ideally square. Create it in `Awake` (see [[Assets]]). Wins over `IconPath` |
 | `IconPath` | A PNG or JPG file loaded when you register. Register from `Awake` |

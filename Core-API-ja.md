@@ -26,6 +26,7 @@
 | `Description` | 1〜2 文の説明 |
 | `Authors` | `string[]` |
 | `Website` | プロジェクトやダウンロードのページ |
+| `UpdateRepository` | GitHub リポジトリを `"owner/name"` で（中核 1.1.0 以降）。中核が 1 日 1 回最新リリースを読み、入っているバージョンより新しければ Mods 画面で **Update** の印と、リリースページを開くボタンを出す。リリースのタグはプラグインのバージョン（`v1.2.0` や `1.2.0`）にすること。ドラフトとプレリリースは知らせない。プレイヤーは確認を止められる |
 | `IsLibrary` | ほかの Mod が土台にする前提 Mod なら true。Mods 画面で **Library** の印が付き、必要としている Mod が一覧され、オフにする前に確認が出る |
 | `Icon` | `Texture2D`。正方形が理想。`Awake` で作ること（[Assets](Assets-ja) 参照）。`IconPath` より優先 |
 | `IconPath` | 登録時に読み込む PNG か JPG のファイル。`Awake` で登録すること |
