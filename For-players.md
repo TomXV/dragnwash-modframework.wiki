@@ -1,0 +1,37 @@
+## Do I need to install it?
+
+Usually not. A mod that uses the framework puts it in with its installer (for example Drag'n Wash Localization's `Install.exe` or `install-steamdeck.sh`).
+
+To install it by hand:
+
+1. Install [BepInEx 5.4.23.5](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5) into the game.
+2. Download `DragNWash.ModFramework-<version>.zip` from [Releases](https://github.com/TomXV/dragnwash-modframework/releases/latest) and extract it into the game folder, next to `BepInEx`.
+3. Start the game.
+
+The zip puts the plugins in `BepInEx/plugins/DragNWash.ModFramework*/` and the preloader in `BepInEx/patchers/DragNWash.ModFramework.Preloader.dll`.
+
+## Is it installed?
+
+The title screen shows **Drag'n Wash ModFramework &lt;version&gt;** and how many mods loaded, just above the game's build number in the bottom right corner.
+
+## The Mods screen
+
+Open **Mods** from the game's **Options** screen. It works with mouse and gamepad, and on the Steam Deck (a thin white frame shows what is selected).
+
+- **List on the left:** every BepInEx mod that loaded, including ones that do not use the framework.
+  - **Library** marks a prerequisite other mods build on.
+  - **Conflict** marks mods that patch the same game method as another mod. They may still work; if something breaks, start there.
+- **Details on the right:** description, version, authors, website, which libraries the mod uses, and which features are unavailable on this game build.
+- **Settings:** a mod's BepInEx settings appear as a page you can change in game.
+- **On/off:** takes effect the next time you start the game. Switching off a mod that other mods need asks you first.
+
+## Something is wrong
+
+1. Switch mods off one at a time in the Mods screen and restart, to find which one causes it.
+2. Look at `BepInEx/LogOutput.log` in the game folder. Lines with `Error` or `Exception`, and the list "Game methods patched by more than one mod", are the useful parts.
+3. On Windows on ARM, add `-force-d3d11` to the game's Steam launch options (a game issue, not a mod issue).
+4. Report it as an [issue](https://github.com/TomXV/dragnwash-modframework/issues) with the log and the list of mods from the Mods screen.
+
+## Uninstalling
+
+Use the installer of the mod that brought the framework. Keep the framework while any other mod needs it; the installers do this for you. The save history in `BepInEx/SaveHistory` is kept unless you delete it.
