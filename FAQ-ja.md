@@ -11,6 +11,9 @@
 **Mod をオフにしたのに動いています。**
 オン・オフは、次にゲームを起動したときに反映されます。
 
+**別のウィンドウに切り替えて戻ると、ゲームが固まります。**
+DirectX 12 でウィンドウモードが **排他的フルスクリーン** のときに起きる、ゲームの描画処理の問題です。Windows が排他的フルスクリーンを解除・再開する間に止まります。起動オプションに `-force-d3d11` を入れる（確認済み）か、**排他的フルスクリーン** ではなく **フルスクリーン** にしてください。詳しくは [Drag'n Wash Localization の README](https://github.com/TomXV/dragnwash-localization/blob/main/README.ja.md#排他的フルスクリーンで画面を切り替えると固まる場合windows) を見てください。
+
 **Windows でゲームが落ちます。**
 `BepInEx/LogOutput.log` を見てください。Windows on ARM では起動オプションに `-force-d3d11` を入れてください。特定の Mod が原因なら、Mod を 1 つずつオフにして確かめてください。
 

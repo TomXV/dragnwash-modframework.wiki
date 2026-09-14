@@ -14,6 +14,9 @@ On/off takes effect the next time the game starts.
 **The game crashes on Windows.**
 Check `BepInEx/LogOutput.log`. On Windows on ARM, add `-force-d3d11` to the launch options. If a specific mod causes it, switch mods off one at a time.
 
+**The game freezes after I switch to another window and come back.**
+This happens on DirectX 12 with Window Mode set to **Exclusive**, and is not caused by mods: the game's graphics code gets stuck while Windows leaves or re-enters exclusive fullscreen. Add `-force-d3d11` to the launch options (verified), or use **Fullscreen** instead of **Exclusive**. Details in [Drag'n Wash Localization's README](https://github.com/TomXV/dragnwash-localization#freeze-after-switching-windows-in-exclusive-fullscreen-windows).
+
 **Does it work on the Steam Deck?**
 Yes, with the Linux build of BepInEx. The Mods screen and the F1 window work with the controls and trackpad.
 
