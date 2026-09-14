@@ -1,3 +1,5 @@
+English | [日本語](Text-ja)
+
 The **Text** library, `DragNWash.ModFramework.Text.dll`, namespace `DragNWash.ModFramework.Text`. It lets mods see and replace every TextMeshPro text before the game shows it. Several mods can rewrite text; they run in order.
 
 ```csharp

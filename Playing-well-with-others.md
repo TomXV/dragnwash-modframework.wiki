@@ -1,3 +1,5 @@
+English | [日本語](Playing-well-with-others-ja)
+
 The framework's first principle is that **every mod runs safely together**. This page is a short version of the rules in [GUIDE.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GUIDE.md), which is the full reference.
 
 ## The rules

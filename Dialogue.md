@@ -1,3 +1,5 @@
+English | [日本語](Dialogue-ja)
+
 The **Dialogue** library, `DragNWash.ModFramework.Dialogue.dll`, namespace `DragNWash.ModFramework.Dialogue`. It tells mods which line of dialogue or option is about to be shown, with its Yarn line ID, speaker and node.
 
 ```csharp

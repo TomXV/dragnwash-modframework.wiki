@@ -1,3 +1,5 @@
+English | [日本語](Assets-ja)
+
 The **Assets** library, `DragNWash.ModFramework.Assets.dll`, namespace `DragNWash.ModFramework.Assets`. Fonts for text the game's own fonts cannot show, and loading of textures and asset bundles, done so they do not crash Direct3D 12.
 
 ```csharp

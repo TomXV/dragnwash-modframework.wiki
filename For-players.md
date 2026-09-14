@@ -1,3 +1,5 @@
+English | [日本語](For-players-ja)
+
 ## Do I need to install it?
 
 Usually not. A mod that uses the framework puts it in with its installer (for example Drag'n Wash Localization's `Install.exe` or `install-steamdeck.sh`).

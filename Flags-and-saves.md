@@ -1,3 +1,5 @@
+English | [日本語](Flags-and-saves-ja)
+
 The **Flags and saves** library, `DragNWash.ModFramework.Saves.dll`, namespace `DragNWash.ModFramework.Saves`. Reads the game's save slots, changes their level and flags, and keeps a history of every version of each save so any change can be undone.
 
 ```csharp

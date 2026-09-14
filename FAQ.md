@@ -1,3 +1,5 @@
+English | [日本語](FAQ-ja)
+
 ## For players
 
 **Do I have to download the framework?**

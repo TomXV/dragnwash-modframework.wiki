@@ -1,3 +1,5 @@
+English | [日本語](Home-ja)
+
 **Drag'n Wash ModFramework** is a prerequisite mod for [Drag'n Wash](https://store.steampowered.com/app/4739660/) (BepInEx 5). It keeps the code that hooks into the game in one place and gives other mods a stable API, so several mods can run together without breaking each other. Its first principle: **every mod runs safely together**.
 
 ## Where to start

@@ -1,3 +1,5 @@
+English | [日本語](Core-API-ja)
+
 The core plugin, `DragNWash.ModFramework.dll`, namespace `DragNWash.ModFramework`.
 
 ```csharp

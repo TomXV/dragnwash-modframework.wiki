@@ -1,3 +1,5 @@
+English | [日本語](Getting-started-ja)
+
 This page takes you from an empty project to a mod that shows up on the Mods screen with a setting and a row in the game's Options screen.
 
 ## 1. What you need

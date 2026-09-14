@@ -1,3 +1,5 @@
+English | [日本語](Tool-window-ja)
+
 The **Tool window** library, `DragNWash.ModFramework.ToolWindow.dll`, namespace `DragNWash.ModFramework.ToolWindow`. One shared in-game window for developer and debug tools, opened with **F1** (players can change the key in its settings), where each mod adds its own tabs.
 
 ```csharp
