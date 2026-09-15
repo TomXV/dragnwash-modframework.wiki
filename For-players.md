@@ -30,6 +30,7 @@ Open **Mods** from the game's **Options** screen. It works with mouse and gamepa
 - **Details on the right:** description, version, authors, website, which libraries the mod uses, and which features are unavailable on this game build.
 - **Settings:** a mod's BepInEx settings appear as a page you can change in game.
 - **On/off:** takes effect the next time you start the game. Switching off a mod that other mods need asks you first.
+- **Uninstall** (core 1.1.0 and later): press it twice and the mod is removed the next time you start the game; until then you can cancel. The framework, its libraries and BepInEx are removed with an installer instead.
 
 ## Something is wrong
 
@@ -40,4 +41,5 @@ Open **Mods** from the game's **Options** screen. It works with mouse and gamepa
 
 ## Uninstalling
 
-Use the installer of the mod that brought the framework. Keep the framework while any other mod needs it; the installers do this for you. The save history in `BepInEx/SaveHistory` is kept unless you delete it.
+- **One mod:** **Options → Mods →** the mod **→ Uninstall**, or the mod's own installer. The player's data the mod lists (such as working files) stays unless you ask the installer to remove it.
+- **Everything:** run the installer of any mod that uses the framework and choose **Uninstall**. Mods from 1.1.0 on ship the same shared installer, which keeps the framework while any other mod needs it and removes BepInEx only when you ask and nothing else uses it. The save history in `BepInEx/SaveHistory` is kept unless you choose otherwise.

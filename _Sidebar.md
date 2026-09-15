@@ -28,3 +28,4 @@
 - [Repository](https://github.com/TomXV/dragnwash-modframework)
 - [Releases](https://github.com/TomXV/dragnwash-modframework/releases)
 - [GUIDE.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GUIDE.md) · [GUIDE.ja.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GUIDE.ja.md)
+- [INSTALLER.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/INSTALLER.md) · [INSTALLER.ja.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/INSTALLER.ja.md)
