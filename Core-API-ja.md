@@ -120,7 +120,29 @@ GameHooks.Require(MyMod.Guid, "Faster scrubbing", method != null, "ScrubControll
 |---|---|
 | `bool Require(string ownerGuid, string feature, string typeName, string methodName = null)` | 型（とメソッド）があれば true |
 | `bool Require(string ownerGuid, string feature, bool passed, string detail)` | 自分で行った確認を記録し、`passed` を返す |
+| `void Unavailable(string ownerGuid, string feature, string reason)` | ゲームのメンバーの有無以外の理由（クラッシュ後に停止、このレンダラーでは不可）で機能を使えない印にする。確認の失敗と同じ表示（中核 1.2.0） |
 | `IReadOnlyList<string> UnavailableFeatures(string ownerGuid)` | 確認に失敗した、その Mod の機能 |
+
+## DeveloperTools（実験的、中核 1.2.0）
+
+Mod を作る人や翻訳者のための機能をまとめて切り替える 1 つのスイッチで、**既定はオフ**です。Options → Mods → Drag'n Wash ModFramework → Developer tools。オフの間は [Tool window](Tool-window-ja) は開かず、テクスチャのリロードも断られます。自分の Mod の書き出し、ホットリロード、デバッグ用のキーや窓も、この内側に置いてください（[GUIDE のルール 8](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GUIDE.ja.md)）。
+
+```csharp
+if (DeveloperTools.Enabled) ExportWorkingCopy();
+DeveloperTools.WhenEnabled(StartWatchingFiles);   // 今すぐと、その後オンになるたびに
+DeveloperTools.Changed += () => { if (!DeveloperTools.Enabled) StopWatchingFiles(); };
+```
+
+| メンバー | 内容 |
+|---|---|
+| `bool Enabled` | 開発者ツールがオンの間 true |
+| `event Action Changed` | Mods 画面か設定ファイルでスイッチが変わったとき |
+| `void WhenEnabled(Action onEnabled)` | オンなら今すぐ実行し、その後オンになるたびにもう一度実行する |
+
+## GameEvents と SettingMeta（実験的、中核 1.2.0）
+
+- [GameEvents](Game-events-ja)：`GameEvents.OnSceneLoaded`、`OnSceneUnloaded`、`OnGameStarted`、`OnQuitting`。自分の GUID で登録し、Mod ごとに切り離して実行されます。
+- [SettingMeta](Settings-meta-ja)：`ConfigDescription` のタグに入れる `SettingMeta` と `SectionMeta` で、設定ページの並び順、上級者向けの項目、再起動が必要な印を決めます。文字列とキー割り当てもページで編集できます。
 
 ## GameInfo
 

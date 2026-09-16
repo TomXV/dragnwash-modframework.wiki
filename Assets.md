@@ -35,6 +35,20 @@ private void Awake()
 
 Both log a warning when called late on a renderer where it is risky.
 
+## Texture replacements (experimental, Assets 1.1.0)
+
+Ship a PNG named after the game texture it replaces, and the library does the rest:
+
+```
+BepInEx/plugins/<YourMod>/assets/textures/<texture name>.png
+```
+
+The texture's name is what the **Assets** tab of the [[Tool window]] lists. At startup the library reads every such file (the moment uploads are safe on Direct3D 12) and, at each scene load, puts it into every material property and sprite that used the original; a sprite keeps its rect, pivot and pixels-per-unit, so give the PNG the original's size. `AssetReplacements.ApplyNow()` does the same for materials or sprites the game created since. Two mods replacing the same texture are both named in the log and in the tab; the mod whose folder sorts last wins, never silently.
+
+`AssetCatalog.Textures()`, `Materials()`, `Meshes()` and `Shaders()` list what is loaded, with name, size, format and how many materials and sprites use it. They walk every loaded object, so call them on a button press, not every frame.
+
+**Reload files** in the Assets tab (or `assets reload` in the [[Console]]) re-reads changed PNGs while the game runs; `[Reload] WatchFiles` does it by itself half a second after a file changes, never on Direct3D 12. Both need **Developer tools** on. A marker file catches a crash during a reload at the next start: the Mods screen says so and reloading stays off until turned back on. Details, and what is planned for meshes and exports: [docs/ASSET_TOOL.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/ASSET_TOOL.md).
+
 ## Fonts for any language
 
 The game's fonts cover Latin text. For Japanese, Chinese, Korean, Hebrew and other scripts, the library loads system font faces and adds them to TextMeshPro's fallback fonts.
@@ -64,7 +78,7 @@ private void Awake()
 
 Language codes are locale codes such as `ja`, `zh-Hans`, `zh-Hant`, `ko`, `he`.
 
-The library's **AtlasPointSize** setting (Mods screen) sets how sharp fallback glyphs are.
+The library's **Font atlas point size** setting (Mods screen, under **Show advanced settings**) sets how sharp fallback glyphs are; it takes effect after a restart.
 
 ## Do not
 

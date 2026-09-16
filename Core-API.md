@@ -120,7 +120,29 @@ GameHooks.Require(MyMod.Guid, "Faster scrubbing", method != null, "ScrubControll
 |---|---|
 | `bool Require(string ownerGuid, string feature, string typeName, string methodName = null)` | True when the type (and method) exists |
 | `bool Require(string ownerGuid, string feature, bool passed, string detail)` | Records your own check and returns `passed` |
+| `void Unavailable(string ownerGuid, string feature, string reason)` | Marks a feature unavailable for another reason (switched off after a crash, refused on this renderer); shown like a failed check (core 1.2.0) |
 | `IReadOnlyList<string> UnavailableFeatures(string ownerGuid)` | Features of a mod that failed a check |
+
+## DeveloperTools (experimental, core 1.2.0)
+
+One switch for everything meant for mod makers and translators rather than players, **off by default**: Options → Mods → Drag'n Wash ModFramework → Developer tools. Off, the [[Tool window]] stays closed and texture reloading is refused. Keep your own exports, hot reload, debug keys and windows behind it ([GUIDE rule 8](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GUIDE.md)).
+
+```csharp
+if (DeveloperTools.Enabled) ExportWorkingCopy();
+DeveloperTools.WhenEnabled(StartWatchingFiles);   // now, and each time the switch is turned on
+DeveloperTools.Changed += () => { if (!DeveloperTools.Enabled) StopWatchingFiles(); };
+```
+
+| Member | What it does |
+|---|---|
+| `bool Enabled` | True while developer tools are on |
+| `event Action Changed` | Raised when the switch changes, from the Mods screen or the config file |
+| `void WhenEnabled(Action onEnabled)` | Runs it now if the tools are on, and again every time they are turned on later |
+
+## GameEvents and SettingMeta (experimental, core 1.2.0)
+
+- [[Game events]]: `GameEvents.OnSceneLoaded`, `OnSceneUnloaded`, `OnGameStarted`, `OnQuitting`, each registered with your GUID and run on its own.
+- [[Settings meta]]: `SettingMeta` and `SectionMeta` in a `ConfigDescription`'s tags order the settings page, hide advanced entries and say when a restart is needed; text values and key bindings are editable on the page.
 
 ## GameInfo
 

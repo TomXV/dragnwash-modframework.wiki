@@ -8,7 +8,7 @@ English | [日本語](Home-ja)
 |---|---|
 | Install mods, use the Mods screen, fix a problem | [[For players]] |
 | Make my first mod on the framework | [[Getting started]] |
-| Look up what an API does | [[Core API]], [[Text]], [[Dialogue]], [[Tool window]], [[Assets]], [[Flags and saves]] |
+| Look up what an API does | [[Core API]], [[Text]], [[Dialogue]], [[Tool window]], [[Console]], [[Assets]], [[Flags and saves]], [[Game events]], [[Settings meta]] |
 | Make sure my mod works next to others | [[Playing well with others]] |
 | Find a quick answer | [[FAQ]] |
 
@@ -23,7 +23,7 @@ English | [日本語](Home-ja)
 | **Assets** | `…modframework.assets` | Fonts for any language, textures and asset bundles, safe on Direct3D 12 |
 | **Flags and saves** | `…modframework.saves` | Save slots, flags and a history of every save |
 
-The core is at **1.1.2** (1.1.0 added update notices, the shared installer and uninstalling from the Mods screen) and the libraries at **1.0.0**. From 1.0.0 on, a change that breaks a public API comes only with a new major version.
+The latest release is core **1.1.2** with the libraries at **1.0.0**. On `main`, not yet released: core **1.2.0** (the developer-tools switch, text and key-binding fields on the settings pages, [[Game events]], [[Settings meta]]) and Tool window, Assets and Dialogue **1.1.0** ([[Console]], texture replacements and reloading, stable line keys), all experimental until released. From 1.0.0 on, a change that breaks a public API comes only with a new major version.
 
 ## Links
 

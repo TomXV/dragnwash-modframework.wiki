@@ -1,6 +1,6 @@
 [English](Tool-window) | 日本語
 
-ライブラリ **Tool window**、`DragNWash.ModFramework.ToolWindow.dll`、名前空間 `DragNWash.ModFramework.ToolWindow` です。開発・デバッグ用ツールのための、ゲーム内の共通ウィンドウです。**F1** で開き（キーはプレイヤーが設定で変えられます）、Mod ごとにタブを足せます。
+ライブラリ **Tool window**、`DragNWash.ModFramework.ToolWindow.dll`、名前空間 `DragNWash.ModFramework.ToolWindow` です。開発・デバッグ用ツールのための、ゲーム内の共通ウィンドウです。**F1** で開き（キーはプレイヤーが設定で変えられます）、Mod ごとにタブを足せます。中核 1.2.0 からは、**Developer tools**（Options → Mods → Drag'n Wash ModFramework）がオンのときだけ開きます。Mod を入れただけの人がこの窓を見ることはなく、`Open` も断られてログに 1 行出るだけです。
 
 ```csharp
 [BepInDependency(ToolWindow.Guid, BepInDependency.DependencyFlags.HardDependency)]
@@ -72,6 +72,7 @@ GUI.EndScrollView();
 | `bool IsAvailable` / `bool IsOpen` | ウィンドウを表示できるか／開いているか |
 | `event Action<bool> OpenChanged` | 開いた・閉じたときに呼ばれる |
 | `IDisposable AddTab(string owner, string title, Action<Rect> draw, int order = 0)` | タブを足す |
+| `IDisposable AddCommand(string owner, string name, string help, Func<string[], string> run, Func<string[], IEnumerable<string>> complete = null)` | [Console](Console-ja) タブのコマンド（Tool window 1.1.0、実験的） |
 | `void Open(string tabTitle = null)` / `void Close()` | ウィンドウを（指定のタブで）開く／閉じる |
 | `void ShowNotice(string message)` | タブが変わるまで、フッターに 1 行のメッセージを出す |
 | `void PrepareCharacters(string characters)` / `bool CanDraw(string text)` | 上記参照 |
@@ -83,4 +84,5 @@ GUI.EndScrollView();
 ## やめてほしいこと
 
 - 独自の `OnGUI` ウィンドウを開いたり、カーソルの解放やゲームの入力の遮断を自分で行ったりすること。複数の Mod がそれをすると互いにぶつかります
+- 自分の開発者向け機能（書き出し、デバッグ用キー）をスイッチの外に置くこと。この窓と同じように `DeveloperTools.Enabled`（[中核 API](Core-API-ja)）を確かめてください
 - プレイヤー向けの機能をツールウィンドウにだけ置くこと。ここは開発・デバッグ用です。プレイヤー向けには Mods 画面と Options 画面があります（[中核 API](Core-API-ja)）

@@ -1,6 +1,6 @@
 English | [日本語](Tool-window-ja)
 
-The **Tool window** library, `DragNWash.ModFramework.ToolWindow.dll`, namespace `DragNWash.ModFramework.ToolWindow`. One shared in-game window for developer and debug tools, opened with **F1** (players can change the key in its settings), where each mod adds its own tabs.
+The **Tool window** library, `DragNWash.ModFramework.ToolWindow.dll`, namespace `DragNWash.ModFramework.ToolWindow`. One shared in-game window for developer and debug tools, opened with **F1** (players can change the key in its settings), where each mod adds its own tabs. From core 1.2.0 it opens only while **Developer tools** is on (Options → Mods → Drag'n Wash ModFramework), so a player who only installed a mod never sees it; `Open` is refused too, with one line in the log.
 
 ```csharp
 [BepInDependency(ToolWindow.Guid, BepInDependency.DependencyFlags.HardDependency)]
@@ -73,6 +73,7 @@ GUI.EndScrollView();
 | `event Action<bool> OpenChanged` | Raised when it opens or closes |
 | `IDisposable AddTab(string owner, string title, Action<Rect> draw, int order = 0)` | Adds a tab |
 | `void Open(string tabTitle = null)` / `void Close()` | Opens (on a tab) or closes the window |
+| `IDisposable AddCommand(string owner, string name, string help, Func<string[], string> run, Func<string[], IEnumerable<string>> complete = null)` | A command for the [[Console]] tab (Tool window 1.1.0, experimental) |
 | `void ShowNotice(string message)` | A one-line message in the footer until the tab changes |
 | `void PrepareCharacters(string characters)` / `bool CanDraw(string text)` | See above |
 | `void Fill(Rect rect, Color color)` | Fills a rectangle |
@@ -83,4 +84,5 @@ GUI.EndScrollView();
 ## Do not
 
 - Open your own `OnGUI` window, unlock the cursor or block game input yourself; several mods doing that fight each other.
+- Keep a developer feature of your own (an export, a debug key) outside the switch; check `DeveloperTools.Enabled` ([[Core API]]) as the window does.
 - Put player-facing features only in the tool window. It is for developer and debug tools; players get the Mods screen and the Options screen ([[Core API]]).

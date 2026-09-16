@@ -35,6 +35,20 @@ private void Awake()
 
 どちらも、危険なグラフィックス API で遅いタイミングに呼ばれると、ログに警告を出します。
 
+## テクスチャの差し替え（実験的、Assets 1.1.0）
+
+差し替えたいゲームのテクスチャの名前で PNG を同梱すれば、あとはライブラリがやります。
+
+```
+BepInEx/plugins/<あなたの Mod>/assets/textures/<テクスチャ名>.png
+```
+
+テクスチャの名前は、[Tool window](Tool-window-ja) の **Assets** タブに出るものです。起動時にライブラリがこのファイルを全部読み込み（Direct3D 12 でアップロードが安全なのはこの時点です）、シーンが読み込まれるたびに、元のテクスチャを使っていたマテリアルのプロパティとスプライトすべてに入れます。スプライトは rect、pivot、pixels-per-unit を引き継ぐので、PNG は元と同じサイズにしてください。`AssetReplacements.ApplyNow()` は、その後にゲームが作ったマテリアルやスプライトにも同じことをします。2 つの Mod が同じテクスチャを差し替えたときは、両方の名前が log とタブに出て、フォルダ名の並びで後ろの Mod が勝ちます。黙って上書きすることはありません。
+
+`AssetCatalog.Textures()`、`Materials()`、`Meshes()`、`Shaders()` が、いま読み込まれているものを、名前、サイズ、形式、使っているマテリアルとスプライトの数とともに一覧にします。読み込み済みオブジェクトをすべて走査するので、毎フレームではなく、ボタンを押したときに呼んでください。
+
+Assets タブの **Reload files**（[Console](Console-ja) の `assets reload` でも可）は、変わった PNG をゲームを動かしたまま読み直します。`[Reload] WatchFiles` なら、ファイルが変わってから 0.5 秒後に自動で読み直します（Direct3D 12 では動きません）。どちらも **Developer tools** がオンのときだけです。リロード中のクラッシュは印のファイルで次の起動時に分かり、Mods 画面にそう出て、自分で戻すまでリロードはオフになります。詳しい話と、メッシュや書き出しの予定：[docs/ASSET_TOOL.ja.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/ASSET_TOOL.ja.md)。
+
 ## どの言語でも出せるフォント
 
 ゲームのフォントはラテン文字向けです。日本語、中国語、韓国語、ヘブライ語などは、ライブラリがシステムのフォントを読み込み、TextMeshPro の代替フォントに加えます。
@@ -64,7 +78,7 @@ private void Awake()
 
 言語は `ja`、`zh-Hans`、`zh-Hant`、`ko`、`he` のようなロケールコードで指定します。
 
-ライブラリの設定 **AtlasPointSize**（Mods 画面）で、代替フォントの文字の鮮明さを変えられます。
+ライブラリの設定 **Font atlas point size**（Mods 画面の **Show advanced settings** をオンにすると出ます。再起動後に反映）で、代替フォントの文字の鮮明さを変えられます。
 
 ## やめてほしいこと
 
