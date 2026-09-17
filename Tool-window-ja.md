@@ -73,6 +73,9 @@ GUI.EndScrollView();
 | `event Action<bool> OpenChanged` | 開いた・閉じたときに呼ばれる |
 | `IDisposable AddTab(string owner, string title, Action<Rect> draw, int order = 0)` | タブを足す |
 | `IDisposable AddCommand(string owner, string name, string help, Func<string[], string> run, Func<string[], IEnumerable<string>> complete = null)` | [Console](Console-ja) タブのコマンド（Tool window 1.1.0、実験的） |
+| `IDisposable AddOverlay(string owner, Action<Rect> draw)` | 窓が開いている間、窓より先に、窓の矩形を受け取ってゲーム画面に描く（1.1.0、実験的）。[Inspector](Inspector-ja) の枠とギズモ |
+| `void BlockGameInput(string owner, bool block)` | その持ち主が true にしている間、ゲームの入力を止める。ピックやゲーム画面でのドラッグに（1.1.0、実験的） |
+| `string Drawable(string text)` | いま窓が描ける形の文字列。未準備の文字は `?` に（1.1.0、実験的） |
 | `void Open(string tabTitle = null)` / `void Close()` | ウィンドウを（指定のタブで）開く／閉じる |
 | `void ShowNotice(string message)` | タブが変わるまで、フッターに 1 行のメッセージを出す |
 | `void PrepareCharacters(string characters)` / `bool CanDraw(string text)` | 上記参照 |

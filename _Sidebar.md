@@ -15,6 +15,7 @@
 - [[Tool window]]
 - [[Console]]
 - [[Assets]]
+- [[Inspector]]
 - [[Flags and saves]]
 - [[Game events]]
 - [[Settings meta]]
@@ -25,7 +26,7 @@
 - [FAQ](FAQ-ja)
 - [はじめての Mod](Getting-started-ja)
 - [ほかの Mod と一緒に動かす](Playing-well-with-others-ja)
-- [中核 API](Core-API-ja) · [Text](Text-ja) · [Dialogue](Dialogue-ja) · [Tool window](Tool-window-ja) · [Console](Console-ja) · [Assets](Assets-ja) · [Flags and saves](Flags-and-saves-ja) · [GameEvents](Game-events-ja) · [SettingMeta](Settings-meta-ja)
+- [中核 API](Core-API-ja) · [Text](Text-ja) · [Dialogue](Dialogue-ja) · [Tool window](Tool-window-ja) · [Console](Console-ja) · [Assets](Assets-ja) · [Inspector](Inspector-ja) · [Flags and saves](Flags-and-saves-ja) · [GameEvents](Game-events-ja) · [SettingMeta](Settings-meta-ja)
 
 **Links**
 - [Repository](https://github.com/TomXV/dragnwash-modframework)

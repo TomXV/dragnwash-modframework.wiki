@@ -74,6 +74,9 @@ GUI.EndScrollView();
 | `IDisposable AddTab(string owner, string title, Action<Rect> draw, int order = 0)` | Adds a tab |
 | `void Open(string tabTitle = null)` / `void Close()` | Opens (on a tab) or closes the window |
 | `IDisposable AddCommand(string owner, string name, string help, Func<string[], string> run, Func<string[], IEnumerable<string>> complete = null)` | A command for the [[Console]] tab (Tool window 1.1.0, experimental) |
+| `IDisposable AddOverlay(string owner, Action<Rect> draw)` | Draws over the game while the window is open, before the window, with the window's rectangle (1.1.0, experimental). The [[Inspector]]'s outlines and gizmo |
+| `void BlockGameInput(string owner, bool block)` | Holds the game's input while true for the owner: a pick mode or a drag in the game view (1.1.0, experimental) |
+| `string Drawable(string text)` | The text as the window can draw it now: characters not yet rasterised come out as `?` (1.1.0, experimental) |
 | `void ShowNotice(string message)` | A one-line message in the footer until the tab changes |
 | `void PrepareCharacters(string characters)` / `bool CanDraw(string text)` | See above |
 | `void Fill(Rect rect, Color color)` | Fills a rectangle |
