@@ -30,6 +30,7 @@
 | `IsLibrary` | ほかの Mod が土台にする前提 Mod なら true。Mods 画面で **Library** の印が付き、必要としている Mod が一覧され、オフにする前に確認が出る |
 | `Icon` | `Texture2D`。正方形が理想。`Awake` で作ること（[Assets](Assets-ja) 参照）。`IconPath` より優先 |
 | `IconPath` | 登録時に読み込む PNG か JPG のファイル。`Awake` で登録すること |
+| `Network` | `NetworkUse[]`。Mod が接続するホストをすべて並べる（中核 1.2.0、実験的）。[外と通信する Mod](Going-online-ja) を参照 |
 
 ### ModsScreenPage
 
@@ -118,7 +119,7 @@ GameHooks.Require(MyMod.Guid, "Faster scrubbing", method != null, "ScrubControll
 
 | メンバー | 内容 |
 |---|---|
-| `bool Require(string ownerGuid, string feature, string typeName, string methodName = null)` | 型（とメソッド）があれば true |
+| `bool Require(string ownerGuid, string feature, string typeName, string methodName = null)` | 型（とメソッド）があれば true。`typeName` には Harmony と同じ `"Type:Method"` の 1 つの文字列も渡せる。[Inspector](Inspector-ja) の Code 表示がコピーする形そのもの（中核 1.2.0） |
 | `bool Require(string ownerGuid, string feature, bool passed, string detail)` | 自分で行った確認を記録し、`passed` を返す |
 | `void Unavailable(string ownerGuid, string feature, string reason)` | ゲームのメンバーの有無以外の理由（クラッシュ後に停止、このレンダラーでは不可）で機能を使えない印にする。確認の失敗と同じ表示（中核 1.2.0） |
 | `IReadOnlyList<string> UnavailableFeatures(string ownerGuid)` | 確認に失敗した、その Mod の機能 |

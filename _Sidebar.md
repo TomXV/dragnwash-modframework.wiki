@@ -7,6 +7,7 @@
 **Mod authors**
 - [[Getting started]]
 - [[Playing well with others]]
+- [[Going online]]
 
 **API**
 - [[Core API]]
@@ -26,6 +27,7 @@
 - [FAQ](FAQ-ja)
 - [はじめての Mod](Getting-started-ja)
 - [ほかの Mod と一緒に動かす](Playing-well-with-others-ja)
+- [外と通信する Mod](Going-online-ja)
 - [中核 API](Core-API-ja) · [Text](Text-ja) · [Dialogue](Dialogue-ja) · [Tool window](Tool-window-ja) · [Console](Console-ja) · [Assets](Assets-ja) · [Inspector](Inspector-ja) · [Flags and saves](Flags-and-saves-ja) · [GameEvents](Game-events-ja) · [SettingMeta](Settings-meta-ja)
 
 **Links**

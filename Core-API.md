@@ -30,6 +30,7 @@ The core plugin, `DragNWash.ModFramework.dll`, namespace `DragNWash.ModFramework
 | `IsLibrary` | True for a prerequisite other mods build on. The Mods screen tags it **Library**, lists the mods that need it, and asks before it is switched off |
 | `Icon` | A `Texture2D`, ideally square. Create it in `Awake` (see [[Assets]]). Wins over `IconPath` |
 | `IconPath` | A PNG or JPG file loaded when you register. Register from `Awake` |
+| `Network` | `NetworkUse[]`: every host your mod connects to (core 1.2.0, experimental). See [[Going online]] |
 
 ### ModsScreenPage
 
@@ -118,7 +119,7 @@ GameHooks.Require(MyMod.Guid, "Faster scrubbing", method != null, "ScrubControll
 
 | Member | What it does |
 |---|---|
-| `bool Require(string ownerGuid, string feature, string typeName, string methodName = null)` | True when the type (and method) exists |
+| `bool Require(string ownerGuid, string feature, string typeName, string methodName = null)` | True when the type (and method) exists. `typeName` may also be Harmony's `"Type:Method"` in one string, as the [[Inspector]]'s Code view copies it (core 1.2.0) |
 | `bool Require(string ownerGuid, string feature, bool passed, string detail)` | Records your own check and returns `passed` |
 | `void Unavailable(string ownerGuid, string feature, string reason)` | Marks a feature unavailable for another reason (switched off after a crash, refused on this renderer); shown like a failed check (core 1.2.0) |
 | `IReadOnlyList<string> UnavailableFeatures(string ownerGuid)` | Features of a mod that failed a check |

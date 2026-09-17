@@ -27,6 +27,7 @@ Open **Mods** from the game's **Options** screen. It works with mouse and gamepa
 - **List on the left:** every BepInEx mod that loaded, including ones that do not use the framework.
   - **Library** marks a prerequisite other mods build on.
   - **Conflict** marks mods that patch the same game method as another mod. They may still work; if something breaks, start there.
+  - **Online** marks mods that use the internet (core 1.2.0). Its **Internet** page says where each connects, what for, what is sent and how to turn it off. In warning colour, it means the mod connected somewhere it did not tell you about. See [[Going online]].
 - **Details on the right:** description, version, authors, website, which libraries the mod uses, and which features are unavailable on this game build.
 - **Settings:** a mod's BepInEx settings appear as a page you can change in game.
 - **On/off:** takes effect the next time you start the game. Switching off a mod that other mods need asks you first.

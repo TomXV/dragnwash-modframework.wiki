@@ -11,6 +11,10 @@ The framework's first principle is that **every mod runs safely together**. This
 5. **Do not replace another mod's service.** `Services.Register` refuses a second provider; ask with `Services.TryGet` and handle it being absent.
 6. **Keep game types out of your public API** if other mods build on you.
 7. **Do not ship the game's files**: no assets, script text or game DLLs in your repository or releases.
+8. **Keep developer features behind the developer-tools switch** (`DeveloperTools.Enabled`), off for players.
+9. **Take the game's events from `GameEvents`** ([[Game events]]), so one failing handler does not stop the others.
+10. **Say so before you rely on reloading** (`ModInfo.Reloadable`).
+11. **Say so before you go online.** List every host in `ModInfo.Network`; send anything about the player only after they turn it on ([[Going online]]).
 
 ## What a Conflict means
 
