@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TomXV/dragnwash-modframework/main/images/logo-notagames.png"><img src="https://raw.githubusercontent.com/TomXV/dragnwash-modframework/main/images/logo-notagames-panel.png" alt="Drag'n Wash ModFramework" width="420"></picture></p>
+
 [English](Home) | 日本語
 
 **Drag'n Wash ModFramework** は、[Drag'n Wash](https://store.steampowered.com/app/4739660/) 用の前提 Mod（BepInEx 5）です。ゲームに入り込む仕組みを 1 か所にまとめ、ほかの Mod に安定した API を提供することで、いくつもの Mod がぶつからずに一緒に動けるようにします。第一の原則は **すべての Mod が一緒に安全に動くこと** です。
@@ -36,3 +38,5 @@
 正本はリポジトリの `docs/` です。この Wiki と食い違うときはリポジトリを信じて、Issue で知らせてください。英語版と日本語版で食い違うときは英語版が新しい内容です。
 
 *非公式のファン制作物で、Gator Dragon Games とは関係ありません。ゲームのファイルは含みません。*
+
+*ロゴは [NotaGames](https://github.com/NotaGames) さんが、ゲームのロゴをもとに描いたものです（許可を得て使用）。*

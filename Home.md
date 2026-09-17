@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TomXV/dragnwash-modframework/main/images/logo-notagames.png"><img src="https://raw.githubusercontent.com/TomXV/dragnwash-modframework/main/images/logo-notagames-panel.png" alt="Drag'n Wash ModFramework" width="420"></picture></p>
+
 English | [日本語](Home-ja)
 
 **Drag'n Wash ModFramework** is a prerequisite mod for [Drag'n Wash](https://store.steampowered.com/app/4739660/) (BepInEx 5). It keeps the code that hooks into the game in one place and gives other mods a stable API, so several mods can run together without breaking each other. Its first principle: **every mod runs safely together**.
@@ -36,3 +38,5 @@ The latest release is core **1.1.2** with the libraries at **1.0.0**. On `main`,
 The repository's `docs/` are the source of truth; when this wiki and them disagree, trust the repository and open an issue.
 
 *Unofficial fan project, not affiliated with Gator Dragon Games. It contains no game files.*
+
+*Logo by [NotaGames](https://github.com/NotaGames), after the game's own logo, used with permission.*
