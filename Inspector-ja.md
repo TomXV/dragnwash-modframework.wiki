@@ -1,6 +1,10 @@
 [English](Inspector) | 日本語
 
-> **実験的な機能で、今後もそのままです。** ライブラリ **Inspector**、`DragNWash.ModFramework.Inspector.dll`、名前空間 `DragNWash.ModFramework.Inspector`。`main` にありますが、まだリリースには含まれていません。変わったりなくなったりすることがあり、これで加えた編集は動いているセッションを壊すことがあります。フレームワークのリリースには同梱し、Mod のリリースは [Tool window](Tool-window-ja) だけを同梱して外せます（Drag'n Wash Localization は外しています）。
+> **実験的な機能で、今後もそのままです。** ライブラリ **Inspector**、`DragNWash.ModFramework.Inspector.dll`、名前空間 `DragNWash.ModFramework.Inspector`。フレームワーク 1.2.0 でリリースしました。変わったりなくなったりすることがあり、これで加えた編集は動いているセッションを壊すことがあります。フレームワークのリリースには同梱し、Mod のリリースは [Tool window](Tool-window-ja) だけを同梱して外せます（Drag'n Wash Localization は外しています）。
+
+## 導入
+
+手動での導入が必要です。Inspector は、Mod に同梱されるインストーラーには入っておらず、Drag'n Wash Localization にも入っていません。使うときは、[フレームワークのリリース](https://github.com/TomXV/dragnwash-modframework/releases)から `DragNWash.ModFramework-<バージョン>.zip` をダウンロードし、中の `BepInEx/plugins/DragNWash.ModFramework.Inspector` フォルダーを、ゲームの `BepInEx/plugins` フォルダーにコピーしてください。そのうえで **Developer tools**（Options → Mods → Drag'n Wash ModFramework）をオンにし、F1 を押します。外すときは、そのフォルダーを削除します。
 
 Tool window（F1。**Developer tools** がオンのとき）の **Inspector** タブ。シーンのオブジェクト、そのコンポーネントとマテリアル、すべてのフィールドとプロパティを、ゲームを動かしたまま読み、書き換えられます。Unity のエディターの Inspector がやることを、ビルドしかないゲームに対して。何も保存しません。編集はシーンの読み直しかゲームの終了までのものです。
 

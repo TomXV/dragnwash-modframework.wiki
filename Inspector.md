@@ -1,6 +1,10 @@
 English | [日本語](Inspector-ja)
 
-> **Experimental, and it stays that way.** The **Inspector** library, `DragNWash.ModFramework.Inspector.dll`, namespace `DragNWash.ModFramework.Inspector`, on `main` but not yet in a release. It may change or go away, and an edit made with it can break the running session. The framework's release ships it; a mod's release can ship the [[Tool window]] without it (Drag'n Wash Localization does).
+> **Experimental, and it stays that way.** The **Inspector** library, `DragNWash.ModFramework.Inspector.dll`, namespace `DragNWash.ModFramework.Inspector`, released with framework 1.2.0. It may change or go away, and an edit made with it can break the running session. The framework's release ships it; a mod's release can ship the [[Tool window]] without it (Drag'n Wash Localization does).
+
+## Installing
+
+The Inspector is not in the installers that mods ship, and Drag'n Wash Localization leaves it out, so it has to be installed by hand: download `DragNWash.ModFramework-<version>.zip` from the [framework's releases](https://github.com/TomXV/dragnwash-modframework/releases) and copy its `BepInEx/plugins/DragNWash.ModFramework.Inspector` folder into the game's `BepInEx/plugins` folder. Then turn on **Developer tools** (Options → Mods → Drag'n Wash ModFramework) and press F1. To remove it, delete that folder.
 
 An **Inspector** tab in the Tool window (F1, with **Developer tools** on): the scene's objects, their components and materials, and every field and property, readable and editable while the game runs. What Unity's own Inspector does in the editor, for a game one only has as a build. Nothing is saved: an edit lasts until the scene reloads or the game quits.
 
