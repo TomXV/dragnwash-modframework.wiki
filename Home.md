@@ -9,9 +9,14 @@ English | [日本語](Home-ja)
 | I want to | Read |
 |---|---|
 | Install mods, use the Mods screen, fix a problem | [[For players]] |
+| Turn on the Inspector and the F1 tool window | [[Inspector]] (Installing) |
+| Find out why the game crashed | [[Crash reports]] |
 | Make my first mod on the framework | [[Getting started]] |
-| Look up what an API does | [[Core API]], [[Text]], [[Dialogue]], [[Tool window]], [[Console]], [[Assets]], [[Inspector]], [[Flags and saves]], [[Game events]], [[Settings meta]] |
-| Make sure my mod works next to others | [[Playing well with others]] |
+| Follow the rules that keep every mod safe together | [[Playing well with others]] (the mod author guide) |
+| Look up what an API does | [[Core API]], [[Text]], [[Dialogue]], [[Tool window]], [[Console]], [[Assets]], [[Inspector]], [[Flags and saves]], [[Game events]], [[Settings meta]], [[Operations]] |
+| Ship my mod with an installer, reload it while the game runs | [[Installer]], [[Mod reload]] |
+| Make a mod with no code | [[Overrides]] |
+| Let an AI client read the game, or see the game's code as a graph | [[Bridge]], [[Code graph]] |
 | Find a quick answer | [[FAQ]] |
 
 ## What is in it
@@ -25,17 +30,19 @@ English | [日本語](Home-ja)
 | **Assets** | `…modframework.assets` | Fonts for any language, textures and asset bundles, safe on Direct3D 12 |
 | **Flags and saves** | `…modframework.saves` | Save slots, flags and a history of every save |
 | **Inspector** (experimental) | `…modframework.inspector` | The scene's objects and values, editable in the game; a gizmo and a free camera |
+| **Overrides** (experimental, not released yet) | `…modframework.overrides` | Mods with no code: values in the game changed from JSON files |
+| **Bridge** (experimental, not released yet) | `…modframework.bridge` | AI clients on this computer read the game over MCP; the code graph page and app |
 
-The latest release is core **1.1.2** with the libraries at **1.0.0**. On `main`, not yet released: core **1.2.0** (the developer-tools switch, text and key-binding fields on the settings pages, [[Game events]], [[Settings meta]]) and Tool window, Assets and Dialogue **1.1.0** ([[Console]], texture replacements and reloading, stable line keys), plus a new [[Inspector]] library (1.0.0), all experimental until released; the Inspector stays experimental after that. From 1.0.0 on, a change that breaks a public API comes only with a new major version.
+The latest release is **framework 1.3.0** (2026-09-19): core 1.3.0, Tool window 1.1.1, Assets 1.1.1, Flags and saves 1.0.1, Dialogue 1.1.0, Inspector 1.0.0, Text 1.0.0. On `main`, not released yet: the [[Overrides]] and [[Bridge]] libraries, the [[Code graph]], the [[Operations]] registry, new Inspector views (rigidbodies, animators, scenes and levels) and Assets 1.2.0 (pictures per language); pages and sections about them are marked. From 1.0.0 on, a change that breaks a public API comes only with a new major version.
 
 ## Links
 
 - Source, releases and issues: [TomXV/dragnwash-modframework](https://github.com/TomXV/dragnwash-modframework)
 - Steam guide: [English](https://steamcommunity.com/sharedfiles/filedetails/?id=3801750669) · [日本語](https://steamcommunity.com/sharedfiles/filedetails/?id=3801748578)
-- In the repository: [GUIDE.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GUIDE.md) (rules for mod authors), [DESIGN.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/DESIGN.md), [GAME_BUILDS.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GAME_BUILDS.md), [CHANGELOG.md](https://github.com/TomXV/dragnwash-modframework/blob/main/CHANGELOG.md)
+- Design records in the repository: [DESIGN.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/DESIGN.md), [ROADMAP.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/ROADMAP.md), [API_PLAN.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/API_PLAN.md), [CONTENT_POLICY.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/CONTENT_POLICY.md) (what may be shipped from the game), [GAME_BUILDS.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GAME_BUILDS.md), [CHANGELOG.md](https://github.com/TomXV/dragnwash-modframework/blob/main/CHANGELOG.md)
 - Mods built on it: [Drag'n Wash Localization](https://github.com/TomXV/dragnwash-localization)
 
-The repository's `docs/` are the source of truth; when this wiki and them disagree, trust the repository and open an issue.
+This wiki is the framework's documentation for players and mod authors; the repository's `docs/` keep the design and research behind it. If something here is wrong or missing, open an [issue](https://github.com/TomXV/dragnwash-modframework/issues).
 
 *Unofficial fan project, not affiliated with Gator Dragon Games. It contains no game files.*
 

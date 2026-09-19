@@ -1,6 +1,6 @@
 English | [日本語](Settings-meta-ja)
 
-> **Experimental.** In the core from 1.2.0, on `main` but not yet in a release.
+> **Experimental.** In the core from 1.2.0 (framework 1.2.0).
 
 The Mods screen (Options → Mods → your mod → Settings) shows every BepInEx config entry of a mod. `SettingMeta` and `SectionMeta`, in the core (`DragNWash.ModFramework`), say how: a display name, an order, whether an entry is advanced, whether a change needs a restart, and the same for a section. Nothing is required; without them the page lists entries by section and key.
 

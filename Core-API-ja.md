@@ -126,7 +126,7 @@ GameHooks.Require(MyMod.Guid, "Faster scrubbing", method != null, "ScrubControll
 
 ## DeveloperTools（実験的、中核 1.2.0）
 
-Mod を作る人や翻訳者のための機能をまとめて切り替える 1 つのスイッチで、**既定はオフ**です。Options → Mods → Drag'n Wash ModFramework → Developer tools。オフの間は [Tool window](Tool-window-ja) は開かず、テクスチャのリロードも断られます。自分の Mod の書き出し、ホットリロード、デバッグ用のキーや窓も、この内側に置いてください（[GUIDE のルール 8](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GUIDE.ja.md)）。
+Mod を作る人や翻訳者のための機能をまとめて切り替える 1 つのスイッチで、**既定はオフ**です。Options → Mods → Drag'n Wash ModFramework → Developer tools。オフの間は [Tool window](Tool-window-ja) は開かず、テクスチャのリロードも断られます。自分の Mod の書き出し、ホットリロード、デバッグ用のキーや窓も、この内側に置いてください（[GUIDE のルール 8](Playing-well-with-others-ja)）。
 
 ```csharp
 if (DeveloperTools.Enabled) ExportWorkingCopy();

@@ -1,12 +1,12 @@
 [English](Game-events) | 日本語
 
-> **実験的な機能です。** 中核 1.2.0 から `main` に入っていますが、まだリリースには含まれていません。
+> **実験的な機能です。** 中核 1.2.0（フレームワーク 1.2.0）から入っています。
 
 中核（`DragNWash.ModFramework`）の `GameEvents` は、ゲームの出来事をフレームワークが 1 回だけ受け取り、Mod ごとに切り離して渡します。例外を投げた処理はログに残り、Mods 画面でその Mod の下に表示され、ほかの Mod の処理はそのまま動きます。
 
 ## 直接つながない理由
 
-`SceneManager.sceneLoaded` に直接つないだ処理が例外を投げると、あとから登録したすべての Mod の処理が止まり、どの Mod のせいかも分かりません。フレームワークの第一原則が防ぎたいのはまさにこれなので、[GUIDE のルール 9](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GUIDE.ja.md) では、これらの出来事は `GameEvents` から受け取るようお願いしています。
+`SceneManager.sceneLoaded` に直接つないだ処理が例外を投げると、あとから登録したすべての Mod の処理が止まり、どの Mod のせいかも分かりません。フレームワークの第一原則が防ぎたいのはまさにこれなので、[GUIDE のルール 9](Playing-well-with-others-ja) では、これらの出来事は `GameEvents` から受け取るようお願いしています。
 
 ## 使い方
 

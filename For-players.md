@@ -33,8 +33,13 @@ Open **Mods** from the game's **Options** screen. It works with mouse and gamepa
 - **On/off:** takes effect the next time you start the game. Switching off a mod that other mods need asks you first.
 - **Uninstall** (core 1.1.0 and later): press it twice and the mod is removed the next time you start the game; until then you can cancel. The framework, its libraries and BepInEx are removed with an installer instead.
 
+## Developer tools and the F1 window
+
+The tools for mod makers and translators (the F1 tool window with its Console and other tabs, the [[Inspector]], the [[Bridge]]) run only while **Developer tools** is on: Options → Mods → Drag'n Wash ModFramework → Developer tools. Off, none of it runs. If you only play, leave it off. The Inspector has to be installed by hand; see [[Inspector]].
+
 ## Something is wrong
 
+1. If the game crashed, read the window that opens after it (framework 1.3.0), or the report in `BepInEx/CrashReports`: [[Crash reports]].
 1. Switch mods off one at a time in the Mods screen and restart, to find which one causes it.
 2. Look at `BepInEx/LogOutput.log` in the game folder. Lines with `Error` or `Exception`, and the list "Game methods patched by more than one mod", are the useful parts.
 3. On Windows on ARM, add `-force-d3d11` to the game's Steam launch options (a game issue, not a mod issue).

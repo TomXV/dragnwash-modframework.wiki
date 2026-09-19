@@ -126,7 +126,7 @@ GameHooks.Require(MyMod.Guid, "Faster scrubbing", method != null, "ScrubControll
 
 ## DeveloperTools (experimental, core 1.2.0)
 
-One switch for everything meant for mod makers and translators rather than players, **off by default**: Options → Mods → Drag'n Wash ModFramework → Developer tools. Off, the [[Tool window]] stays closed and texture reloading is refused. Keep your own exports, hot reload, debug keys and windows behind it ([GUIDE rule 8](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GUIDE.md)).
+One switch for everything meant for mod makers and translators rather than players, **off by default**: Options → Mods → Drag'n Wash ModFramework → Developer tools. Off, the [[Tool window]] stays closed and texture reloading is refused. Keep your own exports, hot reload, debug keys and windows behind it ([GUIDE rule 8](Playing-well-with-others)).
 
 ```csharp
 if (DeveloperTools.Enabled) ExportWorkingCopy();

@@ -12,7 +12,10 @@ The title screen shows "Drag'n Wash ModFramework &lt;version&gt;" and the number
 On/off takes effect the next time the game starts.
 
 **The game crashes on Windows.**
-Check `BepInEx/LogOutput.log`. On Windows on ARM, add `-force-d3d11` to the launch options. If a specific mod causes it, switch mods off one at a time.
+From framework 1.3.0 a window opens after the crash and says what happened; the report stays in `BepInEx/CrashReports` ([[Crash reports]]). Also check `BepInEx/LogOutput.log`. On Windows on ARM, add `-force-d3d11` to the launch options. If a specific mod causes it, switch mods off one at a time.
+
+**How do I open the F1 window, or turn on the Inspector?**
+Turn on **Developer tools**: Options → Mods → Drag'n Wash ModFramework → Developer tools. Then F1 opens the tool window. The Inspector is not in the installers that mods ship (Drag'n Wash Localization leaves it out): copy the `BepInEx/plugins/DragNWash.ModFramework.Inspector` folder from the framework's release zip into the game's `BepInEx/plugins`. Step by step: [[Inspector]].
 
 **The game freezes after I switch to another window and come back.**
 This happens on DirectX 12 with Window Mode set to **Exclusive**, and is not caused by mods: the game's graphics code gets stuck while Windows leaves or re-enters exclusive fullscreen. Add `-force-d3d11` to the launch options (verified), or use **Fullscreen** instead of **Exclusive**. Details in [Drag'n Wash Localization's README](https://github.com/TomXV/dragnwash-localization#freeze-after-switching-windows-in-exclusive-fullscreen-windows).

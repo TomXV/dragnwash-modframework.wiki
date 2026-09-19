@@ -33,8 +33,13 @@ zip を展開すると、プラグインが `BepInEx/plugins/DragNWash.ModFramew
 - **オン・オフ：** 次にゲームを起動したときに反映されます。ほかの Mod が必要としている Mod をオフにしようとすると、先に確認します
 - **アンインストール**（中核 1.1.0 以降）：2 回押すと、次にゲームを起動したときにその Mod が削除されます。それまでは取り消せます。フレームワーク、ライブラリ、BepInEx はインストーラーで削除します
 
+## 開発者ツールと F1 の窓
+
+Mod を作る人や翻訳する人のための道具（Console などのタブがある F1 のツールの窓、[Inspector](Inspector-ja)、[Bridge](Bridge-ja)）は、**Developer tools**（開発者ツール）がオンのときだけ動きます：Options → Mods → Drag'n Wash ModFramework → Developer tools。オフのときは何も動きません。遊ぶだけなら、オフのままにしてください。Inspector は自分で入れる必要があります。[Inspector](Inspector-ja) を見てください。
+
 ## うまく動かないとき
 
+1. ゲームが落ちたときは、そのあとに開く窓（フレームワーク 1.3.0 から）か、`BepInEx/CrashReports` のレポートを見る：[クラッシュレポート](Crash-reports-ja)
 1. Mods 画面で Mod を 1 つずつオフにして再起動し、どれが原因か確かめる
 2. ゲームのフォルダの `BepInEx/LogOutput.log` を見る。`Error` や `Exception` の行と、「Game methods patched by more than one mod」の一覧が手がかりになります
 3. Windows on ARM では、ゲームの Steam の起動オプションに `-force-d3d11` を入れる（Mod ではなくゲーム側の問題です）

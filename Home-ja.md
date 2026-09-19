@@ -9,9 +9,14 @@
 | やりたいこと | 読むページ |
 |---|---|
 | Mod を入れる、Mods 画面を使う、困ったとき | [プレイヤー向け](For-players-ja) |
+| Inspector と F1 のツールウィンドウを使えるようにする | [Inspector](Inspector-ja)（入れ方） |
+| ゲームが落ちた理由を調べる | [クラッシュレポート](Crash-reports-ja) |
 | フレームワークの上で最初の Mod を作る | [はじめての Mod](Getting-started-ja) |
-| API の使い方を調べる | [中核 API](Core-API-ja)、[Text](Text-ja)、[Dialogue](Dialogue-ja)、[Tool window](Tool-window-ja)、[Console](Console-ja)、[Assets](Assets-ja)、[Inspector](Inspector-ja)、[Flags and saves](Flags-and-saves-ja)、[GameEvents](Game-events-ja)、[SettingMeta](Settings-meta-ja) |
-| ほかの Mod と一緒に動くか確かめる | [ほかの Mod と一緒に動かす](Playing-well-with-others-ja) |
+| すべての Mod が一緒に安全に動くためのきまりを知る | [ほかの Mod と一緒に動かす](Playing-well-with-others-ja)（Mod 作者のガイド） |
+| API の使い方を調べる | [中核 API](Core-API-ja)、[Text](Text-ja)、[Dialogue](Dialogue-ja)、[Tool window](Tool-window-ja)、[Console](Console-ja)、[Assets](Assets-ja)、[Inspector](Inspector-ja)、[Flags and saves](Flags-and-saves-ja)、[GameEvents](Game-events-ja)、[SettingMeta](Settings-meta-ja)、[操作の登録簿](Operations-ja) |
+| Mod をインストーラーつきで配る、ゲームを動かしたまま Mod を読み直す | [インストーラー](Installer-ja)、[Mod の再読み込み](Mod-reload-ja) |
+| コードのない Mod を作る | [Overrides](Overrides-ja) |
+| AI クライアントにゲームを読ませる、ゲームのコードをグラフで見る | [Bridge](Bridge-ja)、[コードのグラフ](Code-graph-ja) |
 | よくある質問 | [FAQ](FAQ-ja) |
 
 ## 中身
@@ -25,17 +30,19 @@
 | **Assets** | `…modframework.assets` | どの言語でも表示できるフォント、テクスチャとアセットバンドルを Direct3D 12 でも安全に読み込む |
 | **Flags and saves** | `…modframework.saves` | セーブスロット、フラグ、すべてのセーブの履歴 |
 | **Inspector**（実験的） | `…modframework.inspector` | シーンのオブジェクトと値をゲーム内で編集。ギズモとフリーカメラ |
+| **Overrides**（実験的、まだリリースしていません） | `…modframework.overrides` | コードのない Mod：JSON のファイルでゲームの値を変える |
+| **Bridge**（実験的、まだリリースしていません） | `…modframework.bridge` | この PC の AI クライアントが MCP でゲームを読む。コードのグラフのページとアプリ |
 
-最新のリリースは中核 **1.1.2**、ライブラリ **1.0.0** です。`main` にはまだリリースしていない中核 **1.2.0**（開発者ツールのスイッチ、設定ページの文字列とキー割り当ての入力欄、[GameEvents](Game-events-ja)、[SettingMeta](Settings-meta-ja)）と、Tool window、Assets、Dialogue の **1.1.0**（[Console](Console-ja)、テクスチャの差し替えとリロード、安定した行キー）、新しい [Inspector](Inspector-ja) ライブラリ（1.0.0）が入っています。リリースまでは実験的な扱いで、Inspector はその後も実験的なままです。1.0.0 以降、公開 API の互換性を壊す変更はメジャーバージョンを上げるときだけにします。
+最新のリリースは **フレームワーク 1.3.0**（2026-09-19）です。中核 1.3.0、Tool window 1.1.1、Assets 1.1.1、Flags and saves 1.0.1、Dialogue 1.1.0、Inspector 1.0.0、Text 1.0.0 が入っています。`main` には、まだリリースしていない [Overrides](Overrides-ja) と [Bridge](Bridge-ja) のライブラリ、[コードのグラフ](Code-graph-ja)、[操作の登録簿](Operations-ja)、Inspector の新しい表示（Rigidbody、Animator、シーンとレベル）、Assets 1.2.0（言語ごとの画像）があり、それらのページや節には印を付けています。1.0.0 以降、公開 API の互換性を壊す変更はメジャーバージョンを上げるときだけにします。
 
 ## リンク
 
 - ソースコード、リリース、Issue：[TomXV/dragnwash-modframework](https://github.com/TomXV/dragnwash-modframework)
 - Steam ガイド：[日本語](https://steamcommunity.com/sharedfiles/filedetails/?id=3801748578) · [English](https://steamcommunity.com/sharedfiles/filedetails/?id=3801750669)
-- リポジトリ内の資料：[GUIDE.ja.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GUIDE.ja.md)（Mod 作者向けのルール）、[DESIGN.ja.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/DESIGN.ja.md)、[GAME_BUILDS.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GAME_BUILDS.md)、[CHANGELOG.md](https://github.com/TomXV/dragnwash-modframework/blob/main/CHANGELOG.md)
+- リポジトリにある設計の記録：[DESIGN.ja.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/DESIGN.ja.md)、[ROADMAP.ja.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/ROADMAP.ja.md)、[API_PLAN.ja.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/API_PLAN.ja.md)、[CONTENT_POLICY.ja.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/CONTENT_POLICY.ja.md)（ゲームのものを何まで配ってよいか）、[GAME_BUILDS.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GAME_BUILDS.md)、[CHANGELOG.md](https://github.com/TomXV/dragnwash-modframework/blob/main/CHANGELOG.md)
 - これを使っている Mod：[Drag'n Wash Localization](https://github.com/TomXV/dragnwash-localization)
 
-正本はリポジトリの `docs/` です。この Wiki と食い違うときはリポジトリを信じて、Issue で知らせてください。英語版と日本語版で食い違うときは英語版が新しい内容です。
+この Wiki が、プレイヤーと Mod 作者のためのフレームワークの説明書です。リポジトリの `docs/` には、その裏にある設計と調査の記録を置いています。間違いや足りないところを見つけたら、[Issue](https://github.com/TomXV/dragnwash-modframework/issues) で知らせてください。英語版と日本語版で食い違うときは英語版が新しい内容です。
 
 *非公式のファン制作物で、Gator Dragon Games とは関係ありません。ゲームのファイルは含みません。*
 

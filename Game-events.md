@@ -1,12 +1,12 @@
 English | [日本語](Game-events-ja)
 
-> **Experimental.** In the core from 1.2.0, on `main` but not yet in a release.
+> **Experimental.** In the core from 1.2.0 (framework 1.2.0).
 
 `GameEvents`, in the core (`DragNWash.ModFramework`): the game's events, received once by the framework and handed to each mod on its own. A handler that throws is logged and shown on the Mods screen under its mod, and the other mods' handlers still run.
 
 ## Why not subscribe directly
 
-A handler on `SceneManager.sceneLoaded` that throws stops every mod that subscribed after it, and nobody can tell which mod it was. That is the failure the framework's first principle exists to prevent, so [GUIDE rule 9](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GUIDE.md) asks mods to take these events from `GameEvents` instead.
+A handler on `SceneManager.sceneLoaded` that throws stops every mod that subscribed after it, and nobody can tell which mod it was. That is the failure the framework's first principle exists to prevent, so [GUIDE rule 9](Playing-well-with-others) asks mods to take these events from `GameEvents` instead.
 
 ## Use
 
