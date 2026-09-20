@@ -36,7 +36,7 @@ Handlers run just before the text appears. An exception in one is logged and the
 
 ### Who says a line: SpeakerGuess
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 Dialogue 1.2.0 adds two properties to `DialogueLine`:
 
@@ -121,7 +121,7 @@ Make records from text you saw on screen with `LineResolver.RecordFor(text, line
 
 ## Read operations
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 Dialogue 1.2.0 registers two read operations in the [[Operations]] registry, which the Console's `op` command can run:
 

@@ -1,6 +1,6 @@
 English | [日本語](Bridge-ja)
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 The **Bridge** (`DragNWash.ModFramework.Bridge`, version 0.1.0) lets AI clients on your computer, such as Claude Code, VS Code and Cursor, **read** the running game through the [Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18) (MCP): objects and their values, the log, the mods, the saves, the dialogue. It cannot change anything. It is for people who make or debug mods; players never need it.
 

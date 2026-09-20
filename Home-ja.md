@@ -30,10 +30,10 @@
 | **Assets** | `…modframework.assets` | どの言語でも表示できるフォント、テクスチャとアセットバンドルを Direct3D 12 でも安全に読み込む |
 | **Flags and saves** | `…modframework.saves` | セーブスロット、フラグ、すべてのセーブの履歴 |
 | **Inspector**（実験的） | `…modframework.inspector` | シーンのオブジェクトと値をゲーム内で編集。ギズモとフリーカメラ |
-| **Overrides**（実験的、まだリリースしていません） | `…modframework.overrides` | コードのない Mod：JSON のファイルでゲームの値を変える |
-| **Bridge**（実験的、まだリリースしていません） | `…modframework.bridge` | この PC の AI クライアントが MCP でゲームを読む。コードのグラフのページとアプリ |
+| **Overrides**（実験的） | `…modframework.overrides` | コードのない Mod：JSON のファイルでゲームの値を変える |
+| **Bridge**（実験的） | `…modframework.bridge` | この PC の AI クライアントが MCP でゲームを読む。コードのグラフのページとアプリ |
 
-最新のリリースは **フレームワーク 1.3.0**（2026-09-19）です。中核 1.3.0、Tool window 1.1.1、Assets 1.1.1、Flags and saves 1.0.1、Dialogue 1.1.0、Inspector 1.0.0、Text 1.0.0 が入っています。`main` には、まだリリースしていない [Overrides](Overrides-ja) と [Bridge](Bridge-ja) のライブラリ、[コードのグラフ](Code-graph-ja)、[操作の登録簿](Operations-ja)、Inspector の新しい表示（Rigidbody、Animator、シーンとレベル）、Assets 1.2.0（言語ごとの画像）があり、それらのページや節には印を付けています。1.0.0 以降、公開 API の互換性を壊す変更はメジャーバージョンを上げるときだけにします。
+最新のリリースは **フレームワーク 1.4.0**（2026-09-20）です。中核と preloader が 1.4.0、Tool window 1.2.0、Dialogue 1.2.0、Assets 1.2.0、Text 1.1.0、Flags and saves 1.1.0、Inspector 1.1.0、それに新しい [Overrides](Overrides-ja) 0.1.0 と [Bridge](Bridge-ja) 0.1.0 が入っています。コードのない Mod、[操作の登録簿](Operations-ja)、[コードのグラフ](Code-graph-ja)、Inspector のオブジェクトエクスプローラー・Animator・Rigidbody・シーンとレベルが今回の中身です。新しいものはすべて実験的な扱いで、各ページにもそう書いてあります。`main` にあってまだリリースしていないのは Graphs ライブラリ（何かを「する」コードのない Mod）で、書き込み操作とエディター待ちです。1.0.0 以降、公開 API の互換性を壊す変更はメジャーバージョンを上げるときだけにします。
 
 ## リンク
 

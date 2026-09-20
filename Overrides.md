@@ -1,6 +1,6 @@
 English | [日本語](Overrides-ja)
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 **Overrides** (`DragNWash.ModFramework.Overrides`, version 0.1.0) runs **mods with no code**: a folder that lists values to change in the game, such as a heavier dragon, a warmer light or a slower sponge. Nothing is compiled and nothing runs; the library reads the files and writes the values when the objects are there. The easiest way to make one is to change values in the [[Inspector]] and press **Export as overrides**.
 

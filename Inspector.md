@@ -35,7 +35,7 @@ An **Inspector** tab in the Tool window (F1, with **Developer tools** on): the s
 
 ## Objects: every loaded object
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 The toolbar starts with a **Scene | Objects** switch. Scene is the tab described above; **Objects** puts an explorer of everything Unity has loaded in the left pane, like Unity's Project window, while the right side stays the same members pane.
 
@@ -75,7 +75,7 @@ Each component has a **Code** view: its type and assembly, its methods, the Harm
 
 ### Code graph
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 The Code view's **Graph** button (on each of the game's methods) and **Type graph** button (for the whole type) open the **code graph**: the same code as a drawing, with a method's blocks and branches, what it calls, its callers, the patches on it and the events that lead to it. It needs the [[Bridge]] library, turned on in its tab of the F1 window. See [[Code graph]].
 
@@ -93,7 +93,7 @@ The Code view's **Graph** button (on each of the game's methods) and **Type grap
 
 ## Rigidbodies
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 The game moves things with Rigidbodies, so the Inspector reads them, lists them and drives a few of their switches. Both `Rigidbody` and `Rigidbody2D` are covered.
 
@@ -104,7 +104,7 @@ The game moves things with Rigidbodies, so the Inspector reads them, lists them 
 
 ## Animators
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 The game moves its characters with Animators, mostly by setting their parameters and layer weights.
 
@@ -116,7 +116,7 @@ The game moves its characters with Animators, mostly by setting their parameters
 
 ## Scenes and levels
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 View → **Scenes and levels** opens a list in place of the members. The game has a few scenes (the title, PlayGame, the scenes after certain levels, the credits) and plays its levels inside PlayGame. Everything here is read from the game's own types, so a game update that renames them turns these tools off.
 
@@ -132,7 +132,7 @@ View → **Scenes and levels** opens a list in place of the members. The game ha
 
 ### Export as overrides
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 With the [[Overrides]] library installed, the History view has **Export as overrides**: your edits become a mod with no code, which the Overrides library applies every time the game starts.
 
@@ -147,7 +147,7 @@ One row is written per place, with the value it holds now; places back at the ga
 
 While no field has the keyboard: **W / E / R** gizmo modes, **Q** off, **P** pick, **H** highlight, **T** tree, **C** camera, **B** bones, **N** wireframe, **M** edit mesh, **Ctrl+Z** undo, **Ctrl+↑** parent, **Esc** closes the menu, the pick or the gizmo.
 
-**The left pane's list** - the tree, the search results and the Objects explorer - is walked with the keys (experimental, not released yet): **↑ ↓** a row, **Page up / Page down** a pane, **Home / End** the ends, **→** opens a folder or a node with children (and steps into an open one), **←** closes it, or goes up to the row it is in when there is nothing to close. Moving onto an object selects it, and the list scrolls only as far as it must. On the Steam Deck, and with any gamepad, the **d-pad** is those keys, and the sticks scroll.
+**The left pane's list** - the tree, the search results and the Objects explorer - is walked with the keys (experimental): **↑ ↓** a row, **Page up / Page down** a pane, **Home / End** the ends, **→** opens a folder or a node with children (and steps into an open one), **←** closes it, or goes up to the row it is in when there is nothing to close. Moving onto an object selects it, and the list scrolls only as far as it must. On the Steam Deck, and with any gamepad, the **d-pad** is those keys, and the sticks scroll.
 
 ## Safe by design
 
@@ -160,9 +160,9 @@ While no field has the keyboard: **W / E / R** gizmo modes, **Q** off, **P** pic
 ## Console and API
 
 - `inspect` lists the roots; `inspect <name or path> [component]` selects (path segments separated by `/`; without a path, the first match by name) and opens the tab on it; `inspect set <path> <component> <member> <value>` sets one value with the same parsing as the row; `inspect pick`. Completion offers object names and, after a path, its component names.
-- `bodies` lists the scene's rigidbodies, fastest first, with their speed, mass, kind and sleep; `bodies pause`, `bodies resume` and `bodies step [count]` drive the physics pause (experimental, not released yet).
-- `objects` lists the loaded objects by kind, `objects <kind> [filter]` one kind, `objects usedby <kind> <name>` where an object is used, and `inspect object <kind> <name>` selects one in the Objects view (experimental, not released yet).
-- Read operations (experimental, not released yet), for the console's `op` and the [[Bridge]]: `inspector.objects.find`, `inspector.objects.children`, `inspector.components.list`, `inspector.member.get` (a component's members as the rows show them, private ones on request) and `inspector.selection.get`. The object explorer adds `inspector.loaded.kinds`, `inspector.loaded.list` and `inspector.loaded.usedby`.
+- `bodies` lists the scene's rigidbodies, fastest first, with their speed, mass, kind and sleep; `bodies pause`, `bodies resume` and `bodies step [count]` drive the physics pause (experimental).
+- `objects` lists the loaded objects by kind, `objects <kind> [filter]` one kind, `objects usedby <kind> <name>` where an object is used, and `inspect object <kind> <name>` selects one in the Objects view (experimental).
+- Read operations (experimental), for the console's `op` and the [[Bridge]]: `inspector.objects.find`, `inspector.objects.children`, `inspector.components.list`, `inspector.member.get` (a component's members as the rows show them, private ones on request) and `inspector.selection.get`. The object explorer adds `inspector.loaded.kinds`, `inspector.loaded.list` and `inspector.loaded.usedby`.
 - `Inspector.Inspect(UnityEngine.Object target)` selects an object, component or material and opens the tab on it, so a mod's own tab can put an **Inspect** button next to anything it lists. The [[Assets]] tab's **Inspect** button on a texture uses it (it opens the texture itself in the Objects view, whose **Used by** lists its materials and sprites).
 - Nothing to declare: every object and component is shown, including a mod's own. A field with Unity's `[HideInInspector]` attribute is hidden; a mod that wants a field hidden uses that.
 - What the Inspector needs from the Tool window is public: `ToolWindow.AddOverlay` (drawing over the game while the window is open), `BlockGameInput` and `Drawable`.

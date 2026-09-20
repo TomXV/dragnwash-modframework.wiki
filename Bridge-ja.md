@@ -1,6 +1,6 @@
 [English](Bridge) | 日本語
 
-> **実験的な機能で、まだリリースしていません**：`main` にあり、次のリリースに入ります。
+> **実験的な機能です**：フレームワーク 1.4.0 から入りました。実験的というのは、あとのバージョンで変わることも、無くなることもある、という意味です。
 
 **Bridge**（`DragNWash.ModFramework.Bridge`、バージョン 0.1.0）は、この PC の AI クライアント（Claude Code、VS Code、Cursor など）が、動いているゲームを [Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18)（MCP）で**読める**ようにするライブラリです。読めるのは、オブジェクトとその値、ログ、Mod、セーブ、会話です。何かを変えることはできません。Mod を作る人やデバッグする人のためのもので、遊ぶだけなら使いません。
 

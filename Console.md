@@ -46,13 +46,13 @@ Type in the line at the bottom and press Enter. While you type, what could come 
 | `clear`, `cls` | clears the console (same as `log clear`) |
 | `assets textures [filter]`, `assets replacements`, `assets apply`, `assets reload` | from the [[Assets]] library |
 | `inspect ...` | selects an object, or sets a value, from the [[Inspector]] library |
-| `op ...` | the operations mods registered; see below (not released yet) |
+| `op ...` | the operations mods registered; see below (experimental) |
 
 A command that throws prints the error in red with the mod that owns it, and nothing else happens. There is no scripting language and none is planned: commands are what mods register.
 
 ## Operations: `op`
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 `op` reaches the [[Operations]] registry: the things each library can do, by name (`library.noun.verb`).
 

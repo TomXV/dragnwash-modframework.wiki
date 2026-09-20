@@ -73,7 +73,7 @@ Failures the library can see are handled per file and never stop the rest: a PNG
 
 ### Pictures per language
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 In Assets 1.2.0, a mod can ship pictures that apply in one language only, such as a sign translated into Japanese. This is what Drag'n Wash Localization uses for its translated pictures.
 
@@ -112,7 +112,7 @@ Not built yet. The plan: every kind that has a plain form can be written to a fi
 
 Exports would go to `BepInEx/exports/<game build>/<kind>/` with a `NOTICE.txt`, from an **Export** button and an `export <kind> <name>` console command, developer tools only; imports would be read at startup and applied like textures, and an export left untouched would be refused in a mod's zip. Animation clips, fonts, compiled shaders and skinned meshes are not in scope.
 
-To change values of components and materials without code today, see [[Overrides]] and the Inspector's **Export as overrides** ([[Inspector]]), both not released yet.
+To change values of components and materials without code, see [[Overrides]] and the Inspector's **Export as overrides** ([[Inspector]]), both new in 1.4.0 and experimental.
 
 ### For mod authors
 

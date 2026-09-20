@@ -30,10 +30,10 @@ English | [日本語](Home-ja)
 | **Assets** | `…modframework.assets` | Fonts for any language, textures and asset bundles, safe on Direct3D 12 |
 | **Flags and saves** | `…modframework.saves` | Save slots, flags and a history of every save |
 | **Inspector** (experimental) | `…modframework.inspector` | The scene's objects and values, editable in the game; a gizmo and a free camera |
-| **Overrides** (experimental, not released yet) | `…modframework.overrides` | Mods with no code: values in the game changed from JSON files |
-| **Bridge** (experimental, not released yet) | `…modframework.bridge` | AI clients on this computer read the game over MCP; the code graph page and app |
+| **Overrides** (experimental) | `…modframework.overrides` | Mods with no code: values in the game changed from JSON files |
+| **Bridge** (experimental) | `…modframework.bridge` | AI clients on this computer read the game over MCP; the code graph page and app |
 
-The latest release is **framework 1.3.0** (2026-09-19): core 1.3.0, Tool window 1.1.1, Assets 1.1.1, Flags and saves 1.0.1, Dialogue 1.1.0, Inspector 1.0.0, Text 1.0.0. On `main`, not released yet: the [[Overrides]] and [[Bridge]] libraries, the [[Code graph]], the [[Operations]] registry, new Inspector views (rigidbodies, animators, scenes and levels) and Assets 1.2.0 (pictures per language); pages and sections about them are marked. From 1.0.0 on, a change that breaks a public API comes only with a new major version.
+The latest release is **framework 1.4.0** (2026-09-20): core and preloader 1.4.0, Tool window 1.2.0, Dialogue 1.2.0, Assets 1.2.0, Text 1.1.0, Flags and saves 1.1.0, Inspector 1.1.0, and the new [[Overrides]] 0.1.0 and [[Bridge]] 0.1.0. It brings mods with no code, the [[Operations]] registry, the [[Code graph]] and, in the Inspector, an object explorer, animators, rigidbodies and scenes and levels; everything new is experimental, and the pages say so. On `main` and not released: the Graphs library (mods with no code that *do* things), which waits for its write operations and its editor. From 1.0.0 on, a change that breaks a public API comes only with a new major version.
 
 ## Links
 

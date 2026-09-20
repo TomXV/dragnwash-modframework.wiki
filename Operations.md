@@ -1,6 +1,6 @@
 English | [日本語](Operations-ja)
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 **Operations** is a registry in the core (`DragNWash.ModFramework`, class `Operations`) of what each library and mod can do, by name, with plain arguments. It is the one thing behind the [[Console]]'s `op` command and the [[Bridge]]'s MCP tools, through which AI clients (Claude Code, VS Code, Cursor) on this computer read the game. The core keeps only the registry; each library registers its own operations.
 

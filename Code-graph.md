@@ -1,6 +1,6 @@
 English | [日本語](Code-graph-ja)
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
 
 The **code graph** shows the game's code as a drawing: a method's blocks and branches, what it calls, the fields it reads and writes, whose patches sit on it and which events lead to it. Clicking a call opens that method. It is for people who make mods and want to know *where* to hook and *what else* a method touches, without dnSpy. It is the [[Inspector]]'s Code view, drawn instead of listed.
 

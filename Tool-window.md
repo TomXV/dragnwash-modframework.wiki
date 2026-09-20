@@ -6,7 +6,7 @@ The **Tool window** library, `DragNWash.ModFramework.ToolWindow.dll`, namespace 
 [BepInDependency(ToolWindow.Guid, BepInDependency.DependencyFlags.HardDependency)]
 ```
 
-The window is drawn with Unity's IMGUI. The library handles what makes that hard in this game: it frees the cursor the game locks when a gamepad is present, stops clicks and drags on the window from reaching the game, turns gamepad and Steam Deck trackpad presses into clicks, scrolls with the sticks, and draws with a font that has Japanese and Chinese glyphs when the system has one. On the Steam Deck and with any gamepad a press over the window is sent back to the system as a real left mouse button, the sticks as real wheel steps and the d-pad as real arrow keys, so every control works there - fields, drags, sliders and scroll bars, and the lists that the arrow keys walk (on `main`, not released yet).
+The window is drawn with Unity's IMGUI. The library handles what makes that hard in this game: it frees the cursor the game locks when a gamepad is present, stops clicks and drags on the window from reaching the game, turns gamepad and Steam Deck trackpad presses into clicks, scrolls with the sticks, and draws with a font that has Japanese and Chinese glyphs when the system has one. On the Steam Deck and with any gamepad a press over the window is sent back to the system as a real left mouse button, the sticks as real wheel steps and the d-pad as real arrow keys, so every control works there - fields, drags, sliders and scroll bars, and the lists that the arrow keys walk.
 
 ## Adding a tab
 
