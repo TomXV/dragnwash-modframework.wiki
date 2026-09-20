@@ -127,7 +127,7 @@ Dialogue 1.2.0 registers two read operations in the [[Operations]] registry, whi
 
 | Operation | Returns |
 |---|---|
-| `dialogue.current` | The conversation now: the node running, whether lines or options are showing, and the last line shown |
+| `dialogue.current` | The conversation now: whether one is running (`running`), its node, whether options are on screen (`options_showing`), the last line shown, and whether this game build lets the library see lines and options at all (`hooks`) |
 | `dialogue.recent` | The last lines and options shown this session (up to 100 are kept), newest last, each with its kind, line ID, node, speaker, where the speaker came from, and text. Parameters: `text` (only lines that contain it) and `max` (1 to 100, 20 when left out) |
 
 ## Other members
