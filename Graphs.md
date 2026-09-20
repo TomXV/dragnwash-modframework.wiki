@@ -82,7 +82,7 @@ BepInEx/plugins/<Mod>/
 | `name`, `description` | optional | For the Mods screen and the editor; the file's name when left out |
 | `variables` | optional | The graph's variables and their first values (text, a number, true/false, null). They live while the game runs; nothing is saved |
 | `on` | required | The events it answers: a list of handlers |
-| `layout` | optional | Where the editor put each block; the game never reads it |
+| `layout` | optional | Where an editor put each block; the game never reads it, and today's editor does not write it |
 
 Any other key is an error, so a typo is found when the file is read rather than ignored. **Every handler and statement has an `id`** that is unique in the file (the editor makes `h1`, `s12`); errors, the log and `layout` all point at a statement by its id, so they stay right when blocks are moved.
 
@@ -199,7 +199,7 @@ And these **writes**, from the [[Overrides]] library - what an overrides row doe
 | `objects.material.set` | A material's shader property | `path`, `material`, `property`, `value`; also `component`, `index`, `scene` |
 | `objects.active.set` | Shows or hides an object | `path`, `active`; also `scene` |
 
-Values are written as text, exactly as the [[Overrides]] page's table says (`2.5`, `true`, `#RRGGBB`, `1, 0.5, 2`). Each write keeps the value it found and puts it back when the graph is stopped, reloaded or fails; each is logged as `graph:<mod>/<file>`, and the [[Inspector]]'s History lists it under that name, where a person can undo it by hand.
+Values are written as text, exactly as the [[Overrides]] page's table says (`2.5`, `true`, `#RRGGBB`, `1, 0.5, 2`). Each write keeps the value it found and puts it back when the graph is stopped, reloaded or fails, newest first; each is logged at Info as `graph:<mod>/<file>`, so the [[Console]] shows who changed what. (The registry also raises `Operations.Written` with the value before and after, for a history view to listen to; the [[Inspector]]'s History does not listen yet, so a graph's writes are not listed there.)
 
 Nothing a graph calls outlives the session. Writing a flag into a save (`saves.flags.set`) is deliberately not offered yet: it changes a file, and that needs its own design.
 
@@ -248,7 +248,7 @@ A file is checked completely before anything runs: its shape, every `call` namin
 
 ### When two graphs meet
 
-Two graphs that change the same thing both write, and the later one wins; the Mods screen notes both mods once, as overrides do. Take-backs run newest first, and one that finds a value it did not write leaves it alone and says so in the log. The same holds for an overrides row and a graph on the same member.
+Two graphs that change the same thing both write, and the later one wins. Stopping a graph runs its take-backs newest first, so its own writes unwind in order - but a take-back puts its value back whether or not another graph wrote over it in the meantime, and nothing yet says on the Mods screen that two mods touched the same member (overrides rows do say it, among themselves). Both are designed and not built; until they are, two graphs on one value are worth avoiding.
 
 ### Content policy
 
