@@ -110,8 +110,8 @@ op saves.flags.list slot=1 filter=intro
 | Flags and saves | `saves.flags.list` | `slot`（必須）、`filter` | スロットのイベントフラグと、フラグカタログの説明 |
 | Flags and saves | `saves.flags.get` | `slot`、`id`（どちらも必須） | 1 つのイベントフラグ |
 | Bridge | `bridge.page.open`（書き換え） | `focus` | この PC の Bridge のページを、サインインした状態で開く |
-| Overrides | `objects.writes` | | このセッションで Overrides ライブラリが変えたもの、誰が頼んだか、同じところを変えた別の Mod（`main` のみ、未リリース） |
+| Overrides | `objects.writes` | | このセッションで Overrides ライブラリが変えたもの、誰が頼んだか、同じところを変えた別の Mod |
 
-`main` にあってまだリリースしていないもの：[Overrides](Overrides-ja) ライブラリの[グラフ](Graphs-ja)向けの書き込み 3 つ（`objects.member.set`、`objects.material.set`、`objects.active.set`）と、Graphs ライブラリの `graphs.*`（ページのエディター専用で、ほかからは見えません）。
+1.4.1 から入ったもの：[Overrides](Overrides-ja) ライブラリの[グラフ](Graphs-ja)向けの書き込み 3 つ（`objects.member.set`、`objects.material.set`、`objects.active.set`）と、Graphs ライブラリの `graphs.*`（ページのエディター専用で、ほかからは見えません）。
 
 各引数の説明と範囲は、Console の `op help <name>` で見られます。

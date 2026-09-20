@@ -1,6 +1,6 @@
 English | [日本語](Graphs-ja)
 
-> **Experimental, not released yet**: on `main`, in the next release.
+> **Experimental**: new in framework 1.4.1. Experimental means it may change, or go away, in a later version.
 
 **Graphs** (`DragNWash.ModFramework.Graphs`, version 0.1.0) runs **mods with no code that do things**: *when this happens, do these things*. "When a scene loads, wait a second, count what it has, write a line to the log." "When this dialogue node starts, hide that object." A graph is a JSON file in a folder with a `mod.json`, like an [[Overrides]] mod - and one mod can have both. Nothing is compiled and no code of yours runs: a graph can only call the [[Operations]] the libraries registered, the same ones the [[Console]]'s `op` command and the [[Bridge]] offer.
 

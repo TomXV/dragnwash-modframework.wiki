@@ -110,8 +110,8 @@ All read, except `bridge.page.open`.
 | Flags and saves | `saves.flags.list` | `slot` (required), `filter` | the event flags in a slot, with what the flag catalog says |
 | Flags and saves | `saves.flags.get` | `slot`, `id` (both required) | one event flag |
 | Bridge | `bridge.page.open` (write) | `focus` | opens the Bridge's page on this computer, signed in |
-| Overrides | `objects.writes` | | what the Overrides library has changed this session, who asked, and the mods that changed the same thing (on `main`, not released) |
+| Overrides | `objects.writes` | | what the Overrides library has changed this session, who asked, and the mods that changed the same thing |
 
-On `main` and not released yet: the [[Overrides]] library's three writes for [[Graphs]] (`objects.member.set`, `objects.material.set`, `objects.active.set`) and the Graphs library's own `graphs.*`, which the page's editor uses and nobody else sees.
+New in 1.4.1: the [[Overrides]] library's three writes for [[Graphs]] (`objects.member.set`, `objects.material.set`, `objects.active.set`) and the Graphs library's own `graphs.*`, which the page's editor uses and nobody else sees.
 
 `op help <name>` in the console gives each parameter's description and limits.
