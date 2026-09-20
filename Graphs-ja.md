@@ -106,7 +106,9 @@ BepInEx/plugins/<Mod>/
 | `dialogue.option.showing` | `line_id`、`text` | [Dialogue](Dialogue-ja) |
 | `saves.written` | `slot` | [Flags and saves](Flags-and-saves-ja) |
 | `timer.every` | | Graphs ライブラリ：`seconds`（0.5 以上）ごと、実時間 |
-| `key.pressed` | `key` | Graphs ライブラリ：指定したキー（`F6` など）。F1 は使えません |
+| `key.pressed` | `key` | Graphs ライブラリ：指定したキー（`F8` など）。F1 は使えません |
+
+**キーは誰のものでもありません。** ほかの Mod が同じキーに設定を持っていれば、両方が反応します。1.4.2 からは、グラフが「ほかに誰が使っているか」を言います（ログ、Console の `graphs`、その Mod の Graphs ページ）。例：*F6 is also Drag'n Wash Localization: [Debug] DumpDialogueKey; both answer it*。拒否はしません（1 つのキーに 2 つの仕事をさせたい場合もあるためです）ので、その行を読んで、意図しない重なりなら別のキーにしてください。なお Drag'n Wash Localization は F6 と F7 をダンプに使っています。
 
 実行はイベントの中では始まりません。値を写しておいて、ライブラリの次のフレームから始まります。ですからグラフが、ほかのライブラリのフックの途中（会話の行を出している最中や、シーンが半分できたところ）で動くことはありませんし、遅いグラフがほかの Mod のイベントを遅らせることもありません。代わりに 1 フレーム遅れるので、行が**出る前に**書き換えることはできません。それは書き換え役（`GameText.AddRewriter`、[Text](Text-ja)）の仕事です。
 

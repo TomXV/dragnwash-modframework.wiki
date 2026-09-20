@@ -106,7 +106,9 @@ The events a graph can answer:
 | `dialogue.option.showing` | `line_id`, `text` | [[Dialogue]] |
 | `saves.written` | `slot` | [[Flags and saves]] |
 | `timer.every` | | the Graphs library: every `seconds` (0.5 or more), real time |
-| `key.pressed` | `key` | the Graphs library: the `key` given, such as `F6`. F1 is refused |
+| `key.pressed` | `key` | the Graphs library: the `key` given, such as `F8`. F1 is refused |
+
+**A key is nobody's.** Another mod may have a setting on the same key, and then both answer it. Since 1.4.2 a graph says who else does, in the log, in `graphs` in the console and on the mod's Graphs page: *F6 is also Drag'n Wash Localization: [Debug] DumpDialogueKey; both answer it*. Nothing is refused - one key doing two things may be exactly what somebody wants - so it is worth reading that line and picking another key if it is not. ([Drag'n Wash Localization](https://github.com/TomXV/dragnwash-localization) uses F6 and F7 for its dumps.)
 
 A run does not start inside the event: the values are copied and the run starts at the library's next frame. So a graph never runs in the middle of another library's hook, and a slow graph cannot slow an event down for other mods. The price is one frame - a graph cannot change a line *before* it appears; that is a text rewriter's job (`GameText.AddRewriter`, [[Text]]).
 
