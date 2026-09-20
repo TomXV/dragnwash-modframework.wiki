@@ -33,6 +33,19 @@ An **Inspector** tab in the Tool window (F1, with **Developer tools** on): the s
 - **Pick**: click an object in the game. uGUI elements first, then the renderer whose screen bounds are smallest around the pointer, so no collider is needed; the mouse wheel walks through overlapping candidates, and the one that would be picked is outlined and named. **Highlight** keeps an outline and a name tag on the selection.
 - **Components** as a strip of buttons over the members (a renderer's materials among them), then the **members**: public first, private behind **Show private**, read live on every repaint (**Freeze** stops that). A Transform shows position, rotation and scale first; **All members** shows the rest. A value set through a private field is the mod author's own risk.
 
+## Objects: every loaded object
+
+> **Experimental, not released yet**: on `main`, in the next release.
+
+The toolbar starts with a **Scene | Objects** switch. Scene is the tab described above; **Objects** puts an explorer of everything Unity has loaded in the left pane, like Unity's Project window, while the right side stays the same members pane.
+
+- **Folders by kind**, each with a count: Textures, Sprites, Materials, Shaders, Meshes, Audio, Animation, Fonts, Data (a folder per ScriptableObject type, the game's own first), Objects outside the scenes, and Other. Each row carries one short fact - a texture's size and format, a mesh's vertex count, a clip's length. **Show hidden** adds what Unity marks hidden; **Close all** folds every folder.
+- **Search** by name, or `t:Material` (any type name) for one kind.
+- **Used by**, on the header of the selected object: every place it is used - renderers, mesh filters and colliders, sprites, audio sources, animators and controllers, materials, and the fields of scripts and ScriptableObjects that can hold it - each with **Go**. It stops at 2,000 places, and says how many objects it looked through and how long it took.
+- The members, editing, **Reset** and **History** work as they do in Scene. The first edit of an object several things share (a material on many renderers) says so once. GameObjects outside the scenes are read-only: they are templates the game keeps loaded, not something in a scene.
+- The list is made in one pass when you open it, on **Refresh** and after a scene load - never on a timer - and the status line says how long that took. In a level with a customer it is about 8,500 objects in 70 to 120 ms. The list keeps instance IDs, not references, so it never keeps an asset loaded by itself.
+- Each view keeps its own search text and its own selection, so switching back to Scene finds what was selected there.
+
 ## Editing
 
 | Type | Control |
@@ -134,6 +147,8 @@ One row is written per place, with the value it holds now; places back at the ga
 
 While no field has the keyboard: **W / E / R** gizmo modes, **Q** off, **P** pick, **H** highlight, **T** tree, **C** camera, **B** bones, **N** wireframe, **M** edit mesh, **Ctrl+Z** undo, **Ctrl+↑** parent, **Esc** closes the menu, the pick or the gizmo.
 
+**The left pane's list** - the tree, the search results and the Objects explorer - is walked with the keys (experimental, not released yet): **↑ ↓** a row, **Page up / Page down** a pane, **Home / End** the ends, **→** opens a folder or a node with children (and steps into an open one), **←** closes it, or goes up to the row it is in when there is nothing to close. Moving onto an object selects it, and the list scrolls only as far as it must. On the Steam Deck, and with any gamepad, the **d-pad** is those keys, and the sticks scroll.
+
 ## Safe by design
 
 - **Developer tools only.** The tab exists only while the switch is on, like the rest of the window.
@@ -146,7 +161,8 @@ While no field has the keyboard: **W / E / R** gizmo modes, **Q** off, **P** pic
 
 - `inspect` lists the roots; `inspect <name or path> [component]` selects (path segments separated by `/`; without a path, the first match by name) and opens the tab on it; `inspect set <path> <component> <member> <value>` sets one value with the same parsing as the row; `inspect pick`. Completion offers object names and, after a path, its component names.
 - `bodies` lists the scene's rigidbodies, fastest first, with their speed, mass, kind and sleep; `bodies pause`, `bodies resume` and `bodies step [count]` drive the physics pause (experimental, not released yet).
-- Read operations (experimental, not released yet), for the console's `op` and the [[Bridge]]: `inspector.objects.find`, `inspector.objects.children`, `inspector.components.list`, `inspector.member.get` (a component's members as the rows show them, private ones on request) and `inspector.selection.get`.
-- `Inspector.Inspect(UnityEngine.Object target)` selects an object, component or material and opens the tab on it, so a mod's own tab can put an **Inspect** button next to anything it lists. The [[Assets]] tab's **Inspect** button on a texture uses it (it opens the first material using the texture).
+- `objects` lists the loaded objects by kind, `objects <kind> [filter]` one kind, `objects usedby <kind> <name>` where an object is used, and `inspect object <kind> <name>` selects one in the Objects view (experimental, not released yet).
+- Read operations (experimental, not released yet), for the console's `op` and the [[Bridge]]: `inspector.objects.find`, `inspector.objects.children`, `inspector.components.list`, `inspector.member.get` (a component's members as the rows show them, private ones on request) and `inspector.selection.get`. The object explorer adds `inspector.loaded.kinds`, `inspector.loaded.list` and `inspector.loaded.usedby`.
+- `Inspector.Inspect(UnityEngine.Object target)` selects an object, component or material and opens the tab on it, so a mod's own tab can put an **Inspect** button next to anything it lists. The [[Assets]] tab's **Inspect** button on a texture uses it (it opens the texture itself in the Objects view, whose **Used by** lists its materials and sprites).
 - Nothing to declare: every object and component is shown, including a mod's own. A field with Unity's `[HideInInspector]` attribute is hidden; a mod that wants a field hidden uses that.
 - What the Inspector needs from the Tool window is public: `ToolWindow.AddOverlay` (drawing over the game while the window is open), `BlockGameInput` and `Drawable`.

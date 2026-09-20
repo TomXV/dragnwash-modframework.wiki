@@ -6,7 +6,7 @@
 [BepInDependency(ToolWindow.Guid, BepInDependency.DependencyFlags.HardDependency)]
 ```
 
-ウィンドウは Unity の IMGUI で描きます。このゲームで IMGUI を使うときに難しいところはライブラリが引き受けます。ゲームパッドがあるとゲームがロックするカーソルの解放、ウィンドウ上のクリックやドラッグがゲームに届かないようにすること、ゲームパッドや Steam Deck のトラックパッドの押下をクリックに変えること、スティックでのスクロール、システムにあれば日本語や中国語の文字を持つフォントでの描画です。
+ウィンドウは Unity の IMGUI で描きます。このゲームで IMGUI を使うときに難しいところはライブラリが引き受けます。ゲームパッドがあるとゲームがロックするカーソルの解放、ウィンドウ上のクリックやドラッグがゲームに届かないようにすること、ゲームパッドや Steam Deck のトラックパッドの押下をクリックに変えること、スティックでのスクロール、システムにあれば日本語や中国語の文字を持つフォントでの描画です。Steam Deck やゲームパッドでは、ウィンドウ上の押下を本物の左ボタン、スティックを本物のホイール、十字キーを本物の矢印キーとしてシステムに送り返します。そのため入力欄・ドラッグ・スライダー・スクロールバーも、矢印キーでたどる一覧も、そこで同じように使えます（`main` にあり、まだリリースしていません）。
 
 ## タブを足す
 
@@ -80,7 +80,7 @@ GUI.EndScrollView();
 | `void ShowNotice(string message)` | タブが変わるまで、フッターに 1 行のメッセージを出す |
 | `void PrepareCharacters(string characters)` / `bool CanDraw(string text)` | 上記参照 |
 | `void Fill(Rect rect, Color color)` | 矩形を塗る |
-| `bool ApplyScroll(Rect view, ref Vector2 scroll)` | スティックと十字キーでのスクロール |
+| `bool ApplyScroll(Rect view, ref Vector2 scroll)` | スティックでのスクロール（実入力を受け付けない環境では十字キーも） |
 | `RowHeight`、`Padding`、`PanelColor`、`InsetColor`、`AccentColor`、`MutedColor` | ウィンドウに合うレイアウトと色 |
 | `Font`、`FontSize`、`Styles` | ウィンドウが描画に使うもの |
 

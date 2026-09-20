@@ -33,6 +33,19 @@ Tool window（F1。**Developer tools** がオンのとき）の **Inspector** �
 - **Pick**：ゲーム内のオブジェクトをクリックして選びます。uGUI の要素を先に、次にポインターの周りで画面上の bounds が最も小さい Renderer。コライダーは要りません。ホイールで重なった候補を切り替え、選ばれる候補は枠と名前で示されます。**Highlight** は選択中のものに枠と名前タグを出し続けます。
 - **コンポーネント**はメンバーの上に横並びのボタン（Renderer のマテリアルも並びます）。その下に**メンバー**：public を先に、非公開は **Show private** の下に、毎フレーム読み直し（**Freeze** で止まります）。Transform はまず位置・回転・スケール、**All members** で残りも。非公開のフィールドで値を変えるのは、Mod 作者の自己責任です。
 
+## Objects：読み込まれているものすべて
+
+> **実験的な機能で、まだリリースしていません**：`main` にあり、次のリリースから入ります。
+
+ツールバーの先頭に **Scene | Objects** の切り替えがあります。Scene はここまでに書いたタブのままで、**Objects** にすると、Unity が読み込んでいるものすべてが左の欄にエクスプローラーとして出ます。Unity の Project ウィンドウのような並びで、右側は今までの中身の欄のままです。
+
+- **種類ごとのフォルダー**を件数つきで並べます：Textures、Sprites、Materials、Shaders、Meshes、Audio、Animation、Fonts、Data（ScriptableObject の型ごとのフォルダー。ゲーム自身のものが先）、Objects outside the scenes、Other。行にはひと言だけ事実が付きます（テクスチャなら大きさと形式、メッシュなら頂点数、クリップなら長さ）。**Show hidden** で Unity が隠し扱いにしているものも出し、**Close all** で全部たたみます。
+- **検索**は名前のほか、`t:Material` のように型名を書くとその種類だけに絞れます。
+- 選んだものの見出しにある **Used by** で、どこで使われているかが出ます。レンダラー、メッシュフィルター、コライダー、スプライト、オーディオソース、Animator とコントローラー、マテリアル、それを持てるスクリプトや ScriptableObject のフィールドまで見て、それぞれに **Go** が付きます。2,000 か所で打ち切り、いくつ見たか・どれだけかかったかを出します。
+- 中身の行、編集、**Reset**、**History** は Scene と同じです。複数から共有されているもの（多くのレンダラーが使うマテリアルなど）を初めて編集したときは、その旨を一度だけ出します。シーンの外の GameObject は読み取り専用です。シーンの中のものではなく、ゲームが持ったままにしている雛形だからです。
+- 一覧は、開いたとき・**Refresh**・シーンの読み込みのあとに一度だけ作ります（定期的には作りません）。かかった時間は状態の行に出ます。お客のいるレベルでおよそ 8,500 個、70〜120 ms です。一覧が持つのは参照ではなくインスタンス ID なので、一覧そのものが何かを読み込んだままにすることはありません。
+- 検索の文字と選択は表示ごとに別に持つので、Scene に戻ると、Scene で選んでいたものがそのまま選ばれています。
+
 ## 編集
 
 | 型 | 操作 |
@@ -134,6 +147,8 @@ View → **Scenes and levels** で、メンバーの代わりに一覧を開き�
 
 入力欄にカーソルがないとき：**W / E / R** ギズモ、**Q** オフ、**P** ピック、**H** ハイライト、**T** ツリー、**C** カメラ、**B** ボーン、**N** ワイヤーフレーム、**M** メッシュ編集、**Ctrl+Z** 元に戻す、**Ctrl+↑** 親、**Esc** でメニュー・ピック・ギズモを閉じる。
 
+**左の欄の一覧**（ツリー、検索結果、Objects のエクスプローラー）もキーでたどれます（実験的な機能で、まだリリースしていません）。**↑ ↓** で 1 行、**Page up / Page down** で 1 画面、**Home / End** で先頭と末尾、**→** でフォルダーや子を持つノードを開き（すでに開いていれば中へ）、**←** で閉じます。閉じるものがない行では、その行が入っているフォルダーへ上がります。オブジェクトに移るとそれが選ばれ、一覧はその行が見えるのに必要な分だけスクロールします。Steam Deck やゲームパッドでは、**十字キー**がこのキーの代わりになり、スクロールはスティックです。
+
 ## 安全のために
 
 - **開発者ツールの中だけ。** 窓のほかの部分と同じく、スイッチがオンの間だけタブがあります。
@@ -146,7 +161,8 @@ View → **Scenes and levels** で、メンバーの代わりに一覧を開き�
 
 - `inspect` でルート一覧、`inspect <名前かパス> [コンポーネント]` で選択してタブを開く（パスの区切りは `/`。パスでなければ名前の最初の一致）、`inspect set <パス> <コンポーネント> <メンバー> <値>` で行と同じ解釈で 1 つの値を入れる、`inspect pick`。補完は、オブジェクト名と、パスのあとにそのコンポーネント名を出します。
 - `bodies` でシーンの Rigidbody を速い順に、速さ・質量・種類・スリープとともに一覧。`bodies pause`、`bodies resume`、`bodies step [回数]` で物理の一時停止を操作します（実験的な機能で、まだリリースしていません）。
-- 読み取りの操作（実験的な機能で、まだリリースしていません）。Console の `op` と [Bridge](Bridge-ja) から使えます：`inspector.objects.find`、`inspector.objects.children`、`inspector.components.list`、`inspector.member.get`（コンポーネントのメンバーを行と同じ形で。非公開のものは求めたときだけ）、`inspector.selection.get`。
+- `objects` で読み込まれているものを種類別に、`objects <種類> [絞り込み]` でその種類だけ、`objects usedby <種類> <名前>` でどこで使われているか、`inspect object <種類> <名前>` で Objects の表示で選択します（実験的な機能で、まだリリースしていません）。
+- 読み取りの操作（実験的な機能で、まだリリースしていません）。Console の `op` と [Bridge](Bridge-ja) から使えます：`inspector.objects.find`、`inspector.objects.children`、`inspector.components.list`、`inspector.member.get`（コンポーネントのメンバーを行と同じ形で。非公開のものは求めたときだけ）、`inspector.selection.get`。オブジェクトエクスプローラーの `inspector.loaded.kinds`、`inspector.loaded.list`、`inspector.loaded.usedby` も同じです。
 - `Inspector.Inspect(UnityEngine.Object target)` で、オブジェクト・コンポーネント・マテリアルを選んでタブを開けます。Mod 自身のタブで、一覧の横に **Inspect** ボタンを置けます。[Assets](Assets-ja) タブのテクスチャの **Inspect** ボタンがこれを使っています（そのテクスチャを使う最初のマテリアルを開きます）。
 - 宣言は不要です。Mod 自身のものも含め、すべてのオブジェクトとコンポーネントが出ます。Unity の `[HideInInspector]` 属性が付いたフィールドは隠します。隠したい Mod はそれを使ってください。
 - Inspector が Tool window に求めるものは公開 API です：`ToolWindow.AddOverlay`（窓が開いている間、ゲーム画面に描く）、`BlockGameInput`、`Drawable`。
