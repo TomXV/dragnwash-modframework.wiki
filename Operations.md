@@ -53,7 +53,8 @@ Operations.Register(MyMod.Guid, "mymod.items.list", "The items my mod knows, opt
 
 - **Main thread.** Unity objects may only be touched on the main thread, so every operation runs there, whoever called it.
 - **Result cap.** A result longer than 200,000 characters of JSON (`Operations.MaxResultChars`) is an error that asks for a narrower call.
-- **Logging.** Every call is logged with who made it, its arguments and whether it worked: write operations at Info, read operations at Debug.
+- **Logging.** Every call is logged with who made it, its arguments and whether it worked: write operations at Info, read operations at Debug. An operation reads who asked from `OperationArgs.Caller`.
+- **Putting a write back.** A write says how to undo itself with `OperationArgs.TakeBack(label, undo, before, after)`, and the registry raises `Operations.Written` with it, which is how the [[Inspector]]'s History lists a change another mod made. An `undo` written as `Func<bool>` says whether it really put the value back - false when the object is gone, or somebody else wrote the value since - so a caller counting what it undid counts changes, not tries.
 - **Owners.** When a mod is reloaded or unloaded, its operations go with it.
 - **Who may call it.** `Operation.Audience`, set right after `Register`, says which doors an operation is offered at: `Console` (the F1 window), `Page` (the Bridge's page on this computer), `Mcp` (an AI client) and `Graphs` (a graph of a data mod ([[Graphs]])). The default is `Anyone`, all four. What shows the game's own code is `Console | Page` (the [[Code graph]]); the editor's own operations are `Console | Page` too, writes included.
 - **MCP.** The Bridge offers AI clients read operations alone, and only those whose audience has `Mcp`. It never offers a write, whoever asks.
@@ -109,6 +110,7 @@ All read, except `bridge.page.open`.
 | Flags and saves | `saves.flags.list` | `slot` (required), `filter` | the event flags in a slot, with what the flag catalog says |
 | Flags and saves | `saves.flags.get` | `slot`, `id` (both required) | one event flag |
 | Bridge | `bridge.page.open` (write) | `focus` | opens the Bridge's page on this computer, signed in |
+| Overrides | `objects.writes` | | what the Overrides library has changed this session, who asked, and the mods that changed the same thing (on `main`, not released) |
 
 On `main` and not released yet: the [[Overrides]] library's three writes for [[Graphs]] (`objects.member.set`, `objects.material.set`, `objects.active.set`) and the Graphs library's own `graphs.*`, which the page's editor uses and nobody else sees.
 

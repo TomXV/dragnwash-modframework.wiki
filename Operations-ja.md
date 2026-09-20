@@ -53,7 +53,8 @@ Operations.Register(MyMod.Guid, "mymod.items.list", "The items my mod knows, opt
 
 - **メインスレッド。** Unity のオブジェクトはメインスレッドでしか触れないので、誰が呼んでも操作はそこで動きます。
 - **結果の上限。** JSON で 200,000 文字（`Operations.MaxResultChars`）を超える結果はエラーになり、範囲を絞るよう求めます。
-- **ログ。** すべての呼び出しを、誰が呼んだか、引数、うまくいったかどうかとともにログに残します。書き換える操作は Info、読む操作は Debug です。
+- **ログ。** すべての呼び出しを、誰が呼んだか、引数、うまくいったかどうかとともにログに残します。書き換える操作は Info、読む操作は Debug です。誰が呼んだかは、操作の側からは `OperationArgs.Caller` で読めます。
+- **書き換えを元に戻す。** 書き換える操作は `OperationArgs.TakeBack(label, undo, before, after)` で戻し方を渡し、登録簿はそれを `Operations.Written` で知らせます。[Inspector](Inspector-ja) の History に「ほかの Mod が変えたもの」が並ぶのは、これを聞いているからです。`undo` を `Func<bool>` で書くと「本当に戻したか」を返せます（オブジェクトが無くなっていた、誰かがあとから書き換えていた、など）。数える側は、試した回数ではなく戻した件数を数えられます。
 - **持ち主。** Mod を読み直したり外したりすると、その Mod の操作も消えます。
 - **誰が呼べるか。** `Register` の直後に `Operation.Audience` を設定すると、その操作をどの入り口に出すかを決められます。`Console`（F1 のウィンドウ）、`Page`（この PC の Bridge のページ）、`Mcp`（AI クライアント）、`Graphs`（データ Mod の[グラフ](Graphs-ja)）です。初期値は 4 つすべての `Anyone` です。ゲーム自身のコードを見せるものは `Console | Page`（[コードグラフ](Code-graph-ja)）で、エディター自身の操作も、書き込みを含めて `Console | Page` です。
 - **MCP。** Bridge が AI クライアントに出すのは、読む操作のうち `Mcp` を含むものだけです。書き込みは、誰が求めても出しません。
@@ -109,6 +110,7 @@ op saves.flags.list slot=1 filter=intro
 | Flags and saves | `saves.flags.list` | `slot`（必須）、`filter` | スロットのイベントフラグと、フラグカタログの説明 |
 | Flags and saves | `saves.flags.get` | `slot`、`id`（どちらも必須） | 1 つのイベントフラグ |
 | Bridge | `bridge.page.open`（書き換え） | `focus` | この PC の Bridge のページを、サインインした状態で開く |
+| Overrides | `objects.writes` | | このセッションで Overrides ライブラリが変えたもの、誰が頼んだか、同じところを変えた別の Mod（`main` のみ、未リリース） |
 
 `main` にあってまだリリースしていないもの：[Overrides](Overrides-ja) ライブラリの[グラフ](Graphs-ja)向けの書き込み 3 つ（`objects.member.set`、`objects.material.set`、`objects.active.set`）と、Graphs ライブラリの `graphs.*`（ページのエディター専用で、ほかからは見えません）。
 

@@ -198,8 +198,9 @@ And these **writes**, from the [[Overrides]] library - what an overrides row doe
 | `objects.member.set` | A component's field or property | `path`, `component`, `member`, `value`; also `index`, `private`, `scene` |
 | `objects.material.set` | A material's shader property | `path`, `material`, `property`, `value`; also `component`, `index`, `scene` |
 | `objects.active.set` | Shows or hides an object | `path`, `active`; also `scene` |
+| `objects.writes` (read) | What this library has changed and who asked, with the mods that changed the same thing | |
 
-Values are written as text, exactly as the [[Overrides]] page's table says (`2.5`, `true`, `#RRGGBB`, `1, 0.5, 2`). Each write keeps the value it found and puts it back when the graph is stopped, reloaded or fails, newest first; each is logged at Info as `graph:<mod>/<file>`, so the [[Console]] shows who changed what. (The registry also raises `Operations.Written` with the value before and after, for a history view to listen to; the [[Inspector]]'s History does not listen yet, so a graph's writes are not listed there.)
+Values are written as text, exactly as the [[Overrides]] page's table says (`2.5`, `true`, `#RRGGBB`, `1, 0.5, 2`). Each write keeps the value it found and puts it back when the graph is stopped, reloaded or fails, newest first; each is logged at Info as `graph:<mod>/<file>`. The [[Inspector]]'s **History** lists them beside the edits made by hand, saying who made each one, and a single change can be put back from its row without stopping the graph. (**Undo last** and Ctrl+Z pass them over - they are for your own edits - and the export leaves them out.)
 
 Nothing a graph calls outlives the session. Writing a flag into a save (`saves.flags.set`) is deliberately not offered yet: it changes a file, and that needs its own design.
 
@@ -248,7 +249,13 @@ A file is checked completely before anything runs: its shape, every `call` namin
 
 ### When two graphs meet
 
-Two graphs that change the same thing both write, and the later one wins. Stopping a graph runs its take-backs newest first, so its own writes unwind in order - but a take-back puts its value back whether or not another graph wrote over it in the meantime, and nothing yet says on the Mods screen that two mods touched the same member (overrides rows do say it, among themselves). Both are designed and not built; until they are, two graphs on one value are worth avoiding.
+Two graphs that change the same thing both write, and the later one wins. Nobody is left wondering why:
+
+- The log names both, once: *X and Y both change cars/car_3 (2) active; the value from Y is used (it wrote last).*
+- The mod's **Graphs** page says **Also changed**, with the member and the other graph, for each graph that met another.
+- A take-back puts back only what it wrote itself. When somebody else has written the member since, it leaves that value alone and says so, and what a stop reports is what it really put back: *stopped for this session* with no number when it put nothing back.
+
+The same holds for an overrides row and a graph on one member: both write through the same ledger, so they see each other whatever path each of them spelled.
 
 ### Content policy
 
