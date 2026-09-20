@@ -72,10 +72,10 @@ Only look. Every **read** operation in the [[Operations]] registry becomes one t
 | `bridge token new` | a new token; every client is disconnected |
 | `bridge disconnect` | disconnects every client |
 
-## The code graph page
+## The page
 
-The Bridge also serves the **code graph** page on this computer, opened with the Inspector's **Graph** buttons: the game's code drawn as nodes, for mod makers. It has its own sign-in apart from MCP, and AI clients never see it. `[Bridge] OpenPageIn` chooses where it opens: `App` (a window of its own, CodeGraph.exe, on Windows) or `Browser`. **New token**, **Disconnect all** and turning the Bridge off sign the page out too. See [[Code graph]].
+The Bridge also serves a **page** on this computer, opened with the Inspector's **Graph** buttons. It has two views: the **code graph**, the game's code drawn as nodes, and **Graphs**, the editor for mods with no code that do things ([[Graphs]]). It has its own sign-in apart from MCP, and AI clients never see it. `[Bridge] OpenPageIn` chooses where it opens: `App` (a window of its own, CodeGraph.exe, on Windows) or `Browser`. **New token**, **Disconnect all** and turning the Bridge off sign the page out too. See [[Code graph]] and [[Graphs]].
 
 ## Not yet
 
-Changing anything, access from other computers, and a relay for clients that can only start a local program (Claude Desktop) are not there; the relay comes when someone needs it. Proton has not been tried (the Steam Deck runs the game's native Linux build).
+Changing anything from a client, access from other computers, and a relay for clients that can only start a local program (Claude Desktop) are not there; the relay comes when someone needs it. (The page itself may save, start and stop graphs - those three are offered to the page alone, and an AI client never sees them.) Proton has not been tried (the Steam Deck runs the game's native Linux build).

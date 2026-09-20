@@ -1,0 +1,255 @@
+[English](Graphs) | 日本語
+
+> **実験的な機能で、まだリリースしていません**：`main` にあり、次のリリースに入ります。
+
+**Graphs**（`DragNWash.ModFramework.Graphs`、バージョン 0.1.0）は、**何かを「する」コードのない Mod** を動かすライブラリです。*これが起きたら、これをする* という形で書きます。「シーンが読み込まれたら、1 秒待って、何があるか数えて、ログに 1 行書く」「この会話のノードが始まったら、あのオブジェクトを隠す」。グラフは `mod.json` のあるフォルダーに置く JSON のファイルで、[Overrides](Overrides-ja) の Mod と同じ形です。1 つの Mod に両方入れても構いません。コンパイルするものも、あなたのコードが走ることもありません。グラフが呼べるのは、各ライブラリが登録した[操作](Operations-ja)だけです。[Console](Console-ja) の `op` コマンドや [Bridge](Bridge-ja) が渡しているものと同じです。
+
+グラフは、**Bridge のページにあるエディター**で作ります。[コードのグラフ](Code-graph-ja)の隣で、Scratch のようにブロックを並べます。
+
+設計と調査：[docs/GRAPHS.ja.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/GRAPHS.ja.md)
+
+## 遊ぶ人向け
+
+### グラフの Mod を入れる
+
+グラフの Mod はフォルダーです。ゲームの `BepInEx/plugins` フォルダーに入れて、次の形にします。
+
+```
+BepInEx/plugins/Scene notes/
+  mod.json
+  graphs/scene-notes.json
+```
+
+フレームワークと Graphs ライブラリが必要です。グラフを**動かす**のに Developer tools は要りません（**作る**ときは、エディターが Bridge のページにあるので要ります）。ゲームを起動すると、その Mod が **Mods** 画面（Options → Mods）に、ほかの Mod と同じように名前・作者・説明つきで並びます。
+
+### 動く前に、そのグラフが何をするか
+
+Mod の詳細に **Graphs** のページがあり、グラフごとに言葉で並びます。
+
+```
+Scene notes (graphs/scene-notes.json)
+  Answers: scene loaded, save written
+  Reads:   inspector.objects.children, saves.flags.list
+  Changes: nothing
+  Needs:   Inspector
+```
+
+大事なのは **Changes** の行です。そのグラフが何かを変えるのに使いうる操作が全部並びます。動く前にファイルから読み取ったものなので、*Changes: nothing* と書かれていれば、そのグラフは見ることとログに書くことしかできません。動いているかどうか、何回始まったかもここに出ますし、**Stop for this session** のボタンで、そのグラフを止めて変えたものを元に戻せます。
+
+入っていないライブラリ（たとえば Inspector）を使うグラフは *needs Inspector* と表示され、動きません。そのライブラリを入れると動き始めます。
+
+### オフにする
+
+- **1 つのグラフを今すぐ**：Mod の Graphs ページの **Stop for this session**、または [Console](Console-ja) の `graphs stop <ファイル名>`。変えたものは元に戻ります。
+- **1 つの Mod**：Mods 画面でオフにします。ほかの Mod と同じく、次にゲームを起動したときから効きます（`mod.json` の名前が `mod.json.disabled` に変わります）。
+- **グラフをすべて**：Mods → Drag'n Wash ModFramework: Graphs → Settings → `[General] Enabled`（初期設定はオン）。
+- **消す**：その Mod のフォルダーを削除します。
+
+### グラフにできないこと
+
+「しない約束」ではなく、仕組みとしてできません。ゲームのメソッドを名前で呼ぶこと、リフレクション、自前のファイルの読み書き、通信、プログラムの起動、終わらない実行。できるのは、グラフ向けに登録された操作を呼ぶことだけで、グラフが足すのは *いつ* だけです。変えたものは、止めたとき・読み込み直したとき・オフにしたときに元へ戻りますし、セッションを越えて残るものはありません。このバージョンのグラフは、セーブデータに触れません。
+
+3 回続けて失敗したグラフは、そのセッションのあいだオフになり、変えたものが元に戻り、Mods 画面にその印が付きます。例外を投げ続ける Mod のイベントハンドラーと同じ扱いです。
+
+## Mod を作る人向け
+
+### フォルダー
+
+```
+BepInEx/plugins/<Mod>/
+  mod.json              名前、作者、説明、バージョン（overrides と同じ）
+  graphs/*.json         グラフ 1 つにつき 1 ファイル
+  overrides/*.json      任意：1 つの Mod に両方入れられます
+```
+
+`mod.json` は [Overrides](Overrides-ja) のページにあるものと同じです。データの Mod は中核の 1 つのローダーが見つけるので、両方入ったフォルダーは Mods 画面では 1 つの Mod で、オフにするのも 1 回です。
+
+### グラフのファイル
+
+```json
+{
+  "format": 1,
+  "name": "Scene notes",
+  "description": "シーンの最上位に何があるかをログに書きます。",
+  "variables": { "scenes": 0 },
+  "on": [ { "id": "h1", "event": "scene.loaded", "do": [] } ]
+}
+```
+
+| キー | | 意味 |
+|---|---|---|
+| `format` | 必須 | `1`。これより新しい形式のファイルは読まず、フレームワークを更新するように言います |
+| `name`、`description` | 任意 | Mods 画面とエディター用。無ければファイル名 |
+| `variables` | 任意 | グラフの変数と最初の値（文字列・数値・true/false・null）。ゲームが動いているあいだだけ生き、保存はされません |
+| `on` | 必須 | 答えるイベント＝ハンドラーの一覧 |
+| `layout` | 任意 | エディターがブロックを置いた場所。ゲームは読みません |
+
+ほかのキーはエラーです。書き間違いが無視されず、読んだときに分かります。**ハンドラーと文にはファイル内で重複しない `id`** が必ず付きます（エディターは `h1`、`s12` のように付けます）。エラーもログも `layout` も文を id で指すので、ブロックを動かしてもずれません。
+
+### ハンドラー
+
+```json
+{ "id": "h1", "event": "scene.loaded", "when": true, "overlap": "skip", "do": [] }
+```
+
+`when` は任意の絞り込みで、真のときだけ始まります。`overlap` は、実行が終わらないうちに同じイベントがまた来たときの動きです。`skip`（初期値）は無視し、`queue` はもう 1 つ始めます。1 つのグラフで同時に走れるのは 8 本までです。
+
+グラフが答えられるイベント：
+
+| イベント | 渡される値 | 出どころ |
+|---|---|---|
+| `game.started` | | 中核 |
+| `scene.loaded` | `scene`、`mode` | 中核 |
+| `scene.unloaded` | `scene` | 中核 |
+| `dialogue.node.started` | `node` | [Dialogue](Dialogue-ja) |
+| `dialogue.line.showing` | `line_id`、`speaker`、`text` | [Dialogue](Dialogue-ja) |
+| `dialogue.option.showing` | `line_id`、`text` | [Dialogue](Dialogue-ja) |
+| `saves.written` | `slot` | [Flags and saves](Flags-and-saves-ja) |
+| `timer.every` | | Graphs ライブラリ：`seconds`（0.5 以上）ごと、実時間 |
+| `key.pressed` | `key` | Graphs ライブラリ：指定したキー（`F6` など）。F1 は使えません |
+
+実行はイベントの中では始まりません。値を写しておいて、ライブラリの次のフレームから始まります。ですからグラフが、ほかのライブラリのフックの途中（会話の行を出している最中や、シーンが半分できたところ）で動くことはありませんし、遅いグラフがほかの Mod のイベントを遅らせることもありません。代わりに 1 フレーム遅れるので、行が**出る前に**書き換えることはできません。それは書き換え役（`GameText.AddRewriter`、[Text](Text-ja)）の仕事です。
+
+### 文
+
+文は `id` と、次のキーのうちちょうど 1 つを持つオブジェクトです。
+
+| 文 | 書き方 | 意味 |
+|---|---|---|
+| call | `{"call": "saves.flags.list", "args": {}, "as": "flags", "onError": []}` | 操作を呼びます。名前は必ず書き下しで、実行中に組み立てることはできません。ですから何を呼べるかは動く前に分かります。`as` は結果に名前を付け、同じ実行の後の文から使えます。`onError` が無ければ失敗した呼び出しは実行全体の失敗で、あれば代わりにその中の文が動き、`error` にメッセージが入ります |
+| set | `{"set": "count", "to": 1}` | `variables` にある変数に入れます |
+| if | `{"if": true, "then": [], "else": []}` | |
+| wait | `{"wait": 1.5}` | 実時間の秒数、0〜600。`0` は次のフレーム |
+| repeat | `{"repeat": 5, "do": []}` | 1〜1000 回 |
+| while | `{"while": true, "max": 100, "do": []}` | 真のあいだ、最大 `max` 周（必須）。`max` 周のあとも真なら失敗です |
+| each | `{"each": [], "as": "item", "max": 50, "do": []}` | リストの要素ごとに 1 回。`max` より長いリストは失敗です |
+| log | `{"log": "hello", "level": "Info"}` | その Mod の名前でログに 1 行（`Info`、`Warning`、`Error`）。1 グラフにつき毎秒 20 行まで |
+| stop | `{"stop": true}` | この実行を終えます（グラフは止まりません） |
+
+`goto` はありません。ほかのハンドラーを動かす文もなく、再帰もありません。実行は必ず終わりますし、下の上限がいつまでにかを決めています。
+
+### 式
+
+そのままの値（`"text"`、`3`、`true`、`null`）か、演算子を 1 つ持つオブジェクトです。
+
+| | |
+|---|---|
+| `{"var": "name"}` | 変数、またはこの実行で先に `as` が付けた結果（`onError` の中では `error`） |
+| `{"event": "scene"}` | イベントが渡した値 |
+| `{"get": [{"var": "root"}, "children"]}` | オブジェクトの項目、リストの要素（0 が先頭、-1 が末尾）。無ければ null |
+| `eq`、`ne`、`lt`、`le`、`gt`、`ge` | `{"gt": [a, b]}`。数どうしは数として、ほかは文字列として比べます |
+| `add`、`sub`、`mul`、`div` | 数だけです。数でないもの、0 で割ることは失敗です |
+| `and`、`or`、`not` | `{"and": [a, b]}`、`{"not": a}` |
+| `join` | `{"join": ["Scene ", {"event": "scene"}]}`。リストやオブジェクトは JSON として書かれます |
+| `contains` | 文字列の中の文字列（大文字小文字は区別しません）、またはリストの中の要素 |
+| `length` | 文字列・リスト・オブジェクトの長さ。ほかは 0 |
+
+false、0、`""`、null、空のリストと空のオブジェクトは偽として扱われます。引数は Console と同じように変換されるので、数のところに `"3"` と書いても通ります。
+
+### 例
+
+```json
+{
+  "format": 1,
+  "name": "Scene notes",
+  "description": "シーンの最上位に何があるかをログに書きます。",
+  "variables": { "scenes": 0 },
+  "on": [
+    {
+      "id": "h1",
+      "event": "scene.loaded",
+      "do": [
+        { "id": "s1", "set": "scenes", "to": { "add": [{ "var": "scenes" }, 1] } },
+        { "id": "s2", "wait": 1 },
+        { "id": "s3", "call": "inspector.objects.children", "as": "roots" },
+        { "id": "s4", "log": { "join": ["Scene ", { "event": "scene" }, ": ", { "length": { "var": "roots" } }, " root objects"] } },
+        { "id": "s5", "each": { "var": "roots" }, "as": "root", "max": 200, "do": [
+          { "id": "s6", "if": { "gt": [{ "get": [{ "var": "root" }, "children"] }, 50] }, "then": [
+            { "id": "s7", "level": "Warning", "log": { "join": [{ "get": [{ "var": "root" }, "path"] }, " has ", { "get": [{ "var": "root" }, "children"] }, " children"] } }
+          ] }
+        ] }
+      ]
+    }
+  ]
+}
+```
+
+ブロックで見ると、このハンドラーは帽子ブロックの下の 1 本の積み重ねです。
+
+```
+シーンが読み込まれたら
+  scenes を (scenes + 1) にする
+  1 秒待つ
+  roots = inspector › objects › children
+  ログ "Scene " (scene) ": " (roots の長さ) " root objects"
+  roots の root ごとに（最大 200）
+    もし (root › children) > 50 なら
+      警告ログ (root › path) " has " (root › children) " children"
+```
+
+### グラフが呼べる操作
+
+[操作の登録簿](Operations-ja)にある**読み取り**の操作のうち、ページ専用のもの（`code.*`、`graphs.*`）以外すべてです。いまのところ、中核の `mods.list`・`game.info`・`scene.list`・`mods.network`、[Tool window](Tool-window-ja) の `log.read`、[Assets](Assets-ja) の一覧、[Dialogue](Dialogue-ja) の `dialogue.current`・`dialogue.recent`、[Text](Text-ja) の `text.rewriters`・`text.shown`、[Flags and saves](Flags-and-saves-ja) の `saves.list`・`saves.flags.list`・`saves.flags.get`、[Inspector](Inspector-ja) の `inspector.objects.find`・`inspector.objects.children`・`inspector.components.list`・`inspector.member.get`・`inspector.selection.get` です。
+
+それに、[Overrides](Overrides-ja) ライブラリの**書き込み**が 3 つあります。overrides の 1 行がすることを、グラフが選んだときにやる、というものです。
+
+| 操作 | 何を | 引数 |
+|---|---|---|
+| `objects.member.set` | コンポーネントのフィールドやプロパティ | `path`、`component`、`member`、`value`。ほかに `index`、`private`、`scene` |
+| `objects.material.set` | マテリアルのシェーダープロパティ | `path`、`material`、`property`、`value`。ほかに `component`、`index`、`scene` |
+| `objects.active.set` | オブジェクトの表示・非表示 | `path`、`active`。ほかに `scene` |
+
+値は文字列で、[Overrides](Overrides-ja) のページの表のとおりに書きます（`2.5`、`true`、`#RRGGBB`、`1, 0.5, 2`）。書き込みはそれぞれ、書く前の値を覚えていて、グラフを止めたとき・読み込み直したとき・失敗したときに戻します。ログには `graph:<mod>/<ファイル>` という名前で残り、[Inspector](Inspector-ja) の History にも同じ名前で並ぶので、そこから手で戻すこともできます。
+
+グラフの呼ぶものは、どれもセッションを越えません。セーブデータのフラグを書く操作（`saves.flags.set`）は、わざと出していません。ファイルを変えるものなので、別に設計が要ります。
+
+自分の Mod で操作を登録すれば（[操作の登録簿](Operations-ja)）、こちらを直さなくてもグラフから呼べるようになります。コードを書かない人に向けて、Mod が面を開く方法でもあります。
+
+### エディター
+
+エディターは、[Bridge](Bridge-ja) がこのパソコンの中で出しているページの **Graphs** タブです。Bridge をオンにして、F1 のウィンドウ（Developer tools）のボタンでページを開き、**Code** から **Graphs** に切り替えます。
+
+- 左は読み込まれているグラフの一覧と、**New graph** です。
+- 中央はグラフを**ブロック**で見せます。ハンドラーごとに帽子ブロック、文ごとにブロック、`call` には操作の引数が差し込み口として並びます。中身は登録簿から来るので、どのライブラリが足した操作でも、引数と説明と種別つきでそのまま出ます。書き込みの操作は色が違います。
+- 入力のたびに**検査**します。ゲームと同じ規則で、問題は文の id で並びます（*s2: objects.active.set needs path*）。そのグラフが何を変えるかも、Mods 画面と同じ言い方で出ます。
+- **Save** は、データ Mod の `graphs/` フォルダーにファイルを書きます。Mod が無ければ `mod.json` ごと作り、置き換えたファイルは `<名前>.json.bak` として残し、そのあと読み込み直します。`BepInEx/plugins/<フォルダー>/graphs/` の外には書きませんし、DLL のあるフォルダーには書きません。
+- **Run** は、イベントを待たずにハンドラーをその場で始めます。**Stop** はグラフを止めて、変えたものを元に戻します。
+- **Log** の欄には、ライブラリのログがそのまま流れます。
+
+ブロックは各項目を入力して編集し、↑ ↓ ✕ のボタンで並べ替えます。ドラッグと、ノード表示はまだありません。どちらも同じファイルの見せ方なので、いま作ったグラフはそのまま動き続けます。
+
+このページはすべて自前のコードで描いています。インターネットから何も取ってきませんし、ライブラリも同梱していません。
+
+### Console
+
+[Tool window](Tool-window-ja) が入っていれば、[Console](Console-ja) に次が増えます。
+
+| コマンド | 動き |
+|---|---|
+| `graphs` | グラフごとに、答えるイベント・読むもの・変えるもの・必要なもの・問題・動き具合 |
+| `graphs reload` | 変えたものを戻し、ファイルを読み直して動かします。ゲームを動かしたままファイルを編集するとき用 |
+| `graphs stop <ファイル名か名前>` | グラフを 1 つ、このセッションのあいだ止めて、変えたものを戻します |
+
+C# からは `GameGraphs.Loaded`、`GameGraphs.Reload()`、`GameGraphs.Stop(which)`、`[BepInDependency]` 用の `GameGraphs.Guid` です。
+
+### 上限
+
+グラフはゲームの 1 フレームをほかのものと分け合います。
+
+| | |
+|---|---|
+| グラフ全体 | 1 フレームに **1 ms**（`[Graphs] FrameBudgetMs`）。使い切ったら次のフレームに続きます |
+| 1 実行あたり | 10,000 ステップ、ループは最大 1,000 周、待ちは最大 600 秒 |
+| 1 グラフあたり | 同時に 8 実行、ログは毎秒 20 行 |
+| 1 ファイルあたり | 2,000 文、入れ子は 32 段、256 KB |
+| 失敗 | 3 回続いたらそのセッションはオフ。変えたものは元に戻ります |
+
+ファイルは、何かが動く前に丸ごと検査されます。形、`call` が実在してグラフに開かれている操作を指していること、必須の引数、`{"var"}` と `{"event"}` です。問題のあるファイルは 1 つも動かず、問題は Mods 画面に並びます。
+
+### グラフどうしがぶつかったら
+
+同じものを変える 2 つのグラフは、どちらも書き、あとに書いたほうが残ります。Mods 画面には両方の Mod の名前が 1 度だけ出ます（overrides と同じです）。元に戻す処理は新しいものから順に走り、自分が書いたのではない値を見つけたら、そのままにしてログに残します。overrides の 1 行とグラフが同じところを触ったときも同じです。
+
+### コンテンツの方針
+
+グラフに入っているのは、人が書いたもの（イベント、手順、オブジェクトを見つけるための名前）です。[コンテンツの方針](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/CONTENT_POLICY.ja.md)のとおり、手で作ったものは構いませんが、ゲームのデータをそのまま写したものはいけません。

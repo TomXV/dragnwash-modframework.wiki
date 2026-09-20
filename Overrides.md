@@ -4,6 +4,8 @@ English | [日本語](Overrides-ja)
 
 **Overrides** (`DragNWash.ModFramework.Overrides`, version 0.1.0) runs **mods with no code**: a folder that lists values to change in the game, such as a heavier dragon, a warmer light or a slower sponge. Nothing is compiled and nothing runs; the library reads the files and writes the values when the objects are there. The easiest way to make one is to change values in the [[Inspector]] and press **Export as overrides**.
 
+A mod that wants to change something *when something happens*, rather than whenever the object appears, wants [[Graphs]] instead - the same folder, a `graphs/` beside the `overrides/`, and it changes the same three things (`objects.member.set`, `objects.material.set`, `objects.active.set`), at a moment it chooses.
+
 Design and research: [pull request #48](https://github.com/TomXV/dragnwash-modframework/pull/48)
 
 ## For players

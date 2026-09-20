@@ -72,10 +72,10 @@ VS Code（`.vscode/mcp.json`）と Cursor（`mcp.json`）は、HTTP のサーバ
 | `bridge token new` | トークンを作り直す。すべてのクライアントを切ります |
 | `bridge disconnect` | すべてのクライアントを切る |
 
-## コードグラフのページ
+## ページ
 
-Bridge は、この PC の中で**コードグラフ**のページも出します。Inspector の **Graph** ボタンで開き、ゲームのコードをノードとして描く、Mod を作る人向けのページです。MCP とは別のサインインで、AI クライアントからは見えません。開く場所は `[Bridge] OpenPageIn` で選びます：`App`（Windows で専用の窓、CodeGraph.exe）か `Browser`。**New token**、**Disconnect all**、Bridge のオフで、ページもサインアウトします。[コードグラフ](Code-graph-ja)を参照。
+Bridge は、この PC の中で**ページ**も出します。Inspector の **Graph** ボタンで開きます。表示は 2 つあり、**コードグラフ**はゲームのコードをノードで描き、**Graphs** は何かを「する」コードのない Mod のエディターです（[Graphs](Graphs-ja)）。MCP とは別のサインインで、AI クライアントからは見えません。開く場所は `[Bridge] OpenPageIn` で選びます：`App`（Windows で専用の窓、CodeGraph.exe）か `Browser`。**New token**、**Disconnect all**、Bridge のオフで、ページもサインアウトします。[コードグラフ](Code-graph-ja)と [Graphs](Graphs-ja) を参照。
 
 ## まだないもの
 
-書き換え、ほかのコンピューターからの接続、ローカルのプログラムを起動する形しか使えないクライアント（Claude Desktop）向けの仲立ちはありません。仲立ちは、必要な人が出てきたら作ります。Proton は試していません（Steam Deck ではゲームの Linux 版が動きます）。
+クライアントからの書き換え、ほかのコンピューターからの接続、ローカルのプログラムを起動する形しか使えないクライアント（Claude Desktop）向けの仲立ちはありません。仲立ちは、必要な人が出てきたら作ります。（ページ自身はグラフの保存・開始・停止ができます。この 3 つはページにだけ開かれていて、AI クライアントからは見えません。）Proton は試していません（Steam Deck ではゲームの Linux 版が動きます）。

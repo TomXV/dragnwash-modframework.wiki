@@ -55,8 +55,8 @@ Operations.Register(MyMod.Guid, "mymod.items.list", "The items my mod knows, opt
 - **Result cap.** A result longer than 200,000 characters of JSON (`Operations.MaxResultChars`) is an error that asks for a narrower call.
 - **Logging.** Every call is logged with who made it, its arguments and whether it worked: write operations at Info, read operations at Debug.
 - **Owners.** When a mod is reloaded or unloaded, its operations go with it.
-- **Page only.** `Operation.PageOnly = true`, set right after `Register`, keeps an operation away from AI clients over MCP: only the Bridge's page on this computer and the console may call it. It is for what shows the game's own code (the [[Code graph]]).
-- **MCP.** The Bridge offers AI clients only read operations that are not page only.
+- **Who may call it.** `Operation.Audience`, set right after `Register`, says which doors an operation is offered at: `Console` (the F1 window), `Page` (the Bridge's page on this computer), `Mcp` (an AI client) and `Graphs` (a graph of a data mod ([[Graphs]])). The default is `Anyone`, all four. What shows the game's own code is `Console | Page` (the [[Code graph]]); the editor's own operations are `Console | Page` too, writes included.
+- **MCP.** The Bridge offers AI clients read operations alone, and only those whose audience has `Mcp`. It never offers a write, whoever asks.
 
 ## The console's `op`
 
@@ -109,5 +109,7 @@ All read, except `bridge.page.open`.
 | Flags and saves | `saves.flags.list` | `slot` (required), `filter` | the event flags in a slot, with what the flag catalog says |
 | Flags and saves | `saves.flags.get` | `slot`, `id` (both required) | one event flag |
 | Bridge | `bridge.page.open` (write) | `focus` | opens the Bridge's page on this computer, signed in |
+
+On `main` and not released yet: the [[Overrides]] library's three writes for [[Graphs]] (`objects.member.set`, `objects.material.set`, `objects.active.set`) and the Graphs library's own `graphs.*`, which the page's editor uses and nobody else sees.
 
 `op help <name>` in the console gives each parameter's description and limits.

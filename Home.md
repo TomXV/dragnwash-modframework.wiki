@@ -15,7 +15,7 @@ English | [日本語](Home-ja)
 | Follow the rules that keep every mod safe together | [[Playing well with others]] (the mod author guide) |
 | Look up what an API does | [[Core API]], [[Text]], [[Dialogue]], [[Tool window]], [[Console]], [[Assets]], [[Inspector]], [[Flags and saves]], [[Game events]], [[Settings meta]], [[Operations]] |
 | Ship my mod with an installer, reload it while the game runs | [[Installer]], [[Mod reload]] |
-| Make a mod with no code | [[Overrides]] |
+| Make a mod with no code | [[Overrides]] (values), [[Graphs]] (when this happens, do this) |
 | Let an AI client read the game, or see the game's code as a graph | [[Bridge]], [[Code graph]] |
 | Find a quick answer | [[FAQ]] |
 
@@ -33,7 +33,7 @@ English | [日本語](Home-ja)
 | **Overrides** (experimental) | `…modframework.overrides` | Mods with no code: values in the game changed from JSON files |
 | **Bridge** (experimental) | `…modframework.bridge` | AI clients on this computer read the game over MCP; the code graph page and app |
 
-The latest release is **framework 1.4.0** (2026-09-20): core and preloader 1.4.0, Tool window 1.2.0, Dialogue 1.2.0, Assets 1.2.0, Text 1.1.0, Flags and saves 1.1.0, Inspector 1.1.0, and the new [[Overrides]] 0.1.0 and [[Bridge]] 0.1.0. It brings mods with no code, the [[Operations]] registry, the [[Code graph]] and, in the Inspector, an object explorer, animators, rigidbodies and scenes and levels; everything new is experimental, and the pages say so. On `main` and not released: the Graphs library (mods with no code that *do* things), which waits for its write operations and its editor. From 1.0.0 on, a change that breaks a public API comes only with a new major version.
+The latest release is **framework 1.4.0** (2026-09-20): core and preloader 1.4.0, Tool window 1.2.0, Dialogue 1.2.0, Assets 1.2.0, Text 1.1.0, Flags and saves 1.1.0, Inspector 1.1.0, and the new [[Overrides]] 0.1.0 and [[Bridge]] 0.1.0. It brings mods with no code, the [[Operations]] registry, the [[Code graph]] and, in the Inspector, an object explorer, animators, rigidbodies and scenes and levels; everything new is experimental, and the pages say so. On `main` and not released: the [[Graphs]] library, mods with no code that *do* things, with its editor on the Bridge's page. From 1.0.0 on, a change that breaks a public API comes only with a new major version.
 
 ## Links
 

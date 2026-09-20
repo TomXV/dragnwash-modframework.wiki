@@ -15,7 +15,7 @@
 | すべての Mod が一緒に安全に動くためのきまりを知る | [ほかの Mod と一緒に動かす](Playing-well-with-others-ja)（Mod 作者のガイド） |
 | API の使い方を調べる | [中核 API](Core-API-ja)、[Text](Text-ja)、[Dialogue](Dialogue-ja)、[Tool window](Tool-window-ja)、[Console](Console-ja)、[Assets](Assets-ja)、[Inspector](Inspector-ja)、[Flags and saves](Flags-and-saves-ja)、[GameEvents](Game-events-ja)、[SettingMeta](Settings-meta-ja)、[操作の登録簿](Operations-ja) |
 | Mod をインストーラーつきで配る、ゲームを動かしたまま Mod を読み直す | [インストーラー](Installer-ja)、[Mod の再読み込み](Mod-reload-ja) |
-| コードのない Mod を作る | [Overrides](Overrides-ja) |
+| コードのない Mod を作る | [Overrides](Overrides-ja)（値）、[Graphs](Graphs-ja)（これが起きたら、これをする） |
 | AI クライアントにゲームを読ませる、ゲームのコードをグラフで見る | [Bridge](Bridge-ja)、[コードのグラフ](Code-graph-ja) |
 | よくある質問 | [FAQ](FAQ-ja) |
 
@@ -33,7 +33,7 @@
 | **Overrides**（実験的） | `…modframework.overrides` | コードのない Mod：JSON のファイルでゲームの値を変える |
 | **Bridge**（実験的） | `…modframework.bridge` | この PC の AI クライアントが MCP でゲームを読む。コードのグラフのページとアプリ |
 
-最新のリリースは **フレームワーク 1.4.0**（2026-09-20）です。中核と preloader が 1.4.0、Tool window 1.2.0、Dialogue 1.2.0、Assets 1.2.0、Text 1.1.0、Flags and saves 1.1.0、Inspector 1.1.0、それに新しい [Overrides](Overrides-ja) 0.1.0 と [Bridge](Bridge-ja) 0.1.0 が入っています。コードのない Mod、[操作の登録簿](Operations-ja)、[コードのグラフ](Code-graph-ja)、Inspector のオブジェクトエクスプローラー・Animator・Rigidbody・シーンとレベルが今回の中身です。新しいものはすべて実験的な扱いで、各ページにもそう書いてあります。`main` にあってまだリリースしていないのは Graphs ライブラリ（何かを「する」コードのない Mod）で、書き込み操作とエディター待ちです。1.0.0 以降、公開 API の互換性を壊す変更はメジャーバージョンを上げるときだけにします。
+最新のリリースは **フレームワーク 1.4.0**（2026-09-20）です。中核と preloader が 1.4.0、Tool window 1.2.0、Dialogue 1.2.0、Assets 1.2.0、Text 1.1.0、Flags and saves 1.1.0、Inspector 1.1.0、それに新しい [Overrides](Overrides-ja) 0.1.0 と [Bridge](Bridge-ja) 0.1.0 が入っています。コードのない Mod、[操作の登録簿](Operations-ja)、[コードのグラフ](Code-graph-ja)、Inspector のオブジェクトエクスプローラー・Animator・Rigidbody・シーンとレベルが今回の中身です。新しいものはすべて実験的な扱いで、各ページにもそう書いてあります。`main` にあってまだリリースしていないのは [Graphs](Graphs-ja) ライブラリ（何かを「する」コードのない Mod）で、エディターは Bridge のページにあります。1.0.0 以降、公開 API の互換性を壊す変更はメジャーバージョンを上げるときだけにします。
 
 ## リンク
 

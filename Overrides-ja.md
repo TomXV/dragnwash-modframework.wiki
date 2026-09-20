@@ -4,6 +4,8 @@
 
 **Overrides**（`DragNWash.ModFramework.Overrides`、バージョン 0.1.0）は、**コードのない Mod** を動かすライブラリです。ゲームの中で変える値を並べたフォルダーで、ドラゴンを重くしたり、ライトを暖かくしたり、スポンジをゆっくりにしたりできます。コンパイルするものも、実行するものもありません。ライブラリがファイルを読み、オブジェクトが現れたら値を書き込みます。いちばん簡単な作り方は、[Inspector](Inspector-ja) で値を変えて **Export as overrides** を押すことです。
 
+オブジェクトが現れたときではなく、**何かが起きたとき**に変えたいのなら、[Graphs](Graphs-ja) のほうです。フォルダーは同じで、`overrides/` の隣に `graphs/` を置きます。変えられるものも同じ 3 つ（`objects.member.set`、`objects.material.set`、`objects.active.set`）で、変えるときをグラフが選びます。
+
 設計と調査：[プルリクエスト #48](https://github.com/TomXV/dragnwash-modframework/pull/48)
 
 ## 遊ぶ人向け
