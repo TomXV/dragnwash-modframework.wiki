@@ -217,7 +217,9 @@ The editor is the **Graphs** tab of the page the [[Bridge]] serves on this compu
 - **Run** starts a handler now, without waiting for its event, so a graph can be tried on the spot. **Stop** ends the graph and puts back what it changed.
 - The **Log** panel shows the library's own lines as they happen.
 
-Blocks are edited through their fields and moved with the ↑ ↓ ✕ buttons; dragging them, and the node view, are not built yet. Both are ways of showing the same file, so a graph made today keeps working when they arrive.
+**Blocks** and **Nodes** (the two buttons on the right of the bar) are two views of the same file. The node view draws each handler and statement as a box: the flow runs down the edges (*next*, *then*, *else*, *do*, *on error*), a result named with `as` is a dashed wire to whatever reads it, and a write has its own colour. It is for seeing the shape of a graph; clicking a node opens its block, where the fields are.
+
+A block is **dragged by its head**: drop it above or below another block, or on the *+ add* row at the end of a list, and it moves there - into an `if`'s *then*, out of a loop, anywhere a statement may go. A handler only lands among handlers, and a block cannot be dropped inside itself. The ↑ ↓ ✕ buttons still do the same by hand.
 
 The page draws all of this with its own code: nothing is fetched from the internet, and no library is shipped with it.
 
