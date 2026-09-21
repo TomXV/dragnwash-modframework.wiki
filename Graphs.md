@@ -210,18 +210,24 @@ A mod of your own can register operations (see [[Operations]]), and graphs get t
 
 ### The editor
 
-The editor is the **Graphs** tab of the page the [[Bridge]] serves on this computer. Turn the Bridge on, open the page with its button in the F1 window (developer tools), and switch from **Code** to **Graphs**.
+The editor is the **Graphs** tab of the page the [[Bridge]] serves on this computer. Turn the Bridge on in the F1 window's **Bridge** tab (developer tools) and press **Graphs** there: the page opens with the editor in front. **Open page** beside it opens the same page at the [[Code graph]], and the two views switch inside the page.
 
-- The list on the left has every graph that is loaded, and **New graph**.
+- The list on the left has every graph that is loaded, and **New graph**. A graph whose file was removed outside the editor says so instead of failing when it is opened; **Reload** reads the files again and clears it.
 - The middle shows the graph as **blocks**: a hat block per handler, a block per statement, and for a `call` the operation's parameters as slots, filled from the registry - so an operation added by any library shows up here with its parameters, its description and its kind, and writes have their own colour.
 - The page **checks as you type**, with the same rules the game uses, and lists the problems by statement id: *s2: objects.active.set needs path*. It also says, in the words the Mods screen uses, what the graph changes.
+- The graph block holds its **name**, what it **says** (the description the Mods screen shows) and its **variables**: a `set` statement may only use a name listed there, so that is where a name is added, renamed or removed, with what it starts as.
+- A handler block holds its event, **only if** (a filter: the run starts only when it is true) and **again while running** (`skip` or `queue`).
+- A value that is a colour gets a **colour picker**, and a `call` to `objects.member.set` asks the game what the member is, so the field says `Color` or `Single` beside it. Dragging the picker shows the colour in the game as it is chosen - the same write the graph would make, listed in the [[Inspector]]'s History and put back from there.
 - **Save** writes the file into a data mod's `graphs/` folder, making the mod and its `mod.json` when it does not exist, keeping what it replaced as `<name>.json.bak`, and reloading the graphs. It never writes outside `BepInEx/plugins/<folder>/graphs/`, and never into a folder that holds a DLL.
-- **Run** starts a handler now, without waiting for its event, so a graph can be tried on the spot. **Stop** ends the graph and puts back what it changed.
-- The **Log** panel shows the library's own lines as they happen.
+- **Run** starts the handler named beside it - any of them, not only the first - without waiting for its event, so a graph can be tried on the spot. A graph that was stopped runs again when Run is pressed. **Stop** ends the graph and puts back what it changed.
+- **Rename** moves the file, so there is one graph afterwards and not two; Save always writes the graph where it already is. **Delete** takes it out of its mod and keeps the file beside it as `<name>.json.bak`.
+- The **Log** panel shows the library's own lines as they happen, with **Clear** to empty the panel (the game's own log is untouched).
 
 **Blocks** and **Nodes** (the two buttons on the right of the bar) are two views of the same file. The node view draws each handler and statement as a box: the flow runs down the edges (*next*, *then*, *else*, *do*, *on error*), a result named with `as` is a dashed wire to whatever reads it, and a write has its own colour. It is for seeing the shape of a graph; clicking a node opens its block, where the fields are.
 
 A block is **dragged by its head**: drop it above or below another block, or on the *+ add* row at the end of a list, and it moves there - into an `if`'s *then*, out of a loop, anywhere a statement may go. A handler only lands among handlers, and a block cannot be dropped inside itself. The ↑ ↓ ✕ buttons still do the same by hand.
+
+The page lays itself out for the window it is in: in a narrow one the problems and the log go under the blocks, and in a narrower one still it is a single column.
 
 The page draws all of this with its own code: nothing is fetched from the internet, and no library is shipped with it.
 
