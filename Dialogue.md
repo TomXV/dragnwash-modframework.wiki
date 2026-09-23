@@ -1,6 +1,6 @@
 English | [日本語](Dialogue-ja)
 
-The **Dialogue** library, `DragNWash.ModFramework.Dialogue.dll`, namespace `DragNWash.ModFramework.Dialogue`. It tells mods which line of dialogue or option is about to be shown, with its Yarn line ID, speaker and node, and helps a mod find its data for a line again after a game update edited it.
+The **Dialogue** library is `DragNWash.ModFramework.Dialogue.dll`, in the namespace `DragNWash.ModFramework.Dialogue`. It tells your mod which line of dialogue or option is about to be shown, with its Yarn line ID, speaker and node. It also helps a mod find its data for a line again after a game update has edited that line.
 
 ```csharp
 [BepInDependency(GameDialogue.Guid, BepInDependency.DependencyFlags.HardDependency)]
@@ -18,31 +18,31 @@ GameDialogue.OptionShowing += option =>
     Logger.LogInfo($"Option {option.LineId} available={option.IsAvailable}: {option.Text}");
 ```
 
-Handlers run just before the text appears. An exception in one is logged and the others still run.
+Handlers run just before the text appears. If one throws, the exception is logged and the others still run.
 
 ### DialogueLine
 
 | Property | Meaning |
 |---|---|
-| `string LineId` | Yarn line ID, for example `line:6046bedf`. Stable across languages and across game updates that only fix typos |
-| `string Speaker` | The character's name as written in the script (`Ryan`), or null. The game's script names no speaker in most lines, so this is empty for nearly every line; see `SpeakerGuess` below |
+| `string LineId` | Yarn line ID, for example `line:6046bedf`. It stays the same across languages and across game updates that only fix typos |
+| `string Speaker` | The character's name as written in the script (`Ryan`), or null. The game's script doesn't name a speaker in most lines, so this is empty for nearly every line; see `SpeakerGuess` below |
 | `string Text` | The text without the name |
 | `string FullText` | The text with the name, as the script has it (`Ryan: Hello`) |
 | `IReadOnlyList<string> Metadata` | Yarn tags, for example `lastline` |
 | `string Node` | The Yarn node, when known |
 | `TMP_Text Component` | The component the text is about to go into |
 | `bool IsOption` | True for an option the player can pick |
-| `bool IsAvailable` | For options: false when it is struck through |
+| `bool IsAvailable` | For options: false when it's struck through |
 
 ### Who says a line: SpeakerGuess
 
-> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
+> **Experimental.** This came in with framework 1.4.0 and may change or go away in a later version.
 
 Dialogue 1.2.0 adds two properties to `DialogueLine`:
 
 | Property | Meaning |
 |---|---|
-| `string SpeakerGuess` | Who says the line: `Speaker` when the script names one, else a guess from the node's name (the part before the first `_`: `Ryan_1_intro` is Ryan), and `Kobold` (the player) for an option. Null when there is nothing to go on |
+| `string SpeakerGuess` | Who says the line: `Speaker` when the script names one, else a guess from the node's name (the part before the first `_`: `Ryan_1_intro` is Ryan), and `Kobold` (the player) for an option. Null when there's nothing to go on |
 | `string SpeakerFrom` | Where the guess came from: `script`, `node`, `option`, or null |
 
 ## Changing a specific line
@@ -60,17 +60,17 @@ GameText.AddRewriter(MyMod.Guid, context =>
 });
 ```
 
-`TryGetLine` matches only while the component still shows that line (with or without the name, or struck through), so text the component shows later does not match.
+`TryGetLine` only matches while the component is still showing that line (with or without the name, or struck through), so whatever the component shows later won't match.
 
 ## Stable line keys
 
-> **Experimental.** In the Dialogue library from 1.1.0 (released 2026-09-17).
+> **Experimental.** This came in with the Dialogue library 1.1.0 (released 2026-09-17).
 
-A mod that keeps data about a line of dialogue (a translation, a bookmark, a chapter marker) needs to find that line again after a game update. Keying by the exact English text breaks on the smallest edit: the September 14, 2026 update fixed typos in 24 lines, and every translation of them fell back to English. Keying by the Yarn line ID alone breaks when the developers re-tag or recreate lines. `LineKey` and `LineResolver` key a line four ways and try them strongest first.
+If your mod keeps data about a line of dialogue (a translation, a bookmark, a chapter marker), it needs to find that line again after a game update. Keying by the exact English text breaks on the smallest edit. The September 14, 2026 update fixed typos in 24 lines, and every translation of those lines fell back to English. Keying by the Yarn line ID alone breaks when the developers re-tag or recreate lines. So `LineKey` and `LineResolver` key a line four ways and try the strongest first.
 
 ### The keys
 
-`LineKey` computes them, and [`tools/linekeys.py`](https://github.com/TomXV/dragnwash-modframework/blob/main/tools/linekeys.py) in the repository computes the same with the same definitions. None of them contain the text, so a repository that ships them ships none of the game's script.
+`LineKey` computes them, and [`tools/linekeys.py`](https://github.com/TomXV/dragnwash-modframework/blob/main/tools/linekeys.py) in the repository computes the same keys with the same definitions. None of them contain the text, so a repository that ships them doesn't ship any of the game's script.
 
 | Key | Definition | Survives |
 |---|---|---|
@@ -79,25 +79,25 @@ A mod that keeps data about a line of dialogue (a translation, a bookmark, a cha
 | Normalized hash | the hash of the normalized text: `<tags>` removed, ASCII letters lowercased, everything but letters, digits and spaces dropped, runs of whitespace collapsed to one space | edits to punctuation, capitalisation, spacing and TextMeshPro tags |
 | Fingerprint | a 64-bit SimHash of the normalized text: every 3-character window is hashed with FNV-1a 64 and votes on each bit | small edits; similar texts are a few bits apart (`LineKey.Distance`) |
 
-Yarn line IDs are tags the Yarn compiler writes into the script file once, so they stay put when the developers edit a line's text. They change only when a line is recreated or the script is re-tagged.
+Yarn line IDs are tags the Yarn compiler writes into the script file once, so they stay put when the developers edit a line's text. They only change when a line is recreated or the script is re-tagged.
 
 ### Resolving a line
 
-`LineResolver` holds the mod's records (`LineRecord`: the keys above, plus the node and speaker the line was seen with, and any payload) and answers `Resolve(line, displayedText)`:
+`LineResolver` holds your mod's records (a `LineRecord` has the keys above, the node and speaker the line was seen with, and any payload you like) and answers `Resolve(line, displayedText)`:
 
-1. **Line ID.** If a record has the line's ID, it wins. When the record's hash differs from the text on screen, the match is flagged `NeedsReview`: the text changed, so the mod's data for it may be stale.
-2. **Hash.** The exact displayed text.
-3. **Normalized hash.** Only when exactly one record has it; texts like "Yes." that several lines share are never guessed.
-4. **Fuzzy.** Among the records of the same node (or all records when the node is unknown; none when the node has no records), the one whose fingerprint is nearest, if it is within 10 bits, is the only one that near (ties are broken by speaker, else refused), and both texts are at least 12 characters after normalization. Flagged `NeedsReview`.
+1. **Line ID.** If a record has the line's ID, it wins. If the record's hash differs from the text on screen, the match is flagged `NeedsReview`, since the text changed and the mod's data for it may be out of date.
+2. **Hash.** This matches the exact displayed text.
+3. **Normalized hash.** It's only used when exactly one record has it. Texts like "Yes." that several lines share are never guessed.
+4. **Fuzzy.** Among the records of the same node (or all records when the node is unknown, and none when the node has no records), it takes the one with the nearest fingerprint. That only happens if it's within 10 bits, nothing else is that near (ties are broken by speaker, otherwise refused), and both texts are at least 12 characters after normalization. The match is flagged `NeedsReview`.
 
 Anything else returns null. The resolver would rather show nothing than the wrong line.
 
 ### What the numbers are based on
 
-Measured on the game's 1,839 dialogue lines with the game's own data, kept local (the repository holds only the outcome):
+We measured this on the game's 1,839 dialogue lines, using the game's own data and keeping it local (the repository holds only the results):
 
-- Across the September 14 update, 0 line IDs disappeared and 24 lines kept their ID while their text changed. The line ID alone would have kept all 24 translated.
-- 300 random lines were edited three ways (a one-character typo, punctuation, capitalisation). The normalized hash and the fingerprint recovered 68% / 93% / 91% of them; the rest were refused as too short or ambiguous. **No edit was matched to the wrong line.**
+- Across the September 14 update, 0 line IDs disappeared, and 24 lines kept their ID while their text changed. The line ID alone would have kept all 24 translated.
+- We edited 300 random lines three ways (a one-character typo, punctuation, capitalisation). The normalized hash and the fingerprint recovered 68% / 93% / 91% of them, and the rest were refused as too short or ambiguous. **No edit was matched to the wrong line.**
 
 ### Using it
 
@@ -117,13 +117,13 @@ GameDialogue.LineShowing += line =>
 };
 ```
 
-Make records from text you saw on screen with `LineResolver.RecordFor(text, lineId, node, speaker, payload)`; it computes every key. Outside the game, `python tools/linekeys.py "text"` prints the same keys, and `python tools/linekeys.py --check` verifies the Python against `ci/linekey-vectors.json`, which the C# side is checked against too in the repository's CI.
+To make records from text you saw on screen, use `LineResolver.RecordFor(text, lineId, node, speaker, payload)`, which computes every key for you. Outside the game, `python tools/linekeys.py "text"` prints the same keys, and `python tools/linekeys.py --check` checks the Python against `ci/linekey-vectors.json`. The repository's CI checks the C# side against that same file.
 
 ## Read operations
 
-> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
+> **Experimental.** This came in with framework 1.4.0 and may change or go away in a later version.
 
-Dialogue 1.2.0 registers two read operations in the [[Operations]] registry, which the Console's `op` command can run:
+Dialogue 1.2.0 registers two read operations in the [[Operations]] registry, and you can run them with the Console's `op` command:
 
 | Operation | Returns |
 |---|---|

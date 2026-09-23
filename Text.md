@@ -1,6 +1,6 @@
 English | [日本語](Text-ja)
 
-The **Text** library, `DragNWash.ModFramework.Text.dll`, namespace `DragNWash.ModFramework.Text`. It lets mods see and replace every TextMeshPro text before the game shows it. Several mods can rewrite text; they run in order.
+The **Text** library is `DragNWash.ModFramework.Text.dll`, in the namespace `DragNWash.ModFramework.Text`. It lets mods see and replace every TextMeshPro text before the game shows it. Several mods can rewrite text, and they run one after another, in order.
 
 ```csharp
 [BepInDependency(GameText.Guid, BepInDependency.DependencyFlags.HardDependency)]
@@ -25,9 +25,9 @@ private void Awake()
 private void OnDestroy() => _rewriter?.Dispose();
 ```
 
-- A rewriter is called for **every** text the game sets. Keep it cheap: a dictionary lookup, not a regex over every string.
-- `order` (default 0) sets the run order, lowest first. Later rewriters see earlier changes in `context.Text`, while `context.Source` is always what the game set.
-- An exception in a rewriter is logged with your GUID and the text is left as it was.
+- A rewriter is called for **every** text the game sets, so keep it cheap. A dictionary lookup is fine, a regex over every string isn't.
+- `order` (default 0) sets the run order, lowest first. Later rewriters see the earlier changes in `context.Text`, but `context.Source` is always what the game set.
+- If your rewriter throws, the exception is logged with your GUID and the text is left as it was.
 
 ### TextContext
 
@@ -60,5 +60,5 @@ It runs every rewriter again on every text on screen, starting from the text the
 
 ## Do not
 
-- Patch `TMP_Text.text`, `SetText` or similar yourself. That is the shared hook; a second patch changes what every other mod sees.
-- Rewrite dialogue by matching English text alone when the same line appears in several places. Combine with [[Dialogue]]'s `TryGetLine` to know which line it is.
+- Patch `TMP_Text.text`, `SetText` or similar yourself. That's the shared hook, and a second patch changes what every other mod sees.
+- Rewrite dialogue by matching the English text alone when the same line shows up in several places. Use [[Dialogue]]'s `TryGetLine` alongside it so you know which line it is.

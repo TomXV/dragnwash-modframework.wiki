@@ -12,7 +12,7 @@
 - [[Installer]]
 - [[Mod reload]]
 - [[Overrides]] (no code)
-- [[Graphs]] (no code, that do things)
+- [[Graphs]] (no code, makes things happen)
 
 **Tools (F1, developer tools)**
 - [[Inspector]]

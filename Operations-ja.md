@@ -1,17 +1,17 @@
 [English](Operations) | 日本語
 
-> **実験的な機能です**：フレームワーク 1.4.0 から入りました。実験的というのは、あとのバージョンで変わることも、無くなることもある、という意味です。
+> **実験的な機能です。** フレームワーク 1.4.0 で入ったもので、この先のバージョンで変わったり、無くなったりするかもしれません。
 
-**Operations**（操作の登録簿）は、各ライブラリや Mod にできることを、名前と素朴な引数で呼べるようにする、中核（`DragNWash.ModFramework`、クラス `Operations`）の登録簿です。[Console](Console-ja) の `op` コマンドと、[Bridge](Bridge-ja) の MCP のツール（この PC の AI クライアント、Claude Code・VS Code・Cursor がゲームを読むためのもの）は、どちらもこれを使います。中核が持つのは登録簿だけで、操作はそれぞれのライブラリが自分で登録します。
+**Operations**（操作の登録簿）は中核（`DragNWash.ModFramework`、クラス `Operations`）にある登録簿で、各ライブラリや Mod にできることを、名前と単純な引数で呼べるようにします。[Console](Console-ja) の `op` コマンドも [Bridge](Bridge-ja) の MCP のツールも、裏ではこれを使っています。MCP のツールは、この PC の AI クライアント（Claude Code・VS Code・Cursor）がゲームを読むためのものです。中核が持つのは登録簿だけで、操作はそれぞれのライブラリが自分で登録します。
 
-設計：[docs/API_PLAN.ja.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/API_PLAN.ja.md)（第 1 段階）
+設計は [docs/API_PLAN.ja.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/API_PLAN.ja.md)（第 1 段階）にあります。
 
 ## 操作とは
 
 | 部分 | 意味 |
 |---|---|
 | **名前** | `library.noun.verb`。小文字で空白なし：`inspector.member.get`、`saves.flags.list` |
-| **説明** | 何をするかの 1 行。人と AI クライアントのため |
+| **説明** | 何をするかを 1 行で。人と AI クライアントが読みます |
 | **引数** | それぞれに名前、型（`String`、`Number`、`Boolean`）、必須かどうか、説明、決まった値しか受け付けないときはその選択肢 |
 | **種類** | `Read`（何も変えない）か `Write`（ゲームの中の何かを変える） |
 | **戻り値** | 何を返すかの 1 行 |
@@ -36,37 +36,37 @@ Operations.Register(MyMod.Guid, "mymod.items.list", "The items my mod knows, opt
 
 - `Operations.Register(ownerGuid, name, description, kind, returns, run, params parameters)` は `Operation` を返します。名前がすでに使われていれば `null` を返し、誰が使っているかをログに書きます。大文字や空白を含む名前は例外になります。
 - `Operations.Parameter(name, type, description, required = false, params choices)` で引数を作ります。選択肢を渡すと、その値だけを受け付けます（大文字・小文字は区別しません）。
-- 関数は `OperationArgs` を受け取ります：`Has(name)`、`String(name, fallback)`、`Number(name, fallback)`、`Int(name, fallback)`、`Bool(name, fallback)`。
-- 返すのは素朴な値です：`null`、文字列、数値、`true`/`false`、そしてそれらのリストと、キーが文字列の辞書。それ以外はテキストにして書きます。失敗させるときは、メッセージつきで例外を投げます。
-- ほかの Mod とぶつからないよう、操作の名前は自分の Mod の名前で始めます（`mymod.…`）。
+- 関数には `OperationArgs` が渡され、`Has(name)`、`String(name, fallback)`、`Number(name, fallback)`、`Int(name, fallback)`、`Bool(name, fallback)` で引数を読めます。
+- 返すのは単純な値で、`null`、文字列、数値、`true`/`false`、それからそれらのリストと、キーが文字列の辞書です。それ以外はテキストにして書き出します。失敗させたいときは、メッセージつきで例外を投げてください。
+- ほかの Mod とぶつからないように、操作の名前は自分の Mod の名前で始めてください（`mymod.…`）。
 
 ## 探す・呼ぶ
 
-- `Operations.All`：すべての操作を名前順に。`Operations.Find(name)`：1 つ、なければ `null`。
-- `Operations.CallNow(name, args, caller)`：いま呼びます。メインスレッド専用で、`OperationResult`（`Ok`、`Value`、`Error`、`ToJson()`）を返します。
-- `Operations.Call(name, args, caller, done)`：どのスレッドからでも呼べます。次のフレームにメインスレッドで動き、結果はそこで `done` に渡ります。
+- `Operations.All` ですべての操作が名前順に、`Operations.Find(name)` で 1 つが手に入ります（なければ `null`）。
+- `Operations.CallNow(name, args, caller)` はその場で呼びます。メインスレッド専用で、`OperationResult`（`Ok`、`Value`、`Error`、`ToJson()`）を返します。
+- `Operations.Call(name, args, caller, done)` はどのスレッドからでも呼べます。操作は次のフレームにメインスレッドで動き、結果はそこで `done` に渡されます。
 - `caller` は、誰が呼んだか（`"console"`、`"mcp:<クライアント>"`）をログに残すための名前です。
-- 引数は、操作が動く前に引数の定義と照らし合わせます。必須の引数がない、知らない名前がある、型が違う、はエラーです。引数の型に合わせて、テキストを数値や true/false に変えます。
+- 引数は、操作が動く前に引数の定義と突き合わせます。必須の引数がない、知らない名前がある、型が違う、といった場合はエラーです。テキストは、引数の型に合わせて数値や true/false に変えます。
 - `Operations.ToJson(value, indented)` で、結果を JSON にします。
 
 ## すべての呼び出しに共通のきまり
 
-- **メインスレッド。** Unity のオブジェクトはメインスレッドでしか触れないので、誰が呼んでも操作はそこで動きます。
-- **結果の上限。** JSON で 200,000 文字（`Operations.MaxResultChars`）を超える結果はエラーになり、範囲を絞るよう求めます。
-- **ログ。** すべての呼び出しを、誰が呼んだか、引数、うまくいったかどうかとともにログに残します。書き換える操作は Info、読む操作は Debug です。誰が呼んだかは、操作の側からは `OperationArgs.Caller` で読めます。
-- **書き換えを元に戻す。** 書き換える操作は `OperationArgs.TakeBack(label, undo, before, after)` で戻し方を渡し、登録簿はそれを `Operations.Written` で知らせます。[Inspector](Inspector-ja) の History に「ほかの Mod が変えたもの」が並ぶのは、これを聞いているからです。`undo` を `Func<bool>` で書くと「本当に戻したか」を返せます（オブジェクトが無くなっていた、誰かがあとから書き換えていた、など）。数える側は、試した回数ではなく戻した件数を数えられます。
-- **持ち主。** Mod を読み直したり外したりすると、その Mod の操作も消えます。
-- **誰が呼べるか。** `Register` の直後に `Operation.Audience` を設定すると、その操作をどの入り口に出すかを決められます。`Console`（F1 のウィンドウ）、`Page`（この PC の Bridge のページ）、`Mcp`（AI クライアント）、`Graphs`（データ Mod の[グラフ](Graphs-ja)）です。初期値は 4 つすべての `Anyone` です。ゲーム自身のコードを見せるものは `Console | Page`（[コードグラフ](Code-graph-ja)）で、エディター自身の操作も、書き込みを含めて `Console | Page` です。
-- **MCP。** Bridge が AI クライアントに出すのは、読む操作のうち `Mcp` を含むものだけです。書き込みは、誰が求めても出しません。
+- Unity のオブジェクトはメインスレッドでしか触れないので、誰が呼んでも、操作はメインスレッドで動きます。
+- JSON で 200,000 文字（`Operations.MaxResultChars`）を超える結果はエラーになり、範囲を絞って呼び直すよう求めます。
+- 呼び出しはすべて、誰が呼んだか、引数、うまくいったかどうかと一緒にログに残ります。書き換える操作は Info、読む操作は Debug です。誰が呼んだかは、操作の側から `OperationArgs.Caller` で読めます。
+- 書き換える操作は `OperationArgs.TakeBack(label, undo, before, after)` で戻し方を渡し、登録簿はそれを `Operations.Written` で知らせます。[Inspector](Inspector-ja) の History にほかの Mod が変えたものも並ぶのは、これを聞いているからです。`undo` を `Func<bool>` で書けば、本当に戻せたかどうかを返せます。オブジェクトが無くなっていたり、誰かがあとから書き換えていたりすれば戻せていないことになるので、数える側は試した回数ではなく、実際に戻した件数を数えられます。
+- Mod を読み直したり外したりすると、その Mod の操作も一緒に消えます。
+- `Register` の直後に `Operation.Audience` を設定すると、その操作をどの入り口に出すかを決められます。入り口は `Console`（F1 のウィンドウ）、`Page`（この PC の Bridge のページ）、`Mcp`（AI クライアント）、`Graphs`（データ Mod の[グラフ](Graphs-ja)）で、初期値は 4 つすべての `Anyone` です。ゲーム自身のコードを見せるもの（[コードグラフ](Code-graph-ja)）は `Console | Page` で、エディター自身の操作も、書き込みを含めて `Console | Page` です。
+- Bridge が AI クライアントに出すのは読む操作だけで、それも `Mcp` を含むものに限ります。書き込みは、誰が求めても出しません。
 
 ## Console の `op`
 
-[Console](Console-ja)（[Tool window](Tool-window-ja) ライブラリ）で使えます。
+[Console](Console-ja) で使えます（[Tool window](Tool-window-ja) ライブラリに入っています）。
 
 | コマンド | 内容 |
 |---|---|
 | `op` | すべての操作の一覧。書き換えるものには `[write]` |
-| `op help <name>` | 1 つの説明：種類、持ち主、引数ごとの型、戻り値 |
+| `op help <name>` | 1 つを説明する（種類、持ち主、引数ごとの型、戻り値） |
 | `op <name> key=value ...` | 実行して、結果を JSON で表示（リストは 1 行に 1 つ） |
 
 名前と引数は **Tab** で補完できます。
@@ -112,6 +112,6 @@ op saves.flags.list slot=1 filter=intro
 | Bridge | `bridge.page.open`（書き換え） | `focus` | この PC の Bridge のページを、サインインした状態で開く |
 | Overrides | `objects.writes` | | このセッションで Overrides ライブラリが変えたもの、誰が頼んだか、同じところを変えた別の Mod |
 
-1.4.1 から入ったもの：[Overrides](Overrides-ja) ライブラリの[グラフ](Graphs-ja)向けの書き込み 3 つ（`objects.member.set`、`objects.material.set`、`objects.active.set`）と、Graphs ライブラリの `graphs.*`（ページのエディター専用で、ほかからは見えません）。
+1.4.1 では、[Overrides](Overrides-ja) ライブラリに[グラフ](Graphs-ja)向けの書き込みが 3 つ（`objects.member.set`、`objects.material.set`、`objects.active.set`）入り、Graphs ライブラリ自身の `graphs.*` も入りました。こちらはページのエディター専用で、ほかからは見えません。
 
 各引数の説明と範囲は、Console の `op help <name>` で見られます。

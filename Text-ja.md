@@ -1,6 +1,6 @@
 [English](Text) | 日本語
 
-ライブラリ **Text**、`DragNWash.ModFramework.Text.dll`、名前空間 `DragNWash.ModFramework.Text` です。ゲームが表示する前の TextMeshPro のテキストをすべて見て、置き換えられます。複数の Mod がテキストを書き換えられ、順番に実行されます。
+ライブラリ **Text** は `DragNWash.ModFramework.Text.dll` で、名前空間は `DragNWash.ModFramework.Text` です。ゲームが表示する前の TextMeshPro のテキストを、どれでも見たり置き換えたりできます。テキストを書き換える Mod がいくつあっても、順番に動きます。
 
 ```csharp
 [BepInDependency(GameText.Guid, BepInDependency.DependencyFlags.HardDependency)]
@@ -25,8 +25,8 @@ private void Awake()
 private void OnDestroy() => _rewriter?.Dispose();
 ```
 
-- 書き換え処理は、ゲームが設定する **すべての** テキストで呼ばれます。辞書を引く程度の軽い処理にし、すべての文字列に正規表現をかけるようなことは避けてください
-- `order`（既定 0）で実行順を決めます。小さいほうから実行されます。後の処理は前の処理が変えた `context.Text` を受け取り、`context.Source` はいつもゲームが設定したテキストです
+- 書き換え処理は、ゲームが設定する **すべての** テキストで呼ばれます。辞書を引くくらいの軽い処理にして、すべての文字列に正規表現をかけるようなことはしないでください
+- `order`（既定 0）で実行順を決めます。小さいほうから順に動き、後の処理は前の処理が変えたあとの `context.Text` を受け取ります。`context.Source` のほうは、いつでもゲームが設定したテキストのままです
 - 書き換え処理で例外が起きると、GUID つきでログに出て、テキストは元のままになります
 
 ### TextContext
@@ -41,13 +41,13 @@ private void OnDestroy() => _rewriter?.Dispose();
 
 ## 変更をもう一度適用する
 
-書き換えの前提が変わったとき（プレイヤーが言語を変えた、設定が切り替わったなど）に呼びます。
+書き換えの前提になっているものが変わったとき（プレイヤーが言語を変えた、設定が切り替わったなど）は、これを呼んでください。
 
 ```csharp
 GameText.RefreshAll();   // メインスレッドからのみ
 ```
 
-画面上のすべてのテキストについて、ゲームが設定したテキストからすべての書き換え処理をやり直します。
+画面に出ているすべてのテキストについて、ゲームが設定したテキストに戻してから、書き換え処理をすべてやり直します。
 
 ## そのほかのメンバー
 
@@ -60,5 +60,5 @@ GameText.RefreshAll();   // メインスレッドからのみ
 
 ## やめてほしいこと
 
-- `TMP_Text.text` や `SetText` などに自分でパッチを当てること。そこは共有のフックで、2 つ目のパッチはほかのすべての Mod が見る結果を変えてしまいます
-- 同じ台詞が何か所にも出てくるのに、英文だけで判定して書き換えること。[Dialogue](Dialogue-ja) の `TryGetLine` と組み合わせて、どの台詞かを確かめてください
+- `TMP_Text.text` や `SetText` などに自分でパッチを当てること。そこはみんなで使う共有のフックなので、2 つ目のパッチを当てると、ほかのすべての Mod が見る結果まで変わってしまいます
+- 同じ台詞が何か所にも出てくるのに、英文だけを見て書き換えること。[Dialogue](Dialogue-ja) の `TryGetLine` と組み合わせて、どの台詞なのかを確かめてください

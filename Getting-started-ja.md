@@ -15,7 +15,7 @@
 | DLL | 場所 |
 |---|---|
 | `BepInEx.dll`、`0Harmony.dll` | `BepInEx/core/` |
-| `UnityEngine.dll`、`UnityEngine.CoreModule.dll`（ほか使うモジュール） | `DragNWash_Data/Managed/` |
+| `UnityEngine.dll`、`UnityEngine.CoreModule.dll`（ほかに使うモジュールも） | `DragNWash_Data/Managed/` |
 | `DragNWash.ModFramework.dll` | `BepInEx/plugins/DragNWash.ModFramework/` |
 | ライブラリの DLL（例：`DragNWash.ModFramework.Text.dll`） | `BepInEx/plugins/DragNWash.ModFramework.Text/` |
 
@@ -60,7 +60,7 @@ public class MyMod : BaseUnityPlugin
             IconPath = Path.Combine(Path.GetDirectoryName(Info.Location), "icon.png"),
         });
 
-        // BepInEx の設定は、Mods 画面の設定ページになる
+        // BepInEx の設定は、Mods 画面の Settings タブになる
         _fastMode = Config.Bind("General", "FastMode", false, "Scrub twice as fast.");
 
         // 同じ設定を、ゲームの Options 画面の行にもする
@@ -73,22 +73,22 @@ public class MyMod : BaseUnityPlugin
 }
 ```
 
-それぞれの役割：
+それぞれの役割は次のとおりです。
 
-- `[BepInDependency(ModFramework.Guid, HardDependency)]` で、BepInEx がフレームワークを先に読み込みます。フレームワークがなければ、分かりやすいメッセージを出してこの Mod を読み込みません。使うライブラリごとに（例：`GameText.Guid`）1 行ずつ足します
+- `[BepInDependency(ModFramework.Guid, HardDependency)]` があると、BepInEx がフレームワークを先に読み込み、フレームワークがなければ分かりやすいメッセージを出して、この Mod を読み込みません。使うライブラリごとに、`GameText.Guid` のように 1 行ずつ足します
 - `ModFramework.Register` で、説明・作者・Web サイト・アイコンが Mods 画面に出ます。登録しなくても一覧には出ますが、情報が少なくなります
-- `Config.Bind` の `bool`、数値、`string`、列挙型（と `AcceptableValueList` / `AcceptableValueRange`）は、設定ページに操作部品が付きます。`Browsable = false` を持つオブジェクトをタグに付けると隠せます
-- `GameOptions.AddToggle` と `AddChoice` の行は、ゲームの Save と Back の動きに従います。[中核 API](Core-API-ja) 参照
+- `Config.Bind` の `bool`、数値、`string`、列挙型（と `AcceptableValueList` / `AcceptableValueRange`）には、Settings タブで操作部品が付きます。隠したい項目は、`Browsable = false` を持つオブジェクトをタグに付けます
+- `GameOptions.AddToggle` と `AddChoice` で足した行は、ゲームの Save と Back ボタンに合わせて動きます。詳しくは [中核 API](Core-API-ja) を見てください
 
 ## 4. 入れて試す
 
 1. ビルドし、DLL（と `icon.png`）を `BepInEx/plugins/MyMod/` にコピーする
 2. ゲームを起動する。タイトル画面の Mod の数が 1 つ増えます
-3. **Options → Mods** を開いて **My Mod** を選び、説明・アイコン・設定ページを確かめる
+3. **Options → Mods** を開いて **My Mod** を選び、説明・アイコン・Settings タブを確かめる
 4. `BepInEx/LogOutput.log` にこの Mod の行が出ているか見る
 
 ## 次に読む
 
-- テキストを変える、台詞に反応する、デバッグ用のタブを足す：[Text](Text-ja)、[Dialogue](Dialogue-ja)、[Tool window](Tool-window-ja)
-- テクスチャやフォントを読み込む：先に [Assets](Assets-ja) を読んでください。Direct3D 12 では読み込むタイミングが重要です
-- 公開する前に：[ほかの Mod と一緒に動かす](Playing-well-with-others-ja)
+- テキストを変えたり、台詞に反応したり、デバッグ用のタブを足したりするなら、[Text](Text-ja)、[Dialogue](Dialogue-ja)、[Tool window](Tool-window-ja) を見てください
+- テクスチャやフォントを読み込むなら、先に [Assets](Assets-ja) を読んでください。Direct3D 12 では読み込むタイミングが大事です
+- 公開する前に、[ほかの Mod と一緒に動かす](Playing-well-with-others-ja) を読んでください

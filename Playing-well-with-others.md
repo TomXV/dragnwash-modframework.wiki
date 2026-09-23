@@ -1,8 +1,8 @@
 English | [日本語](Playing-well-with-others-ja)
 
-How to build a Drag'n Wash mod on the framework so that it runs safely next to every other mod. The framework's first principle is that **every mod runs safely together**; this page is what that means for your code.
+This page is about building a Drag'n Wash mod on the framework so it runs safely next to every other mod. The framework's first principle is that **every mod runs safely together**, and here's what that means for your code.
 
-This page is the guide for mod authors that used to be `docs/GUIDE.md` in the repository. When another page cites "GUIDE rule 11", it means rule 11 below.
+It's the guide for mod authors that used to live in the repository as `docs/GUIDE.md`. When another page says "GUIDE rule 11", it means rule 11 below.
 
 ## Set up
 
@@ -30,9 +30,9 @@ public class MyMod : BaseUnityPlugin
 }
 ```
 
-With `UpdateRepository` (core 1.1.0 and later) the Mods screen tells players when your GitHub repository has a newer release than the version they run, and opens its page. Tag releases with the plugin's version, like `v1.2.0` or `1.2.0`, and mark test builds as pre-releases: they are never offered. Leave it out if you do not publish releases on GitHub.
+If you set `UpdateRepository` (core 1.1.0 and later), the Mods screen tells players when your GitHub repository has a newer release than the version they're running, and opens its page. Tag releases with the plugin's version, like `v1.2.0` or `1.2.0`, and mark test builds as pre-releases, since those are never offered. If you don't publish releases on GitHub, leave it out.
 
-A mod that needs a newer library than the one installed can say so with `[BepInDependency(GameText.Guid, "0.1.1")]`; the Mods screen shows the version next to the library's name.
+If your mod needs a newer library than the one installed, say so with `[BepInDependency(GameText.Guid, "0.1.1")]`. The Mods screen then shows that version next to the library's name.
 
 ## What to use
 
@@ -58,39 +58,39 @@ A mod that needs a newer library than the one installed can say so with `[BepInD
 ## Rules
 
 1. **Do not patch what the framework already hooks.** Text, dialogue presenters, the Options screen's settings list, `GUI.Button` and the game's cursor lock all have one shared hook. A second patch on the same method changes what every other mod sees. The Mods screen marks mods that patch the same game method as a **Conflict** (see [What a Conflict means](#what-a-conflict-means)).
-2. **Check before you patch.** When you do need a game method of your own, look it up first and call `GameHooks.Require(yourGuid, "Feature name", method != null, "Type.Method")`. If it is gone after a game update, skip that feature; the Mods screen shows it as unavailable instead of the game crashing. `Require` also takes Harmony's `"Type:Method"` in one string - `GameHooks.Require(yourGuid, "Feature name", "Yarn.Unity.LinePresenter:RunLine")` - which is what the [[Inspector]]'s Code view copies, so a name found in the game pastes straight into the check. Its **Patch** button copies the whole patch: the check, the `[HarmonyPatch]` attribute (with the parameter types where the name is ambiguous) and a Prefix and Postfix with the parameters Harmony fills in.
-3. **Never throw into the game.** Wrap Harmony patches in `try`/`catch` and log. Framework callbacks (rewriters, dialogue events, tool window tabs, option callbacks) are already isolated: an exception is logged with your mod's GUID and the other mods keep running, but your feature stops.
-4. **Load textures, fonts and bundles at startup.** On Direct3D 12 with this game's Unity version, creating or uploading a texture while the game runs can crash it (Unity UUM-140564). Do it in `Awake`. In a tool window tab, call `ToolWindow.PrepareCharacters` for every non-ASCII character you draw, from `Awake` or `Update`. See [[Assets]].
-5. **Do not replace another mod's service.** `Services.Register` refuses a second provider for the same interface. Ask for the service with `Services.TryGet<T>(out var service, minimumVersion)` and handle it being absent.
-6. **Keep game types out of your public API.** If your mod is a library for other mods, expose your own types, so a game update changes your internals and not every mod built on you.
-7. **Do not ship the game's data unchanged.** No assets, script text or game DLLs as they came from the game in your repository or releases. What you made by hand, or changed into something new, follows the [content policy](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/CONTENT_POLICY.md).
-8. **Keep developer features behind the developer-tools switch.** Exports, hot reload, debug keys and windows run only while `DeveloperTools.Enabled` is true (`DeveloperTools.WhenEnabled` for features that start later), so that someone who only installed a mod never sees them. Tool window tabs already are.
+2. **Check before you patch.** When you do need to patch a game method of your own, look it up first and call `GameHooks.Require(yourGuid, "Feature name", method != null, "Type.Method")`. If a game update removed it, skip that feature. The Mods screen then shows it as unavailable, and the game doesn't crash. `Require` also takes Harmony's `"Type:Method"` form as one string, like `GameHooks.Require(yourGuid, "Feature name", "Yarn.Unity.LinePresenter:RunLine")`. That's the form the [[Inspector]]'s Code view copies, so a name you find in the game pastes straight into the check. The Code view's **Patch** button copies the whole patch: the check, the `[HarmonyPatch]` attribute (with the parameter types where the name is ambiguous), and a Prefix and Postfix with the parameters Harmony fills in.
+3. **Never throw into the game.** Wrap your Harmony patches in `try`/`catch` and log what goes wrong. Framework callbacks (rewriters, dialogue events, tool window tabs, option callbacks) are already isolated. If one throws, the exception is logged with your mod's GUID and the other mods keep running, but your feature stops.
+4. **Load textures, fonts and bundles at startup.** On Direct3D 12 with this game's Unity version, creating or uploading a texture while the game runs can crash it (Unity UUM-140564), so do it in `Awake`. In a tool window tab, call `ToolWindow.PrepareCharacters` for every non-ASCII character you draw, from `Awake` or `Update`. See [[Assets]].
+5. **Do not replace another mod's service.** `Services.Register` refuses a second provider for the same interface. Ask for the service with `Services.TryGet<T>(out var service, minimumVersion)` and handle the case where it isn't there.
+6. **Keep game types out of your public API.** If your mod is a library for other mods, expose your own types. That way a game update changes your internals, and not every mod built on you.
+7. **Do not ship the game's data unchanged.** Don't put assets, script text or game DLLs in your repository or releases as they came out of the game. Anything you made by hand, or changed into something new, falls under the [content policy](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/CONTENT_POLICY.md).
+8. **Keep developer features behind the developer-tools switch.** Exports, hot reload, debug keys and windows should only run while `DeveloperTools.Enabled` is true (use `DeveloperTools.WhenEnabled` for features that start later), so someone who only installed a mod never sees them. Tool window tabs already work this way.
 9. **Take the game's events from `GameEvents`.** A handler on `SceneManager.sceneLoaded` that throws stops every mod that subscribed after it, and nobody can tell which mod it was. `GameEvents.OnSceneLoaded(yourGuid, ...)` runs each mod's handler on its own, names the mod on the Mods screen when it fails, and switches a handler off after three failures in a row. See [[Game events]].
-10. **Say so before you rely on reloading.** A mod is reloaded while the game runs only when it sets `ModInfo.Reloadable = true` (or carries `[ReloadableMod]`), and then it promises the points under [Reloading your mod while the game runs](#reloading-your-mod-while-the-game-runs).
-11. **Say so before you go online.** List every host your mod connects to in `ModInfo.Network`, with what for, what is sent and how to turn it off; the Mods screen shows it to players. Send anything about the player (a name, a save, what they typed, an ID that follows them) only after they turn it on. A mod that connects without saying so is marked on the Mods screen. See [[Going online]].
+10. **Say so before you rely on reloading.** A mod only gets reloaded while the game runs if it sets `ModInfo.Reloadable = true` (or carries `[ReloadableMod]`), and by doing that it promises to keep the points under [Reloading your mod while the game runs](#reloading-your-mod-while-the-game-runs).
+11. **Say so before you go online.** List every host your mod connects to in `ModInfo.Network`, with what it's for, what is sent and how to turn it off. The Mods screen shows this to players. Only send anything about the player (a name, a save, what they typed, an ID that follows them) after they turn it on. A mod that connects without saying so gets marked on the Mods screen. See [[Going online]].
 
 ## What a Conflict means
 
-After startup the core looks at every Harmony patch and finds game methods patched by more than one mod. It writes them to `BepInEx/LogOutput.log`:
+After startup, the core goes through every Harmony patch and looks for game methods that more than one mod has patched. It writes them to `BepInEx/LogOutput.log`:
 
 ```
 Game methods patched by more than one mod: ...
 ```
 
-and marks those mods **Conflict** on the Mods screen, naming the other mod and whether one of them may override the other. A conflict is not always a bug (two postfixes on the same method can coexist), but it is the first place to look when two mods misbehave together.
+and marks those mods **Conflict** on the Mods screen, with the name of the other mod and whether one of them may override the other. A conflict isn't always a bug (two postfixes on the same method can coexist), but it's the first place to look when two mods misbehave together.
 
 To clear it, move your patch to the framework's shared hook for that thing, or patch a different method.
 
 ## Reloading your mod while the game runs
 
-Experimental, core 1.2.0, and only while developer tools are on: build, and the new DLL takes the place of the running one without a restart (`[Developer] WatchMods`, or `mods reload <guid>` in the [[Console]]). Libraries are never reloaded. What your mod promises when it says it is reloadable:
+This is experimental (core 1.2.0) and only works while developer tools are on. You build, and the new DLL takes the place of the running one without a restart (`[Developer] WatchMods`, or `mods reload <guid>` in the [[Console]]). Libraries are never reloaded. When your mod says it's reloadable, it promises this:
 
-- Its Harmony ID is its GUID: `new Harmony(MyMod.Guid)`. That is how its patches are found and removed.
-- It registers through the framework (`ModFramework.Register`, `AddTab`, `AddCommand`, `AddRewriter`, `GameEvents`, `Services`, `GameOptions`) rather than through static fields of its own; what the framework does not know about, it cannot take out. Handlers on the libraries' events are taken out by assembly.
+- Its Harmony ID is its GUID: `new Harmony(MyMod.Guid)`. That's how its patches are found and removed.
+- It registers through the framework (`ModFramework.Register`, `AddTab`, `AddCommand`, `AddRewriter`, `GameEvents`, `Services`, `GameOptions`) instead of through static fields of its own. The framework can't take out what it doesn't know about. Handlers on the libraries' events are taken out by assembly.
 - Anything it handed to the game (a coroutine, a `DontDestroyOnLoad` object, a file watcher) is cleaned up in `OnDestroy`.
-- Nothing in `Awake` that is unsafe mid-game on Direct3D 12 (a texture upload), or it is gated with `GameFonts.RuntimeUploadsAreSafe`.
+- Its `Awake` does nothing that's unsafe mid-game on Direct3D 12 (a texture upload), or that part is gated with `GameFonts.RuntimeUploadsAreSafe`.
 
-Deliver the build as `<Mod>.dll.new` next to the installed DLL, and the framework does the rest. On Windows the running DLL is locked by Mono, so it cannot be overwritten; the game reloads from the `.new` file at once, and the preloader patcher makes it the real DLL at the next launch.
+Put the build next to the installed DLL as `<Mod>.dll.new`, and the framework does the rest. On Windows, Mono locks the running DLL so it can't be overwritten. The game reloads from the `.new` file straight away, and the preloader patcher makes it the real DLL at the next launch.
 
 ```xml
 <!-- In the .csproj: after a build, the DLL goes to the game as .dll.new, and the running game reloads it. -->
@@ -102,29 +102,29 @@ Deliver the build as `<Mod>.dll.new` next to the installed DLL, and the framewor
 </Target>
 ```
 
-What stays: the old assembly (Mono never unloads one; a few hundred kilobytes per reload), and any object of the old build the game still holds. A reload that fails before the old build is taken down leaves it running; one that fails after says so in the log and needs a restart. Details: [[Mod reload]].
+Some things stay behind: the old assembly (Mono never unloads one, and it's a few hundred kilobytes per reload), and any object of the old build the game still holds. If a reload fails before the old build is taken down, the old build keeps running. If it fails after that, the log says so and you need a restart. The details are in [[Mod reload]].
 
 ## Writing a library
 
 A library is an ordinary BepInEx plugin that other mods depend on. To make one:
 
-- Depend on the core, and register with `IsLibrary = true`, so the Mods screen shows it as a library, lists the mods that need it, and asks before it is switched off.
-- Give it its own GUID and version, and follow semantic versioning: a public API that changes in an incompatible way needs a new major version (or a new minor version while you are at 0.x, with the change written down).
+- Depend on the core, and register with `IsLibrary = true`, so the Mods screen shows it as a library, lists the mods that need it, and asks before it's switched off.
+- Give it its own GUID and version, and follow semantic versioning: a public API that changes in an incompatible way needs a new major version (or a new minor version while you're at 0.x, with the change written down).
 - Hook the game once, at `Priority.First` when the order matters, and let mods register into your hook with an explicit order.
 - Check every patch target with `GameHooks.Require`, and expose an `IsAvailable` flag so mods can tell.
 - Run each mod's callback on its own: catch its exception, log it with the mod's GUID, and carry on with the next.
 - Keep anything that touches game types `internal`, and offer your API as your own types or through `Services`.
-- Take out what a reloaded mod registered with you, in `ModReload.Unloading` ([[Mod reload]]).
+- When a mod is reloaded, take out what it registered with you in `ModReload.Unloading` ([[Mod reload]]).
 
 ## Testing
 
-- Test with only your mod and the framework, then next to other mods. The **Conflict** tag on the Mods screen and the line "Game methods patched by more than one mod" in `BepInEx/LogOutput.log` tell you when you share a game method with another mod.
+- Test with just your mod and the framework first, then alongside other mods. The **Conflict** tag on the Mods screen and the line "Game methods patched by more than one mod" in `BepInEx/LogOutput.log` tell you when you share a game method with another mod.
 - Test on Direct3D 12 (the default on Windows) and, if you can, on the Steam Deck.
-- Switch your mod off from the Mods screen and restart: the game should run without it.
+- Switch your mod off from the Mods screen and restart. The game should run without it.
 
 ## Before you release
 
 - Go through [Testing](#testing) above, and read the Conflict list.
 - Declare `[BepInDependency]` for the core and every library you use, with a minimum version if you need a newer one: `[BepInDependency(GameText.Guid, "1.0.0")]`.
-- If your mod goes online, every host it connects to is in `ModInfo.Network` (rule 11).
-- Nothing from the game unchanged is in your repository or your release (rule 7).
+- If your mod goes online, make sure every host it connects to is in `ModInfo.Network` (rule 11).
+- Make sure nothing taken unchanged from the game is in your repository or your release (rule 7).

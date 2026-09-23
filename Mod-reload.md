@@ -1,26 +1,26 @@
 English | [日本語](Mod-reload-ja)
 
-> **Experimental.** In the core from 1.2.0 (released 2026-09-17). For people who build mods, and only while **Developer tools** are on.
+> **Experimental.** This came in with core 1.2.0 (released 2026-09-17). It's for people who build mods, and it only works while **Developer tools** are on.
 
-Building a mod, closing the game, starting it, clicking through the title screen, opening the shop: a minute per attempt, many attempts an hour. Mod reload cuts that out: after a build, the new DLL takes the place of the running one while the game keeps running. It is a developer-tools feature ([[Playing well with others]], rule 8); players never see it.
+Build the mod, close the game, start it again, click through the title screen, open the shop. That's a minute per attempt, and you make a lot of attempts in an hour. Mod reload cuts that out. After a build, the new DLL takes the place of the running one while the game keeps running. It's a developer-tools feature ([[Playing well with others]], rule 8), so players never see it.
 
 ## What can and cannot be reloaded
 
 - **Mods (plugins): yes**, when they say so (below). Everything a mod registers with the framework carries its GUID, so the old build can be taken out cleanly.
-- **Libraries (the framework's Dialogue, Assets and so on, or a library of your own): no.** Other mods reference a library's types directly, so a new library build would leave them bound to the old types. A library needs a restart.
-- **Mono never unloads an assembly.** A reload loads the new build next to the old one and stops the old one from doing anything. The old code stays in memory, a few hundred kilobytes per reload, which does not matter while you develop.
-- **Installing or updating a mod without restarting, for players: no.** A mod written for "once, at startup" would break, and the Direct3D 12 problem below would land on players. Players restart as before.
-- Only the DLL. Textures have their own reload ([[Assets]]), and so do Drag'n Wash Localization's translation files.
+- **Libraries (the framework's Dialogue, Assets and so on, or a library of your own): no.** Other mods reference a library's types directly, so after a new library build they'd still be bound to the old types. A library needs a restart.
+- **Mono never unloads an assembly.** A reload loads the new build next to the old one and stops the old one from doing anything. The old code stays in memory, a few hundred kilobytes per reload, which doesn't matter while you're developing.
+- **Installing or updating a mod without restarting, for players: no.** A mod written for "once, at startup" would break, and the Direct3D 12 problem below would land on players. Players still restart as before.
+- Only the DLL is reloaded. Textures have their own reload ([[Assets]]), and so do Drag'n Wash Localization's translation files.
 
 ## Using it
 
 1. Turn on **Developer tools**: Options → Mods → Drag'n Wash ModFramework.
 2. Say that your mod is reloadable: `ModInfo.Reloadable = true` when you register, or a `[ReloadableMod]` attribute on the plugin class. A mod that says nothing is never reloaded.
-3. Build, and deliver the DLL as `<Mod>.dll.new` next to the installed one (the `.csproj` example below does it). On Windows the running DLL is locked by Mono and cannot be overwritten, so the framework reloads from the `.new` file, and the preloader patcher makes it the real DLL at the next launch. Where overwriting works (Linux), a changed DLL is picked up too.
+3. Build, and put the DLL next to the installed one as `<Mod>.dll.new` (the `.csproj` example below does this for you). On Windows, Mono locks the running DLL so it can't be overwritten. The framework reloads from the `.new` file instead, and the preloader patcher makes it the real DLL at the next launch. Where overwriting works (Linux), a changed DLL is picked up too.
 
-Half a second after the file stops changing, the mod is reloaded, and the log (and the [[Console]]) says `Reloaded <Mod> (1st time) from <file>.` A `.pdb` next to the DLL is loaded with it.
+Half a second after the file stops changing, the mod is reloaded, and the log (and the [[Console]]) says `Reloaded <Mod> (1st time) from <file>.` If there's a `.pdb` next to the DLL, it's loaded along with it.
 
-Changes are picked up while the game's window is in front: Unity does not run the game's updates in the background, so a build delivered then is reloaded when you come back to the game.
+Changes are picked up while the game's window is in front. Unity doesn't run the game's updates in the background, so a build that arrives while you're in another window is reloaded when you come back to the game.
 
 | Where | What |
 |---|---|
@@ -42,30 +42,30 @@ Changes are picked up while the game's window is in front: Unity does not run th
 
 ## What happens in a reload
 
-1. **The new build is checked first.** It is loaded from bytes (the file stays unlocked for the next build), and its plugin with the same GUID is looked up. If that fails, the log says why and the old build keeps running. Nothing is taken down that cannot be replaced.
+1. **The new build is checked first.** It's loaded from bytes (so the file stays unlocked for the next build), and the framework looks for its plugin with the same GUID. If that fails, the log says why and the old build keeps running. Nothing gets taken down unless it can be replaced.
 2. **The old build is taken out.** Everything it registered with the framework and the libraries goes, by its GUID and by its assembly: Tool window tabs and commands, text rewriters, `GameEvents` handlers, handlers on the libraries' events, services, `GameHooks` records, its `ModInfo`. Its Harmony patches are removed, and its plugin component is destroyed, so its `OnDestroy` runs.
-3. **The new build starts** where BepInEx started the old one, and its `Awake` runs as at startup. Its `GameEvents.OnGameStarted` handlers run at once, as for any late registration. An Options row it adds again with the same id takes over the old row's callbacks.
+3. **The new build starts** where BepInEx started the old one, and its `Awake` runs just like at startup. Its `GameEvents.OnGameStarted` handlers run right away, as they do for any late registration. If it adds an Options row again with the same id, that row takes over the old row's callbacks.
 
-A reload that fails before step 2 leaves the old build running. One that fails after it says so in the log, marks the mod's running build unavailable on the Mods screen, and needs a restart.
+If a reload fails before step 2, the old build keeps running. If it fails after that, the log says so, the Mods screen marks the mod's running build unavailable, and you need a restart.
 
-What stays: the old assembly, and any object of the old build the game still holds.
+The old assembly stays behind, and so does any object of the old build the game still holds.
 
 ## Direct3D 12
 
-The new build's `Awake` runs mid-game. A mod that loads textures or prepares fonts there uploads them at the moment Direct3D 12 may crash (Unity UUM-140564). A native crash cannot be caught, so the framework writes a marker file (`BepInEx/config/<core GUID>.reload-in-progress`) before a reload and removes it afterwards. A marker still there at the next start means the reload took the game down: the log says so, **WatchMods** is switched off until you turn it back on, and the Mods screen shows "Automatic mod reload" as unavailable. Working with `-force-d3d11` in the game's launch options avoids the problem.
+The new build's `Awake` runs mid-game, so a mod that loads textures or prepares fonts there uploads them at the very moment Direct3D 12 may crash (Unity UUM-140564). A native crash can't be caught, so the framework writes a marker file (`BepInEx/config/<core GUID>.reload-in-progress`) before a reload and removes it afterwards. If the marker is still there at the next start, the reload took the game down. The log says so, **WatchMods** is switched off until you turn it back on, and the Mods screen shows "Automatic mod reload" as unavailable. You can avoid the problem by working with `-force-d3d11` in the game's launch options.
 
 ## What a mod promises
 
-When your mod says it is reloadable, keep these:
+If your mod says it's reloadable, it has to keep these promises:
 
-- Its Harmony ID is its GUID: `new Harmony(MyMod.Guid)`. That is how its patches are found and removed.
-- It registers through the framework (`ModFramework.Register`, `AddTab`, `AddCommand`, `AddRewriter`, `GameEvents`, `Services`, `GameOptions`) rather than holding things in static fields of its own; what the framework does not know about, it cannot take out.
-- Static state starts fresh only in the new assembly's own statics. Anything the old build handed to the game (a coroutine, a `DontDestroyOnLoad` object, a file watcher) is cleaned up in `OnDestroy`.
-- Nothing in `Awake` that is unsafe mid-game on Direct3D 12 (a texture upload), or it is gated with `GameFonts.RuntimeUploadsAreSafe`.
+- Its Harmony ID is its GUID: `new Harmony(MyMod.Guid)`. That's how its patches are found and removed.
+- It registers through the framework (`ModFramework.Register`, `AddTab`, `AddCommand`, `AddRewriter`, `GameEvents`, `Services`, `GameOptions`) instead of holding things in static fields of its own. The framework can't take out what it doesn't know about.
+- Only the new assembly's own statics start fresh. Anything the old build handed to the game (a coroutine, a `DontDestroyOnLoad` object, a file watcher) is cleaned up in `OnDestroy`.
+- Its `Awake` does nothing that's unsafe mid-game on Direct3D 12 (a texture upload), or that part is gated with `GameFonts.RuntimeUploadsAreSafe`.
 
 ## For library authors: ModReload.Unloading
 
-A library keeps registrations from other mods, and a reloaded mod's old ones must go. `ModReload.Unloading` is raised just before a mod's old build is taken down, with its GUID and its assembly. Remove what that mod registered with you: by GUID where you kept one, else by assembly.
+A library holds registrations from other mods, and when a mod is reloaded, its old ones have to go. `ModReload.Unloading` is raised just before a mod's old build is taken down, with the mod's GUID and assembly. Remove what that mod registered with you, by GUID where you kept one and by assembly otherwise.
 
 ```csharp
 ModReload.Unloading += (guid, assembly) =>
@@ -85,4 +85,4 @@ ModReload.Unloading += (guid, assembly) =>
 | `int ReloadCount(string guid)` | How many times the mod was reloaded this session |
 | `bool Watching` | True while WatchMods is on and developer tools are on |
 
-All are in the core, namespace `DragNWash.ModFramework`, along with `ReloadableModAttribute`.
+They're all in the core, in the `DragNWash.ModFramework` namespace, along with `ReloadableModAttribute`.

@@ -1,10 +1,10 @@
 English | [日本語](Installer-ja)
 
-> Released in core 1.1.0 (2026-09-15). The installer files are in the framework's release zip under `installer/`.
+> This came in with core 1.1.0 (2026-09-15). You'll find the installer files in the framework's release zip, under `installer/`.
 
-Every Drag'n Wash mod can ship the same installer: `Install.exe` for Windows and `install-steamdeck.sh` for the Steam Deck and Linux. They install BepInEx, Drag'n Wash ModFramework and your mod, and uninstall them again, following the same rules for every mod so that mods never break each other's installs. What is specific to your mod comes from one file, `mod-install.json`.
+Every Drag'n Wash mod can ship the same installer: `Install.exe` for Windows and `install-steamdeck.sh` for the Steam Deck and Linux. They install BepInEx, Drag'n Wash ModFramework and your mod, and can uninstall them again. They follow the same rules for every mod, so one mod's install never breaks another's. Everything specific to your mod comes from a single file, `mod-install.json`.
 
-**For players:** in a mod's release zip, `Install.exe` and `install-steamdeck.sh` sit at the top, next to `mod-install.json`. Extract the zip anywhere, then double-click `Install.exe` on Windows, or run `bash install-steamdeck.sh` in Desktop Mode on the Steam Deck or Linux. Run it again and choose **Uninstall** to remove the mod. You can also uninstall a mod in the game, from **Options → Mods** (see [[For players]]).
+**If you're a player**, you'll find `Install.exe` and `install-steamdeck.sh` at the top of a mod's release zip, next to `mod-install.json`. Extract the zip anywhere, then double-click `Install.exe` on Windows, or run `bash install-steamdeck.sh` in Desktop Mode on the Steam Deck or Linux. To remove the mod, run it again and choose **Uninstall**. You can also uninstall a mod in the game, from **Options → Mods** (see [[For players]]).
 
 ## Your release zip
 
@@ -13,18 +13,18 @@ Install.exe                  from installer/ in the framework's release zip
 install-steamdeck.sh         from installer/ in the framework's release zip
 mod-install.json             yours
 BepInEx/plugins/<YourMod>/...
-BepInEx/plugins/DragNWash.ModFramework*/...        the framework and the libraries you use,
-BepInEx/patchers/DragNWash.ModFramework.Preloader.dll   unchanged from the framework's release
 README.md
 ```
 
-Ship the installer files unchanged: `Install.exe` is built deterministically, so its hash, and the reputation antivirus software gives it, stays the same across every mod that ships it.
+From 1.5.0 your zip doesn't need to carry the framework. Name the ModFramework release you built against in `mod-install.json` (schema 2, below), and the installer fetches it from the framework's own GitHub release and checks it before installing. A zip that still carries `BepInEx/plugins/DragNWash.ModFramework*/` and the preloader (schema 1, or schema 2 with the framework inside) installs as before.
+
+Ship the installer files unchanged. `Install.exe` is built deterministically, so its hash stays the same across every mod that ships it, and so does the reputation antivirus software gives it.
 
 ## mod-install.json
 
 ```json
 {
-  "schema": 1,
+  "schema": 2,
   "name": "My Mod",
   "version": "1.2.0",
   "website": "https://github.com/me/mymod",
@@ -42,33 +42,57 @@ Ship the installer files unchanged: `Install.exe` is built deterministically, so
       ],
       "default": "Normal"
     }
-  ]
+  ],
+  "framework": {
+    "version": "1.5.0",
+    "sha256": "c49e0f0b89fd770903c0041c8fbf5a93703f75dbc6f1fc7af06ef1def749b00d",
+    "size": 1010034,
+    "needs": {
+      "DragNWash.ModFramework": "1.2.0",
+      "DragNWash.ModFramework.ToolWindow": "1.5.0"
+    }
+  }
 }
 ```
 
 | Field | |
 |---|---|
-| `schema` | Always `1`. An installer refuses a schema it does not know. |
+| `schema` | `2` (from 1.5.0), or `1` when your zip carries the framework and there's no `framework` block. An installer refuses a schema newer than it knows, with "Use the installer from the mod's release". |
 | `name`, `version`, `website` | Shown in the installer window. `website` must be `https://`. |
-| `plugins` | Your folders under `BepInEx/plugins`. Plain folder names; never a `DragNWash.ModFramework*` folder. |
-| `keep` | Paths inside your folders that hold the player's own data. Kept when uninstalling unless the player asks to remove everything. |
+| `plugins` | Your folders under `BepInEx/plugins`, as plain folder names. Never a `DragNWash.ModFramework*` folder. |
+| `keep` | Paths inside your folders that hold the player's own data. They're kept when uninstalling, unless the player asks to remove everything. |
 | `configFiles` | Your files in `BepInEx/config`, removed when uninstalling. |
-| `choices` | Optional. Each one is a question in the installer whose answer is written to a BepInEx config entry (`file`, `section`, `key`). `label` is given per language (`en`, `ja`, `zh`). `default` is an option value, or `"ui-language"` for the option whose value matches the system's language (`ja`, `zh-Hans`, `pt-BR`, ...). A value already in the config file always wins, so updating keeps what the player chose. |
+| `choices` | Optional. Each one is a question in the installer, and the answer is written to a BepInEx config entry (`file`, `section`, `key`). You give `label` per language (`en`, `ja`, `zh`). `default` is an option value, or `"ui-language"` to pick the option whose value matches the system's language (`ja`, `zh-Hans`, `pt-BR`, ...). A value that's already in the config file always wins, so updating keeps what the player chose. |
+| `framework` | Schema 2. The ModFramework release your mod is built against: `version`, the `sha256` and `size` of its zip (both are in the release's `SHA256SUMS` and on the release page), and `needs`, the lowest version of each `DragNWash.ModFramework*` plugin folder your mod uses. |
 
-Every path is checked: nothing in the manifest can point outside your own folders and files.
+Every path is checked, so nothing in the manifest can point outside your own folders and files. In the `framework` block, the version has to be digits and dots, the hash 64 lowercase hex digits, the size above 0 and at most 20 MB, and every name in `needs` has to start with `DragNWash.ModFramework`.
+
+## Where the framework comes from
+
+When your zip has no framework, the installer fetches the release you pinned from `https://github.com/TomXV/dragnwash-modframework/releases/download/v<version>/DragNWash.ModFramework-<version>.zip`. It builds that address from the version alone, never from anything else in the manifest.
+
+- It asks first, every time a download is needed, and only then. The window says where it connects (github.com and release-assets.githubusercontent.com, plus BepInEx's GitHub when BepInEx is downloaded too), why, what gets sent (an ordinary HTTPS request with the User-Agent `DragNWash.Installer/<version>`; GitHub sees the IP address) and how the file is checked. **Choose zip...** takes a zip you downloaded yourself, checked the same way.
+- The download stops as soon as its size differs from `size`, and the file is only used when its SHA-256 matches `sha256`.
+- It installs the core, the preloader and only the libraries in `needs`, never Inspector, Overrides, Bridge or Graphs. A part is fetched when it's missing, below your minimum, or (for the core and the preloader) older than the pinned release; after that, a part is only replaced by a newer one, so a newer framework another mod brought stays.
+- When everything is already there, nothing is downloaded and no connection is made.
+- When a download fails, the window says why in plain words (no internet, GitHub not answering or limiting downloads, the release not published yet, a size or hash that doesn't match) and leaves the game folder as it was. If the installed framework already meets every minimum, it offers to install only your mod.
+
+A draft release can't be downloaded, so publish the framework release you pin before you publish your mod.
 
 ## What the installer does
 
 **Install and update**
 
-1. Finds the game through Steam, or lets the player choose the folder. Stops if the game is running.
-2. Installs BepInEx 5.4.23.5 when it is missing. The download is checked against a pinned SHA-256; a mismatch installs nothing.
-3. Copies the framework and its libraries, unless the same or a newer version is already installed. An older zip never replaces a newer framework another mod brought.
-4. Copies your folders **over** what is there. An update never deletes files, so files the player added stay.
+1. Finds the game through Steam, or lets the player choose the folder. Stops if the game is running, and stops before changing anything when another mod loader is in the game folder (KrazenLabs' dnw-modloader, or any Doorstop setup that doesn't start BepInEx): only one loader can be installed per game folder.
+2. Installs BepInEx 5.4.23.5 if it's missing. The download is checked against a pinned SHA-256, and if it doesn't match, nothing is installed.
+3. Installs the framework: from your zip if it carries it, otherwise from the pinned release (see above). An older copy never replaces a newer framework another mod brought.
+4. Copies your folders **over** what's already there. An update never deletes files, so anything the player added stays.
 5. Writes the choices to your config file.
 6. Switches your mod back on if it was switched off on the Mods screen, and cancels an uninstall waiting in the game.
 7. Leaves a copy of `mod-install.json` in your first plugin folder, for the Mods screen and later installers.
-8. On the Steam Deck and Linux: sets `executable_name` in `run_bepinex.sh` and the launch option `./run_bepinex.sh %command%`, closing Steam briefly after asking.
+8. On the Steam Deck and Linux, sets `executable_name` in `run_bepinex.sh` and the launch option `./run_bepinex.sh %command%`. It asks first, then closes Steam briefly to do this.
+
+Every file an install replaces or deletes is copied to `BepInEx\DragNWash.Installer\backup\<date_time>` first. If a step fails halfway (a file in use, a folder that can't be written to), everything goes back the way it was. After a successful install only that install's backup is kept, and the log ends with where it is.
 
 **Uninstall**
 
@@ -76,17 +100,17 @@ Every path is checked: nothing in the manifest can point outside your own folder
 2. Removes the framework only when no other mod is left, and `BepInEx/SaveHistory` only when the player does not keep their data.
 3. Removes BepInEx only when the player asks and no other mod or patcher is left. On the Steam Deck the launch option is taken out when no mod is left.
 
-The installers write a log: in the window on Windows, and in `~/.local/state/dragnwash-installer/installer.log` on Linux.
+The installers write a log. On Windows it's in the window, and on Linux it's in `~/.local/state/dragnwash-installer/installer.log`.
 
 ## Uninstalling in the game
 
-The Mods screen has an **Uninstall** button for every mod except the framework and its libraries. The first press explains what happens and names the mods that need this one; the second press confirms. A mod cannot be removed while the game runs, so the framework's preloader patcher removes it the next time the game starts, before any mod loads. Until then, **Cancel uninstall** takes it back.
+The Mods screen has an **Uninstall** button for every mod except the framework and its libraries. The first press explains what will happen and names the mods that need this one, and the second press confirms. A mod can't be removed while the game is running, so the framework's preloader patcher removes it the next time the game starts, before any mod loads. Until then, **Cancel uninstall** takes it back.
 
-What is removed: the mod's folder under `BepInEx/plugins` (or its DLL, when it sits there directly). With a `mod-install.json` in the folder, `keep` paths stay and `configFiles` go; without one, the config file named after the plugin's GUID goes. BepInEx and the framework stay; use the installer to remove those.
+What gets removed is the mod's folder under `BepInEx/plugins` (or its DLL, if it sits there directly). If the folder has a `mod-install.json`, the `keep` paths stay and the `configFiles` go. If it doesn't, the config file named after the plugin's GUID goes. BepInEx and the framework stay, so use the installer to remove those.
 
 ## Command line
 
-For testing, both installers run without questions:
+For testing, both installers can run without asking any questions:
 
 ```
 Install.exe --install [--game-dir <folder>] [--choice <id>=<value>]
@@ -95,4 +119,4 @@ bash install-steamdeck.sh --yes --install [--game-dir <folder>] [--choice <id>=<
 bash install-steamdeck.sh --yes --uninstall [--remove-data] [--remove-bepinex]
 ```
 
-`--bepinex-zip <file>` uses a local BepInEx zip; it is still checked against the pinned SHA-256.
+`--bepinex-zip <file>` uses a local BepInEx zip, which is still checked against the pinned SHA-256. `--framework-zip <file>` uses a local ModFramework zip, checked against `sha256` and `size` the same way. `--no-download` never goes online: if BepInEx or ModFramework would have to be downloaded, it stops with nothing changed. `--keep-framework` installs only the mod and keeps the framework that's there. `--install` counts as agreeing to the download, as it does for BepInEx. `Install.exe --help` lists everything.

@@ -1,10 +1,10 @@
 English | [日本語](Operations-ja)
 
-> **Experimental**: new in framework 1.4.0. Experimental means it may change, or go away, in a later version.
+> **Experimental.** This came in with framework 1.4.0 and may change or go away in a later version.
 
-**Operations** is a registry in the core (`DragNWash.ModFramework`, class `Operations`) of what each library and mod can do, by name, with plain arguments. It is the one thing behind the [[Console]]'s `op` command and the [[Bridge]]'s MCP tools, through which AI clients (Claude Code, VS Code, Cursor) on this computer read the game. The core keeps only the registry; each library registers its own operations.
+**Operations** is a registry in the core (`DragNWash.ModFramework`, class `Operations`). It lists what each library and mod can do, by name, with plain arguments. The [[Console]]'s `op` command and the [[Bridge]]'s MCP tools both run on it, and those tools are how AI clients (Claude Code, VS Code, Cursor) on this computer read the game. The core only keeps the registry, and each library registers its own operations.
 
-Design: [docs/API_PLAN.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/API_PLAN.md) (stage 1)
+The design is in [docs/API_PLAN.md](https://github.com/TomXV/dragnwash-modframework/blob/main/docs/API_PLAN.md) (stage 1).
 
 ## What an operation is
 
@@ -17,7 +17,7 @@ Design: [docs/API_PLAN.md](https://github.com/TomXV/dragnwash-modframework/blob/
 | **Returns** | One line on what it returns |
 | **Owner** | The GUID of the mod that registered it |
 
-Vectors and colours travel as text, written as the [[Inspector]]'s rows show them.
+Vectors and colours travel as text, written the way the [[Inspector]]'s rows show them.
 
 ## Registering one
 
@@ -35,41 +35,41 @@ Operations.Register(MyMod.Guid, "mymod.items.list", "The items my mod knows, opt
 ```
 
 - `Operations.Register(ownerGuid, name, description, kind, returns, run, params parameters)` returns the `Operation`, or `null` when the name is already taken (the log names who has it). A name with capitals or spaces throws.
-- `Operations.Parameter(name, type, description, required = false, params choices)` makes a parameter. With choices, only those values are accepted (case does not matter).
-- The function gets an `OperationArgs`: `Has(name)`, `String(name, fallback)`, `Number(name, fallback)`, `Int(name, fallback)`, `Bool(name, fallback)`.
-- It returns plain values: `null`, text, numbers, `true`/`false`, lists, and dictionaries with text keys, of these. Anything else is written as its text. Throw to fail with a message.
-- Name your operations after your mod (`mymod.…`), so they do not collide with others.
+- `Operations.Parameter(name, type, description, required = false, params choices)` makes a parameter. If you give it choices, only those values are accepted (case doesn't matter).
+- Your function gets an `OperationArgs`, with `Has(name)`, `String(name, fallback)`, `Number(name, fallback)`, `Int(name, fallback)`, `Bool(name, fallback)`.
+- It returns plain values: `null`, text, numbers, `true`/`false`, and lists and text-keyed dictionaries of these. Anything else is written out as its text. To fail with a message, throw.
+- Name your operations after your mod (`mymod.…`) so they don't collide with anyone else's.
 
 ## Finding and calling
 
-- `Operations.All`: every operation, by name. `Operations.Find(name)`: one, or `null`.
-- `Operations.CallNow(name, args, caller)`: calls it now, on the main thread only, and returns an `OperationResult` (`Ok`, `Value`, `Error`, `ToJson()`).
-- `Operations.Call(name, args, caller, done)`: from any thread; it runs on the main thread at the next frame, and `done` gets the result there.
-- `caller` names who asked (`"console"`, `"mcp:<client>"`) for the log.
-- Arguments are checked against the parameters before the operation runs: a missing required one, an unknown name, or a value of the wrong type is an error, and text is turned into numbers and true/false where the parameter says so.
+- `Operations.All` has every operation, by name, and `Operations.Find(name)` gives you one, or `null`.
+- `Operations.CallNow(name, args, caller)` calls it right away, on the main thread only, and returns an `OperationResult` (`Ok`, `Value`, `Error`, `ToJson()`).
+- `Operations.Call(name, args, caller, done)` works from any thread. The operation runs on the main thread at the next frame, and `done` gets the result there.
+- `caller` names who asked (`"console"`, `"mcp:<client>"`), for the log.
+- Arguments are checked against the parameters before the operation runs. A missing required one, an unknown name or a value of the wrong type is an error, and text is turned into numbers and true/false where the parameter says so.
 - `Operations.ToJson(value, indented)` writes a result as JSON.
 
 ## Rules every call follows
 
-- **Main thread.** Unity objects may only be touched on the main thread, so every operation runs there, whoever called it.
-- **Result cap.** A result longer than 200,000 characters of JSON (`Operations.MaxResultChars`) is an error that asks for a narrower call.
-- **Logging.** Every call is logged with who made it, its arguments and whether it worked: write operations at Info, read operations at Debug. An operation reads who asked from `OperationArgs.Caller`.
-- **Putting a write back.** A write says how to undo itself with `OperationArgs.TakeBack(label, undo, before, after)`, and the registry raises `Operations.Written` with it, which is how the [[Inspector]]'s History lists a change another mod made. An `undo` written as `Func<bool>` says whether it really put the value back - false when the object is gone, or somebody else wrote the value since - so a caller counting what it undid counts changes, not tries.
-- **Owners.** When a mod is reloaded or unloaded, its operations go with it.
-- **Who may call it.** `Operation.Audience`, set right after `Register`, says which doors an operation is offered at: `Console` (the F1 window), `Page` (the Bridge's page on this computer), `Mcp` (an AI client) and `Graphs` (a graph of a data mod ([[Graphs]])). The default is `Anyone`, all four. What shows the game's own code is `Console | Page` (the [[Code graph]]); the editor's own operations are `Console | Page` too, writes included.
-- **MCP.** The Bridge offers AI clients read operations alone, and only those whose audience has `Mcp`. It never offers a write, whoever asks.
+- Unity objects may only be touched on the main thread, so every operation runs there, whoever called it.
+- A result longer than 200,000 characters of JSON (`Operations.MaxResultChars`) is an error that asks you to narrow the call down.
+- Every call is logged with who made it, its arguments and whether it worked. Write operations log at Info, read operations at Debug. An operation can see who asked in `OperationArgs.Caller`.
+- A write says how to undo itself with `OperationArgs.TakeBack(label, undo, before, after)`, and the registry raises `Operations.Written` with it. That's how the [[Inspector]]'s History can list a change another mod made. If you write `undo` as a `Func<bool>`, it says whether it really put the value back. It returns false when the object is gone or somebody else has written the value since, so a caller counting what it undid only counts the changes that really went back.
+- When a mod is reloaded or unloaded, its operations go with it.
+- `Operation.Audience`, set right after `Register`, says at which doors an operation is offered: `Console` (the F1 window), `Page` (the Bridge's page on this computer), `Mcp` (an AI client) and `Graphs` (a data mod's graph, see [[Graphs]]). The default is `Anyone`, which means all four. Anything that shows the game's own code is `Console | Page` (the [[Code graph]]), and the editor's own operations are `Console | Page` too, writes included.
+- The Bridge only offers AI clients read operations, and only the ones whose audience has `Mcp`. It never offers a write, whoever asks.
 
 ## The console's `op`
 
-In the [[Console]] (the [[Tool window]] library):
+You'll find it in the [[Console]], which is part of the [[Tool window]] library:
 
 | Command | Does |
 |---|---|
 | `op` | lists every operation; write ones are marked `[write]` |
 | `op help <name>` | describes one: kind, owner, each parameter with its type, and what it returns |
-| `op <name> key=value ...` | runs it and prints the result as JSON (a list one item per line) |
+| `op <name> key=value ...` | runs it and prints the result as JSON (a list gets one item per line) |
 
-Names and parameters complete with **Tab**.
+**Tab** completes names and parameters.
 
 ```
 op inspector.objects.find text=Light max=10
@@ -78,7 +78,7 @@ op saves.flags.list slot=1 filter=intro
 
 ## The operations the framework registers
 
-All read, except `bridge.page.open`.
+They're all reads, except `bridge.page.open`.
 
 | Library | Operation | Parameters | Returns |
 |---|---|---|---|
@@ -112,6 +112,6 @@ All read, except `bridge.page.open`.
 | Bridge | `bridge.page.open` (write) | `focus` | opens the Bridge's page on this computer, signed in |
 | Overrides | `objects.writes` | | what the Overrides library has changed this session, who asked, and the mods that changed the same thing |
 
-New in 1.4.1: the [[Overrides]] library's three writes for [[Graphs]] (`objects.member.set`, `objects.material.set`, `objects.active.set`) and the Graphs library's own `graphs.*`, which the page's editor uses and nobody else sees.
+1.4.1 added the [[Overrides]] library's three writes for [[Graphs]] (`objects.member.set`, `objects.material.set`, `objects.active.set`), plus the Graphs library's own `graphs.*`, which the page's editor uses and nobody else sees.
 
-`op help <name>` in the console gives each parameter's description and limits.
+For each parameter's description and limits, type `op help <name>` in the console.
