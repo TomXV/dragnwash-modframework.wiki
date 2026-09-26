@@ -24,7 +24,7 @@ DirectX 12 で、ウィンドウモードが **排他的フルスクリーン** 
 はい、Linux 版の BepInEx で動きます。Mods 画面と F1 ウィンドウは、ボタンとトラックパッドで操作できます。
 
 **macOS で動きますか？**
-今は動きません。BepInEx の読み込み部分（Doorstop）が、macOS 版のゲームの Unity 6.3 にまだ対応していません。
+試験的に動きます。今の BepInEx のリリースに入っている Doorstop は、まだ macOS 版のゲームの Unity 6.3 に入れません。UnityDoorstop 側で直りましたが、まだリリースされていません。それまでは、Drag'n Wash Localization にある試験版のインストールスクリプトで、直ったビルドを入れて、ゲームを Rosetta で動かせます（[README](https://github.com/TomXV/dragnwash-localization/blob/main/README.ja.md) の macOS の注意書きを見てください）。macOS で F1 の窓の文字が出るのは、ModFramework 1.6.0 からです。進み具合は [#85](https://github.com/TomXV/dragnwash-modframework/issues/85) で確かめられます。
 
 **ゲームのファイルは書き換わりますか？**
 いいえ。Mod は、ゲームが動いているときに BepInEx が読み込みます。Steam でゲームファイルの整合性を確認しても BepInEx や Mod は消えませんし、Mod をアンインストールすればゲームは元のままです。

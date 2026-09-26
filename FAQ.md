@@ -24,7 +24,7 @@ This happens on DirectX 12 with Window Mode set to **Exclusive**, and mods don't
 Yes, with the Linux build of BepInEx. The Mods screen and the F1 window work with the controls and trackpad.
 
 **Does it work on macOS?**
-Not at the moment. BepInEx's loader (Doorstop) cannot hook the game's Unity 6.3 on macOS yet.
+Experimentally, yes. The Doorstop in BepInEx's current release can't hook the game's Unity 6.3 on macOS yet. UnityDoorstop has fixed that, but the fix isn't in a release yet. Until then, Drag'n Wash Localization has an experimental install script that puts in the fixed build and runs the game under Rosetta: see the macOS note in [its README](https://github.com/TomXV/dragnwash-localization#readme). On macOS, the Tool window (F1) shows its text from ModFramework 1.6.0. Progress is tracked in [#85](https://github.com/TomXV/dragnwash-modframework/issues/85).
 
 **Does it change my game files?**
 No. BepInEx loads mods while the game runs. Verifying the game files in Steam doesn't remove BepInEx or mods, and uninstalling mods leaves the game as it was.
