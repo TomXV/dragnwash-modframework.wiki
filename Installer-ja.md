@@ -28,6 +28,7 @@ README.md
   "name": "My Mod",
   "version": "1.2.0",
   "website": "https://github.com/me/mymod",
+  "icon": "MyMod/icon.png",
   "plugins": ["MyMod"],
   "keep": ["MyMod/UserData"],
   "configFiles": ["com.example.mymod.cfg"],
@@ -44,9 +45,9 @@ README.md
     }
   ],
   "framework": {
-    "version": "1.5.0",
-    "sha256": "c49e0f0b89fd770903c0041c8fbf5a93703f75dbc6f1fc7af06ef1def749b00d",
-    "size": 1010034,
+    "version": "1.6.0",
+    "sha256": "2fb8862835c84a707f5f4c37ea01c7d439d434926dbb8fcebb063d37f4c7d25f",
+    "size": 2326308,
     "needs": {
       "DragNWash.ModFramework": "1.2.0",
       "DragNWash.ModFramework.ToolWindow": "1.5.0"
@@ -60,6 +61,7 @@ README.md
 | `schema` | `2`（1.5.0 から）。zip にフレームワークを入れていて `framework` を書かないなら `1`。知っているより新しい schema は、「Use the installer from the mod's release」と言って受け付けません。 |
 | `name`、`version`、`website` | インストーラーの画面に出ます。`website` は `https://` にしてください。 |
 | `plugins` | `BepInEx/plugins` の下の自分のフォルダー。フォルダー名だけを書き、`DragNWash.ModFramework*` は指定できません。 |
+| `icon` | 省略できます（1.6.0 から）。payload の中の PNG か JPEG（相対パス、512 KB くらいまで）。インストーラーと[ランチャー](Launcher-ja)が、Mod を入れる・更新するときに出します。なければ、Mod の名前から文字のタイルを描きます。 |
 | `keep` | 自分のフォルダーの中で、プレイヤーのデータが入っているパス。プレイヤーがすべて削除を選ばない限り、アンインストールしても残します。 |
 | `configFiles` | `BepInEx/config` にある自分のファイル。アンインストールで削除します。 |
 | `choices` | なくても構いません。1 つが、インストーラーでの質問 1 つになり、答えは BepInEx の設定の項目（`file`、`section`、`key`）に書き込まれます。`label` は言語ごと（`en`、`ja`、`zh`）に書きます。`default` には選択肢の値を書くか、`"ui-language"` にするとシステムの言語に合う値（`ja`、`zh-Hans`、`pt-BR` など）の選択肢を選びます。設定ファイルにもう値があればそちらが優先されるので、更新してもプレイヤーの選んだものは変わりません。 |
@@ -90,7 +92,8 @@ zip にフレームワークが入っていないときは、書いておいた�
 5. 選択肢の答えを設定ファイルに書く
 6. Mods 画面でオフにされていればオンに戻し、ゲーム内で予約されたアンインストールを取り消す
 7. Mods 画面や次のインストーラーのために、`mod-install.json` の写しを最初のプラグインフォルダーに置く
-8. Steam Deck / Linux では、`run_bepinex.sh` の `executable_name` と、起動オプション `./run_bepinex.sh %command%` を設定する。そのために、確認してから Steam をいったん閉じる
+8. Windows では（1.6.0 から）、フレームワークと一緒に[ランチャー](Launcher-ja)を `BepInEx\DragNWash.Installer` に置き、**起動時に更新を確認する** にチェックがあれば、Steam の起動オプションをランチャー経由の起動にする。Steam は起動中に自分の設定を書き直すので、Steam が開いていると先に確認が出る（**Steam を閉じる**、自分で閉じる、起動オプションは設定しない）。Steam の `localconfig.vdf` で変えるのはその 1 つの値だけで、先に `localconfig.vdf.dnw-backup` にコピーする。前からある起動オプションは残す
+9. Steam Deck / Linux では、`run_bepinex.sh` の `executable_name` と、起動オプション `./run_bepinex.sh %command%` を設定する。そのために、確認してから Steam をいったん閉じる
 
 インストールで置き換えたり消したりするファイルは、先に `BepInEx\DragNWash.Installer\backup\<日時>` にコピーします。途中で失敗したら（使用中のファイル、書き込めないフォルダーなど）、全部元に戻します。うまくいったら、そのインストールのバックアップだけを残し、ログの最後にその場所を書きます。
 
@@ -113,10 +116,14 @@ Mods 画面には、フレームワークとそのライブラリ以外のすべ
 テスト用に、どちらも質問なしで動かせます。
 
 ```
-Install.exe --install [--game-dir <フォルダー>] [--choice <id>=<値>]
+Install.exe --install [--game-dir <フォルダー>] [--choice <id>=<値>] [--launch-option on|off|keep]
 Install.exe --uninstall [--game-dir <フォルダー>] [--remove-data] [--remove-bepinex]
 bash install-steamdeck.sh --yes --install [--game-dir <フォルダー>] [--choice <id>=<値>] [--no-launch-option]
 bash install-steamdeck.sh --yes --uninstall [--remove-data] [--remove-bepinex]
 ```
 
-`--bepinex-zip <ファイル>` で手元の BepInEx の zip を使えます。その場合も固定の SHA-256 で確認します。`--framework-zip <ファイル>` は手元の ModFramework の zip を使い、同じく `sha256` と `size` で確かめます。`--no-download` はどこにもつなぎません。BepInEx か ModFramework をダウンロードしないといけないときは、何も変えずに止まります。`--keep-framework` は Mod だけを入れて、入っているフレームワークはそのままにします。`--install` は、BepInEx と同じく、ダウンロードへの同意として扱います。全部の一覧は `Install.exe --help` で出ます。
+`--bepinex-zip <ファイル>` で手元の BepInEx の zip を使えます。その場合も固定の SHA-256 で確認します。`--framework-zip <ファイル>` は手元の ModFramework の zip を使い、同じく `sha256` と `size` で確かめます。`--no-download` はどこにもつなぎません。BepInEx か ModFramework をダウンロードしないといけないときは、何も変えずに止まります。`--keep-framework` は Mod だけを入れて、入っているフレームワークはそのままにします。`--install` は、BepInEx と同じく、ダウンロードへの同意として扱います。`--launch-option` は、Steam の起動オプションにランチャーを入れる・外す・そのままにする、を選びます（`--install` の既定は `on`）。コマンドラインは Steam を閉じないので、Steam が起動中なら起動オプションには手を付けず、ログにそう書きます。全部の一覧は `Install.exe --help` で出ます。
+
+## 窓
+
+1.6.0 から、`Install.exe` は WebView2 で、ランチャーと同じ見た目の窓を出します。ロゴのあと、画面を 1 枚ずつ（準備、作業中、完了）出し、手順ごとに絵が出ます。今までどおり 1 つのファイルです。WebView2 の部品は中に入っていて、`WebView2Loader.dll` は `%LOCALAPPDATA%\DragNWash ModFramework\Installer` に一度だけ書き出し、使うたびに SHA-256 で確かめます。`Install.exe` の隣には何も書きません。WebView2 ランタイムがないときや新しい窓が出せないときは、今までの窓が開き、ログに理由が出ます。`DNW_INSTALLER_CLASSIC=1` で、わざと今までの窓を開けます。

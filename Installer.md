@@ -28,6 +28,7 @@ Ship the installer files unchanged. `Install.exe` is built deterministically, so
   "name": "My Mod",
   "version": "1.2.0",
   "website": "https://github.com/me/mymod",
+  "icon": "MyMod/icon.png",
   "plugins": ["MyMod"],
   "keep": ["MyMod/UserData"],
   "configFiles": ["com.example.mymod.cfg"],
@@ -44,9 +45,9 @@ Ship the installer files unchanged. `Install.exe` is built deterministically, so
     }
   ],
   "framework": {
-    "version": "1.5.0",
-    "sha256": "c49e0f0b89fd770903c0041c8fbf5a93703f75dbc6f1fc7af06ef1def749b00d",
-    "size": 1010034,
+    "version": "1.6.0",
+    "sha256": "2fb8862835c84a707f5f4c37ea01c7d439d434926dbb8fcebb063d37f4c7d25f",
+    "size": 2326308,
     "needs": {
       "DragNWash.ModFramework": "1.2.0",
       "DragNWash.ModFramework.ToolWindow": "1.5.0"
@@ -60,6 +61,7 @@ Ship the installer files unchanged. `Install.exe` is built deterministically, so
 | `schema` | `2` (from 1.5.0), or `1` when your zip carries the framework and there's no `framework` block. An installer refuses a schema newer than it knows, with "Use the installer from the mod's release". |
 | `name`, `version`, `website` | Shown in the installer window. `website` must be `https://`. |
 | `plugins` | Your folders under `BepInEx/plugins`, as plain folder names. Never a `DragNWash.ModFramework*` folder. |
+| `icon` | Optional, from 1.6.0. A PNG or JPEG inside your payload (a relative path, about 512 KB at most). The installer and the [[Launcher]] show it while your mod is installed or updated; without it they draw a letter tile from your mod's name. |
 | `keep` | Paths inside your folders that hold the player's own data. They're kept when uninstalling, unless the player asks to remove everything. |
 | `configFiles` | Your files in `BepInEx/config`, removed when uninstalling. |
 | `choices` | Optional. Each one is a question in the installer, and the answer is written to a BepInEx config entry (`file`, `section`, `key`). You give `label` per language (`en`, `ja`, `zh`). `default` is an option value, or `"ui-language"` to pick the option whose value matches the system's language (`ja`, `zh-Hans`, `pt-BR`, ...). A value that's already in the config file always wins, so updating keeps what the player chose. |
@@ -91,6 +93,7 @@ A draft release can't be downloaded, so publish the framework release you pin be
 6. Switches your mod back on if it was switched off on the Mods screen, and cancels an uninstall waiting in the game.
 7. Leaves a copy of `mod-install.json` in your first plugin folder, for the Mods screen and later installers.
 8. On the Steam Deck and Linux, sets `executable_name` in `run_bepinex.sh` and the launch option `./run_bepinex.sh %command%`. It asks first, then closes Steam briefly to do this.
+9. On Windows (from 1.6.0), puts the [[Launcher]] into `BepInEx\DragNWash.Installer` with the framework, and, while **Check for mod updates when the game starts** is ticked, sets Steam's launch option to start the game through it. Steam rewrites its settings while it runs, so when Steam is open, a question comes up first: **Close Steam for me**, close it yourself, or install without the launch option. Only that one value in Steam's `localconfig.vdf` changes, and the file is copied to `localconfig.vdf.dnw-backup` first. Launch options you already had stay.
 
 Every file an install replaces or deletes is copied to `BepInEx\DragNWash.Installer\backup\<date_time>` first. If a step fails halfway (a file in use, a folder that can't be written to), everything goes back the way it was. After a successful install only that install's backup is kept, and the log ends with where it is.
 
@@ -99,6 +102,11 @@ Every file an install replaces or deletes is copied to `BepInEx\DragNWash.Instal
 1. Removes your folders, except `keep` (the player can choose to remove those too), and your `configFiles`.
 2. Removes the framework only when no other mod is left, and `BepInEx/SaveHistory` only when the player does not keep their data.
 3. Removes BepInEx only when the player asks and no other mod or patcher is left. On the Steam Deck the launch option is taken out when no mod is left.
+4. On Windows, when the framework goes, the launcher comes out of Steam's launch options first (asking to close Steam, as above), and `BepInEx\DragNWash.Installer` goes with it.
+
+**The window**
+
+From 1.6.0, `Install.exe` shows its window with WebView2, in the launcher's look: the logo, then one board at a time (setup, working, done), each step with its own picture. It's still one file: the WebView2 parts are inside it, and `WebView2Loader.dll` is written once to `%LOCALAPPDATA%\DragNWash ModFramework\Installer` and checked by its SHA-256 before every use; nothing is written next to `Install.exe`. Without the WebView2 runtime, or when the new window can't come up, the old window opens as before and its log says why. `DNW_INSTALLER_CLASSIC=1` opens the old window on purpose.
 
 The installers write a log. On Windows it's in the window, and on Linux it's in `~/.local/state/dragnwash-installer/installer.log`.
 
@@ -113,10 +121,10 @@ What gets removed is the mod's folder under `BepInEx/plugins` (or its DLL, if it
 For testing, both installers can run without asking any questions:
 
 ```
-Install.exe --install [--game-dir <folder>] [--choice <id>=<value>]
+Install.exe --install [--game-dir <folder>] [--choice <id>=<value>] [--launch-option on|off|keep]
 Install.exe --uninstall [--game-dir <folder>] [--remove-data] [--remove-bepinex]
 bash install-steamdeck.sh --yes --install [--game-dir <folder>] [--choice <id>=<value>] [--no-launch-option]
 bash install-steamdeck.sh --yes --uninstall [--remove-data] [--remove-bepinex]
 ```
 
-`--bepinex-zip <file>` uses a local BepInEx zip, which is still checked against the pinned SHA-256. `--framework-zip <file>` uses a local ModFramework zip, checked against `sha256` and `size` the same way. `--no-download` never goes online: if BepInEx or ModFramework would have to be downloaded, it stops with nothing changed. `--keep-framework` installs only the mod and keeps the framework that's there. `--install` counts as agreeing to the download, as it does for BepInEx. `Install.exe --help` lists everything.
+`--bepinex-zip <file>` uses a local BepInEx zip, which is still checked against the pinned SHA-256. `--framework-zip <file>` uses a local ModFramework zip, checked against `sha256` and `size` the same way. `--no-download` never goes online: if BepInEx or ModFramework would have to be downloaded, it stops with nothing changed. `--keep-framework` installs only the mod and keeps the framework that's there. `--install` counts as agreeing to the download, as it does for BepInEx. `--launch-option` sets, takes out or leaves alone the launcher in Steam's launch options (`on` is the default for `--install`); the command line never closes Steam, so while Steam runs the launch options are left alone and the log says so. `Install.exe --help` lists everything.

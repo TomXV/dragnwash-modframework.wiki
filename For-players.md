@@ -20,6 +20,8 @@ The title screen shows **Drag'n Wash ModFramework &lt;version&gt;** and how many
 
 Since core 1.1.0, when a mod you've installed has a newer release, the title screen says **N updates available in Mods**. On the Mods screen that mod gets an **Update** tag and a button that opens its release page. The framework only checks mods that name their GitHub repository, and each one at most once a day. It asks GitHub's public API for the latest release and sends nothing about you, your game or your other mods. GitHub does see your IP address, as it would for any web page. Nothing gets downloaded. To switch it off, go to **Mods → Drag'n Wash ModFramework → Settings → Check for updates**.
 
+From 1.6.0, a mod the installer put in gets **Update now** next to the release page button on Windows: it closes the game, updates the mod and starts the game again. With the launcher in Steam's launch options, new versions are also listed before the game starts. See [[Launcher]].
+
 ## The Mods screen
 
 Open **Mods** from the game's **Options** screen. It works with a mouse or a gamepad, and on the Steam Deck too. A rounded frame in the accent colour shows what's selected.

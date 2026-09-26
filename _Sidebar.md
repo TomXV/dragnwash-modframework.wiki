@@ -2,6 +2,7 @@
 
 **Players**
 - [[For players]]
+- [[Launcher]]
 - [[FAQ]]
 - [[Crash reports]]
 
@@ -33,7 +34,7 @@
 
 **日本語**
 - [ホーム](Home-ja)
-- [プレイヤー向け](For-players-ja) · [FAQ](FAQ-ja) · [クラッシュレポート](Crash-reports-ja)
+- [プレイヤー向け](For-players-ja) · [ランチャー](Launcher-ja) · [FAQ](FAQ-ja) · [クラッシュレポート](Crash-reports-ja)
 - [はじめての Mod](Getting-started-ja) · [ほかの Mod と一緒に動かす](Playing-well-with-others-ja) · [外と通信する Mod](Going-online-ja) · [インストーラー](Installer-ja) · [Mod の再読み込み](Mod-reload-ja) · [Overrides](Overrides-ja) · [Graphs](Graphs-ja)
 - [Inspector](Inspector-ja) · [Console](Console-ja) · [コードのグラフ](Code-graph-ja) · [Bridge](Bridge-ja)
 - [中核 API](Core-API-ja) · [操作の登録簿](Operations-ja) · [Text](Text-ja) · [Dialogue](Dialogue-ja) · [Tool window](Tool-window-ja) · [Assets](Assets-ja) · [Flags and saves](Flags-and-saves-ja) · [GameEvents](Game-events-ja) · [SettingMeta](Settings-meta-ja)

@@ -18,6 +18,8 @@ zip を展開すると、プラグインが `BepInEx/plugins/DragNWash.ModFramew
 
 ## 更新のお知らせ
 
+1.6.0 から、Windows では、インストーラーで入れた Mod に **更新する** が出ます。ゲームを閉じて Mod を更新し、ゲームを起動し直します。Steam の起動オプションにランチャーが入っていれば、ゲームの前にも新しい版の一覧が出ます。くわしくは[ランチャー](Launcher-ja)を見てください。
+
 中核 1.1.0 から、入れている Mod に新しいリリースがあると、タイトル画面に **N updates available in Mods** と出て、Mods 画面ではその Mod に **Update**（日本語では「更新あり」）の印と、リリースページを開くボタンが出ます。確認するのは GitHub リポジトリを書いている Mod だけで、それぞれ 1 日に 1 回までです。GitHub の公開 API に最新リリースを聞くだけなので、あなたのことやゲーム、ほかの Mod についての情報は送りません。ただ、どの Web ページを見るときもそうですが、GitHub には IP アドレスが見えます。何かをダウンロードすることもありません。止めたいときは **Mods → Drag'n Wash ModFramework → Settings（設定）→ Check for updates（更新を確認する）** をオフにしてください。
 
 ## Mods 画面
